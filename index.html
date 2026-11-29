@@ -8916,6 +8916,22 @@ document.addEventListener("DOMContentLoaded", () => {
       + Recargar
     </button>
   </div>
+  <!-- TARJETA DE SELLOS DIGITAL (7 COMPRAS CON SALDO -> CUPÓN STREAMING) -->
+  <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+      <span style="font-size: 10px; font-weight: 700; color: #e4e4e7; letter-spacing: 0.5px;">META STREAMING (7 COMPRAS)</span>
+      <span id="jvx-sellos-contador" style="font-size: 10px; font-weight: 800; color: #4ade80; background: rgba(34, 197, 94, 0.12); padding: 2px 7px; border-radius: 99px;">0 / 7</span>
+    </div>
+
+    <!-- 7 PASOS / CHECKS VECTORIALES -->
+    <div id="jvx-sellos-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 6px;">
+      <!-- Se renderizan dinámicamente con SVG limpios -->
+    </div>
+
+    <div id="jvx-sellos-estado" style="font-size: 10px; color: #9ca3af; line-height: 1.3;">
+      Completa 7 compras con saldo (mín. S/ 5) y desbloquea <strong style="color: #ffffff;">25% OFF en Streaming</strong>.
+    </div>
+  </div>
 
   <!-- CAJA DE CÓDIGO DE REFERIDO -->
   <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
