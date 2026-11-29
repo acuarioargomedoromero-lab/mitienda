@@ -48,6 +48,7 @@
     }
   });
 </script>
+<script async src="https://pay.google.com/gp/p/js/pay.js"></script>
 
 </head>
   
@@ -8911,7 +8912,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  window.jvxAbrirRecarga = function() {
+
+    window.jvxAbrirRecarga = function() {
   var drop = document.getElementById('jvx-dropdown-cuenta-propio');
   if (drop) drop.style.display = 'none';
 
@@ -8921,6 +8923,8 @@ document.addEventListener("DOMContentLoaded", () => {
   var NUMERO_YAPE_PLIN  = '900 368 288';
   var WHATSAPP_TIENDA   = '51900368288';
   var URL_WORKER_MP     = 'https://jonvxnts-pagos.acuarioargomedoromero.workers.dev';
+  var MP_PUBLIC_KEY     = 'APP_USR-11017682-c3ca-442e-8dc4-d87d1125e9af';
+  var GOOGLE_MERCHANT_ID = 'BCR2DN4T00000000'; // Reemplazar con tu ID real de Google Pay Console al pasar a PRODUCTION
   var MINIMO_RECARGA    = 15;
 
   var modal = document.getElementById('jvx-modal-recarga');
@@ -9003,7 +9007,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function actualizarResumen() {
       var base = Math.max(0, parseFloat(inputMonto.value) || 0);
       var esPasarela = (metodoActivo === 'Google Pay' || metodoActivo === 'Apple Pay');
-      // Traslado exacto Mercado Pago Perú: 3.99% + S/ 1.00 + 18% IGV
       var total = (esPasarela && base > 0) ? ((base + 1.18) / (1 - 0.047082)) : base;
       var comision = Math.max(0, total - base);
 
@@ -9073,32 +9076,169 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // GOOGLE PAY O APPLE PAY -> DIRECTO A MERCADO PAGO SIN WHATSAPP
       var txtOriginal = btnPagar.textContent;
       btnPagar.disabled = true;
-      btnPagar.textContent = 'Conectando pasarela...';
 
-      try {
-        var resp = await fetch(URL_WORKER_MP, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            monto: calc.total.toFixed(2),
-            titulo: 'Recarga Saldo Jon Vxnts (S/ ' + calc.base.toFixed(2) + ')',
-            referencia: 'REC-' + Date.now(),
-            email: correo
-          })
-        });
-        var data = await resp.json();
-        if (data && data.init_point) {
-          window.location.href = data.init_point;
-        } else {
-          throw new Error((data && data.error) ? data.error : 'No se pudo generar el enlace de pago.');
+      // GOOGLE PAY NATIVO (HOJA NEGRA GOOGLE WALLET EN 1 TOQUE)
+      if (metodoActivo === 'Google Pay') {
+        btnPagar.textContent = 'Abriendo Google Wallet...';
+        try {
+          if (!window.google || !google.payments) {
+            throw new Error('Google Pay no está disponible en este navegador.');
+          }
+
+          // En 'TEST' abre la hoja negra de Google Wallet hoy mismo; al aprobar jonvxnts.com en Google Pay Console, cámbialo a 'PRODUCTION'
+          var paymentsClient = new google.payments.api.PaymentsClient({
+            environment: 'TEST'
+          });
+
+          var paymentDataRequest = {
+            apiVersion: 2,
+            apiVersionMinor: 0,
+            allowedPaymentMethods: [{
+              type: 'CARD',
+              parameters: {
+                allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
+                allowedCardNetworks: ['MASTERCARD', 'VISA']
+              },
+              tokenizationSpecification: {
+                type: 'PAYMENT_GATEWAY',
+                parameters: {
+                  gateway: 'mercadopago',
+                  gatewayMerchantId: MP_PUBLIC_KEY
+                }
+              }
+            }],
+            merchantInfo: {
+              merchantId: GOOGLE_MERCHANT_ID,
+              merchantName: 'Jon Vxnts'
+            },
+            transactionInfo: {
+              totalPriceStatus: 'FINAL',
+              totalPriceLabel: 'Total',
+              totalPrice: calc.total.toFixed(2),
+              currencyCode: 'PEN',
+              countryCode: 'PE'
+            }
+          };
+
+          var paymentData = await paymentsClient.loadPaymentData(paymentDataRequest);
+          var mpTokenObj = JSON.parse(paymentData.paymentMethodData.tokenizationData.token);
+
+          btnPagar.textContent = 'Procesando cobro...';
+
+          var resp = await fetch(URL_WORKER_MP, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              tipo: 'wallet_directo',
+              metodo: 'google_pay',
+              token: mpTokenObj.id,
+              monto: calc.total.toFixed(2),
+              descripcion: 'Recarga Saldo Jon Vxnts (S/ ' + calc.base.toFixed(2) + ')',
+              referencia: 'GP-' + Date.now(),
+              email: correo
+            })
+          });
+
+          var resultado = await resp.json();
+          if (resultado.status === 'approved') {
+            alert('¡Pago aprobado! Tu recarga de S/ ' + calc.base.toFixed(2) + ' ha sido acreditada.');
+            modal.style.display = 'none';
+          } else {
+            throw new Error(resultado.error || 'Pago no aprobado (' + resultado.status_detail + ')');
+          }
+        } catch (err) {
+          if (err.statusCode !== 'CANCELED') {
+            alert('Google Pay: ' + (err.message || err.statusMessage));
+          }
+          btnPagar.disabled = false;
+          btnPagar.textContent = txtOriginal;
         }
-      } catch (err) {
-        alert('Error al iniciar pago: ' + err.message);
-        btnPagar.disabled = false;
-        btnPagar.textContent = txtOriginal;
+        return;
+      }
+
+      // APPLE PAY NATIVO (HOJA BIOMÉTRICA EN IPHONE / SAFARI)
+      if (metodoActivo === 'Apple Pay') {
+        btnPagar.textContent = 'Abriendo Apple Pay...';
+        try {
+          if (!window.ApplePaySession || !ApplePaySession.canMakePayments()) {
+            throw new Error('Apple Pay solo está disponible en Safari desde iPhone, iPad o Mac con Apple Wallet.');
+          }
+
+          var appleRequest = {
+            countryCode: 'PE',
+            currencyCode: 'PEN',
+            merchantCapabilities: ['supports3DS'],
+            supportedNetworks: ['visa', 'masterCard'],
+            total: {
+              label: 'Jon Vxnts - Recarga S/ ' + calc.base.toFixed(2),
+              amount: calc.total.toFixed(2)
+            }
+          };
+
+          var session = new ApplePaySession(3, appleRequest);
+
+          session.onvalidatemerchant = async function(event) {
+            try {
+              var valRes = await fetch(URL_WORKER_MP, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  tipo: 'apple_validate',
+                  validationURL: event.validationURL,
+                  domainName: 'jonvxnts.com'
+                })
+              });
+              var merchantSession = await valRes.json();
+              session.completeMerchantValidation(merchantSession);
+            } catch (e) {
+              session.abort();
+              alert('No se pudo validar Apple Pay en este dominio.');
+            }
+          };
+
+          session.onpaymentauthorized = async function(event) {
+            try {
+              var payRes = await fetch(URL_WORKER_MP, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  tipo: 'wallet_directo',
+                  metodo: 'apple_pay',
+                  token: JSON.stringify(event.payment.token),
+                  monto: calc.total.toFixed(2),
+                  descripcion: 'Recarga Saldo Jon Vxnts (S/ ' + calc.base.toFixed(2) + ')',
+                  referencia: 'AP-' + Date.now(),
+                  email: correo
+                })
+              });
+              var resApple = await payRes.json();
+              if (resApple.status === 'approved') {
+                session.completePayment(ApplePaySession.STATUS_SUCCESS);
+                alert('¡Pago aprobado con Apple Pay! Recarga de S/ ' + calc.base.toFixed(2));
+                modal.style.display = 'none';
+              } else {
+                session.completePayment(ApplePaySession.STATUS_FAILURE);
+                alert('Pago rechazado: ' + (resApple.error || resApple.status_detail));
+              }
+            } catch (e) {
+              session.completePayment(ApplePaySession.STATUS_FAILURE);
+            }
+          };
+
+          session.oncancel = function() {
+            btnPagar.disabled = false;
+            btnPagar.textContent = txtOriginal;
+          };
+
+          session.begin();
+        } catch (err) {
+          alert(err.message);
+          btnPagar.disabled = false;
+          btnPagar.textContent = txtOriginal;
+        }
+        return;
       }
     };
 
@@ -9107,6 +9247,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.style.display = 'flex';
   }
 };
+  
 
             
     
