@@ -9234,7 +9234,79 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(sincronizarUIUsuario, 400);
   sincronizarUIUsuario();
 })();
-</script>
+  // Renderizar Tarjeta de Sellos Digital (7 compras con saldo)
+  function actualizarSellosFidelidad() {
+    var correoEl = document.getElementById('jvx-perfil-correo');
+    var mail = correoEl ? correoEl.textContent.trim() : '';
+    if (!mail || mail === 'correo@gmail.com') return;
+
+    // Lee el contador de compras con saldo guardadas para este usuario (0 por defecto)
+    var compras = parseInt(localStorage.getItem('jvx_compras_saldo_' + mail) || '0', 10);
+    if (compras > 7) compras = 7;
+
+    // Actualizar tanto el perfil original como el dropdown clonado
+    ['', '-drop'].forEach(function(sufijo) {
+      var grid = document.getElementById('jvx-sellos-grid' + sufijo);
+      var contador = document.getElementById('jvx-sellos-contador' + sufijo);
+      var estado = document.getElementById('jvx-sellos-estado' + sufijo);
+      if (!grid) return;
+
+      if (contador) contador.textContent = compras + ' / 7';
+
+      var htmlChecks = '';
+      for (var i = 1; i <= 7; i++) {
+        var completado = i <= compras;
+        var esMeta = i === 7;
+
+        var bg = completado
+          ? 'rgba(34, 197, 94, 0.2)'
+          : (esMeta ? 'rgba(239, 68, 68, 0.12)' : 'rgba(255, 255, 255, 0.04)');
+        var border = completado
+          ? '#22c55e'
+          : (esMeta ? 'rgba(239, 68, 68, 0.45)' : 'rgba(255, 255, 255, 0.12)');
+        var colorIcono = completado ? '#4ade80' : (esMeta ? '#f87171' : '#52525b');
+
+        var svgIcono = esMeta
+          // Icono SVG de Ticket / Cupón para el paso 7
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="' + colorIcono + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="m9 12 2 2 4-4"/></svg>'
+          // Icono SVG de Check para los pasos 1 al 6
+          : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="' + colorIcono + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        htmlChecks += '<div style="height: 28px; border-radius: 8px; background: ' + bg + '; border: 1px solid ' + border + '; display: flex; align-items: center; justify-content: center;">' + svgIcono + '</div>';
+      }
+      grid.innerHTML = htmlChecks;
+
+      if (estado) {
+        if (compras >= 7) {
+          estado.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(34,197,94,0.14); border:1px solid rgba(34,197,94,0.35); padding:5px 8px; border-radius:8px; margin-top:4px;">'
+            + '<span style="color:#86efac; font-weight:700;">Cupón desbloqueado: <strong style="color:#fff;">STREAM25</strong></span>'
+            + '<button type="button" onclick="navigator.clipboard.writeText(\'STREAM25\'); this.textContent=\'Copiado\';" style="background:#22c55e; color:#052e16; border:none; border-radius:5px; padding:2px 7px; font-size:10px; font-weight:800; cursor:pointer;">Copiar</button>'
+            + '</div>';
+        } else {
+          var faltan = 7 - compras;
+          estado.innerHTML = 'Te faltan <strong style="color:#ffffff;">' + faltan + (faltan === 1 ? ' compra' : ' compras') + '</strong> con saldo (mín. S/ 5) para desbloquear <strong style="color:#4ade80;">25% OFF en Streaming</strong>.';
+        }
+      }
+    });
+  }
+
+  // Función auxiliar para sumar 1 compra cuando el cliente pague con saldo
+  window.jvxRegistrarCompraConSaldo = function(montoCompra) {
+    if (montoCompra < 5) return;
+    var correoEl = document.getElementById('jvx-perfil-correo');
+    var mail = correoEl ? correoEl.textContent.trim() : '';
+    if (!mail || mail === 'correo@gmail.com') return;
+    var actual = parseInt(localStorage.getItem('jvx_compras_saldo_' + mail) || '0', 10);
+    if (actual < 7) {
+      localStorage.setItem('jvx_compras_saldo_' + mail, String(actual + 1));
+      actualizarSellosFidelidad();
+    }
+  };
+
+  setInterval(actualizarSellosFidelidad, 1000);
+  actualizarSellosFidelidad();
+
+    </script>
 
 
 <!-- VENTANA RÁPIDA OPCIONAL PARA ELEGIR ALIAS Y AVATAR TRAS ENTRAR CON GOOGLE -->
