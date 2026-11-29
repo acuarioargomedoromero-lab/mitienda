@@ -8947,39 +8947,88 @@ document.addEventListener("DOMContentLoaded", () => {
     Cerrar sesión
   </button>
 </div>
-<script>
+  </div>
+</div>
+    <script>
 (function() {
   var sesionCerradaManual = false;
   var bienvenidaMostradaPara = '';
-  var estiloOrigFondo = null;
-  var estiloOrigCaja = null;
 
-  function obtenerElementosModal() {
-    var vistaPerfil = document.getElementById('jvx-vista-perfil');
-    if (!vistaPerfil) return null;
-    var cajaModal = vistaPerfil.parentElement;
-    var fondoOverlay = cajaModal ? cajaModal.parentElement : null;
-    if (!cajaModal || !fondoOverlay) return null;
+  // 1. Crear un menú desplegable 100% independiente (no toca estilos ni clases de otros modales)
+  function asegurarDropdownPropio() {
+    var existente = document.getElementById('jvx-dropdown-cuenta-propio');
+    if (existente) return existente;
 
-    if (estiloOrigFondo === null) estiloOrigFondo = fondoOverlay.getAttribute('style') || '';
-    if (estiloOrigCaja === null) estiloOrigCaja = cajaModal.getAttribute('style') || '';
+    var capa = document.createElement('div');
+    capa.id = 'jvx-dropdown-cuenta-propio';
+    capa.style.cssText = 'display: none; position: fixed; inset: 0; z-index: 999990; background: rgba(0,0,0,0.25); align-items: flex-start; justify-content: flex-end; padding: 56px 12px 0 12px;';
 
-    var btnX = cajaModal.querySelector('button[onclick*="jvxCerrarAuth"]');
-    var titulo = null;
-    Array.from(cajaModal.children).forEach(function(el) {
-      if (el.textContent && el.textContent.trim() === 'JON VXNTS') titulo = el;
+    var tarjeta = document.createElement('div');
+    tarjeta.id = 'jvx-dropdown-tarjeta-propia';
+    tarjeta.style.cssText = 'width: 280px; max-width: 92vw; background: #141419; border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 14px; box-shadow: 0 14px 35px rgba(0,0,0,0.9); color: #ffffff; font-family: inherit;';
+
+    // Clonar solo el contenido interno de jvx-vista-perfil sin alterar el modal original
+    var vistaOrig = document.getElementById('jvx-vista-perfil');
+    if (vistaOrig) {
+      tarjeta.innerHTML = vistaOrig.innerHTML;
+      // Cambiar IDs internos del clon para que no haya IDs duplicados
+      tarjeta.querySelectorAll('[id]').forEach(function(el) {
+        el.id = el.id + '-drop';
+      });
+      // Ocultar botón "Volver a la tienda" en el desplegable
+      var btnVolver = tarjeta.querySelector('button[onclick="jvxCerrarAuth()"]');
+      if (btnVolver) btnVolver.style.display = 'none';
+    }
+
+    capa.appendChild(tarjeta);
+    document.body.appendChild(capa);
+
+    // Cerrar al tocar fuera de la tarjeta
+    capa.addEventListener('click', function(e) {
+      if (e.target === capa) {
+        capa.style.display = 'none';
+      }
     });
 
-    return {
-      vistaPerfil: vistaPerfil,
-      cajaModal: cajaModal,
-      fondoOverlay: fondoOverlay,
-      btnX: btnX,
-      titulo: titulo
-    };
+    return capa;
   }
 
-  // Aviso flotante elegante de bienvenida para cuentas ya registradas
+  function actualizarDatosDropdown() {
+    var capa = asegurarDropdownPropio();
+    var correoEl = document.getElementById('jvx-perfil-correo');
+    var aliasEl = document.getElementById('jvx-perfil-alias');
+    var fotoEl = document.getElementById('jvx-perfil-foto');
+
+    var mail = correoEl ? correoEl.textContent.trim() : '';
+    var aliasGuardado = mail ? localStorage.getItem('jvx_alias_' + mail) : '';
+    var avatarGuardado = mail ? localStorage.getItem('jvx_avatar_' + mail) : '';
+
+    var alias = (aliasEl && aliasEl.textContent.trim() !== 'Usuario' ? aliasEl.textContent.trim() : '') || aliasGuardado || (mail ? mail.split('@')[0] : 'Usuario');
+    var fotoSrc = avatarGuardado || (fotoEl ? fotoEl.getAttribute('src') : '');
+
+    var dCorreo = document.getElementById('jvx-perfil-correo-drop');
+    var dAlias = document.getElementById('jvx-perfil-alias-drop');
+    var dFoto = document.getElementById('jvx-perfil-foto-drop');
+    var dRef = document.getElementById('jvx-codigo-referido-drop');
+
+    if (dCorreo) dCorreo.textContent = mail;
+    if (dAlias) dAlias.textContent = alias;
+    if (dFoto && fotoSrc) dFoto.src = fotoSrc;
+
+    if (dRef && mail) {
+      var prefijo = mail.split('@')[0].replace(/[^a-zA-Z0-9]/g, '').substring(0, 4).toUpperCase();
+      var hash = 0;
+      for (var i = 0; i < mail.length; i++) {
+        hash = ((hash << 5) - hash) + mail.charCodeAt(i);
+        hash |= 0;
+      }
+      var num = Math.abs(hash % 900) + 100;
+      dRef.textContent = 'JVX-' + prefijo + num;
+    }
+
+    return capa;
+  }
+
   function mostrarToastBienvenida(nombre) {
     var anterior = document.getElementById('jvx-toast-bienvenida');
     if (anterior) anterior.remove();
@@ -9002,48 +9051,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3200);
   }
 
-  function abrirMenuPerfil() {
-    var m = obtenerElementosModal();
-    if (!m) return;
-
-    m.fondoOverlay.style.setProperty('display', 'flex', 'important');
-    m.vistaPerfil.style.setProperty('display', 'block', 'important');
-
-    if (m.btnX) m.btnX.style.setProperty('display', 'none', 'important');
-    if (m.titulo) m.titulo.style.setProperty('display', 'none', 'important');
-
-    var btnVolver = m.vistaPerfil.querySelector('button[onclick="jvxCerrarAuth()"]');
-    if (btnVolver) btnVolver.style.display = 'none';
-
-    m.fondoOverlay.style.setProperty('background', 'rgba(0, 0, 0, 0.25)', 'important');
-    m.fondoOverlay.style.setProperty('backdrop-filter', 'none', 'important');
-    m.fondoOverlay.style.setProperty('align-items', 'flex-start', 'important');
-    m.fondoOverlay.style.setProperty('justify-content', 'flex-end', 'important');
-    m.fondoOverlay.style.setProperty('padding', '56px 12px 0 12px', 'important');
-
-    m.cajaModal.style.setProperty('width', '280px', 'important');
-    m.cajaModal.style.setProperty('max-width', '92vw', 'important');
-    m.cajaModal.style.setProperty('padding', '14px', 'important');
-    m.cajaModal.style.setProperty('border-radius', '16px', 'important');
-    m.cajaModal.style.setProperty('margin', '0', 'important');
-    m.cajaModal.style.setProperty('box-shadow', '0 14px 35px rgba(0, 0, 0, 0.9)', 'important');
-  }
-
-  function restaurarModalLogin() {
-    var m = obtenerElementosModal();
-    if (!m) return;
-
-    var estabaVisible = m.fondoOverlay.style.display !== 'none';
-
-    if (estiloOrigFondo !== null) m.fondoOverlay.setAttribute('style', estiloOrigFondo);
-    if (estiloOrigCaja !== null) m.cajaModal.setAttribute('style', estiloOrigCaja);
-    m.fondoOverlay.style.display = estabaVisible ? 'flex' : 'none';
-
-    if (m.btnX) m.btnX.style.removeProperty('display');
-    if (m.titulo) m.titulo.style.removeProperty('display');
-    m.vistaPerfil.style.display = 'none';
-  }
-
   function resetearBotonSuperior() {
     var btnTop = document.getElementById('jvx-boton-perfil-solo-ui');
     var svgInvitado = document.getElementById('jvx-header-svg-invitado');
@@ -9064,28 +9071,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  obtenerElementosModal();
-
-  // Interceptar jvxCerrarAuth / apertura automática para evitar el parpadeo de 1 segundo
+  // Ocultar el modal original de perfil si se abre automáticamente tras el login (sin tocar sus estilos)
   var vistaPerfilInit = document.getElementById('jvx-vista-perfil');
   if (vistaPerfilInit) {
     var obsModal = new MutationObserver(function() {
       var correoEl = document.getElementById('jvx-perfil-correo');
       var mail = correoEl ? correoEl.textContent.trim() : '';
       var estaLogueado = !sesionCerradaManual && mail && mail !== 'correo@gmail.com' && mail.indexOf('@') !== -1;
-      var m = obtenerElementosModal();
-      if (!estaLogueado || !m) return;
+      if (!estaLogueado) return;
 
-      // Si el script original intenta abrir el modal grande automáticamente tras iniciar sesión:
       var modalAlias = document.getElementById('jvx-modal-alias');
       var eligiendoAlias = modalAlias && modalAlias.style.display !== 'none';
 
-      if (m.vistaPerfil.style.display !== 'none' && !m.vistaPerfil.dataset.abiertoManual) {
-        // Ocultar al instante (0ms, sin parpadeo)
-        m.fondoOverlay.style.display = 'none';
-        m.vistaPerfil.style.display = 'none';
+      if (vistaPerfilInit.style.display !== 'none') {
+        if (typeof jvxCerrarAuth === 'function') jvxCerrarAuth();
 
-        // Si NO es cuenta nueva eligiendo alias, lanzar toast de bienvenida
         if (!eligiendoAlias && bienvenidaMostradaPara !== mail) {
           bienvenidaMostradaPara = mail;
           var aliasGuardado = localStorage.getItem('jvx_alias_' + mail);
@@ -9104,14 +9104,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnCerrar) {
       sesionCerradaManual = true;
       bienvenidaMostradaPara = '';
-      var m = obtenerElementosModal();
-      if (m) delete m.vistaPerfil.dataset.abiertoManual;
+      var capa = document.getElementById('jvx-dropdown-cuenta-propio');
+      if (capa) capa.style.display = 'none';
       var correoEl = document.getElementById('jvx-perfil-correo');
       var aliasEl = document.getElementById('jvx-perfil-alias');
       if (correoEl) correoEl.textContent = 'correo@gmail.com';
       if (aliasEl) aliasEl.textContent = 'Usuario';
       resetearBotonSuperior();
-      restaurarModalLogin();
       return;
     }
 
@@ -9119,24 +9118,13 @@ document.addEventListener("DOMContentLoaded", () => {
     var mail = correoEl ? correoEl.textContent.trim() : '';
     var estaLogueado = !sesionCerradaManual && mail && mail !== 'correo@gmail.com' && mail.indexOf('@') !== -1;
 
-    // 2. Al tocar el botón superior
+    // 2. Al tocar el botón superior cuando ya inició sesión -> abre nuestro dropdown propio
     var btnTop = e.target.closest ? e.target.closest('#jvx-boton-perfil-solo-ui') : null;
-    if (btnTop) {
-      if (estaLogueado) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        var m = obtenerElementosModal();
-        var yaAbierto = m && m.fondoOverlay.style.display !== 'none' && m.vistaPerfil.style.display !== 'none';
-        if (yaAbierto) {
-          delete m.vistaPerfil.dataset.abiertoManual;
-          if (typeof jvxCerrarAuth === 'function') jvxCerrarAuth();
-        } else if (m) {
-          m.vistaPerfil.dataset.abiertoManual = '1';
-          abrirMenuPerfil();
-        }
-      } else {
-        restaurarModalLogin();
-      }
+    if (btnTop && estaLogueado) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var capa = actualizarDatosDropdown();
+      capa.style.display = (capa.style.display === 'flex') ? 'none' : 'flex';
       return;
     }
 
@@ -9145,33 +9133,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnLogin && (btnLogin.textContent.indexOf('Google') !== -1 || btnLogin.textContent.indexOf('Ingresar') !== -1)) {
       sesionCerradaManual = false;
     }
-
-    // 4. Si termina de guardar alias u omitir en cuenta nueva, asegurar que el modal de perfil quede cerrado
-    if (btnLogin && (btnLogin.textContent.indexOf('Guardar') !== -1 || btnLogin.textContent.indexOf('Omitir') !== -1)) {
-      setTimeout(function() {
-        var m = obtenerElementosModal();
-        if (m && !m.vistaPerfil.dataset.abiertoManual) {
-          m.fondoOverlay.style.display = 'none';
-          m.vistaPerfil.style.display = 'none';
-        }
-      }, 150);
-    }
-
-    // 5. Cerrar menú pequeño al tocar fuera
-    var m = obtenerElementosModal();
-    if (estaLogueado && m && m.fondoOverlay.style.display !== 'none' && m.vistaPerfil.style.display !== 'none') {
-      if (!m.cajaModal.contains(e.target)) {
-        delete m.vistaPerfil.dataset.abiertoManual;
-        if (typeof jvxCerrarAuth === 'function') jvxCerrarAuth();
-      }
-    }
   }, true);
 
   function sincronizarUIUsuario() {
     var correoEl = document.getElementById('jvx-perfil-correo');
     var aliasEl = document.getElementById('jvx-perfil-alias');
     var fotoEl = document.getElementById('jvx-perfil-foto');
-    var refEl = document.getElementById('jvx-codigo-referido');
 
     var btnTop = document.getElementById('jvx-boton-perfil-solo-ui');
     var svgInvitado = document.getElementById('jvx-header-svg-invitado');
@@ -9187,7 +9154,6 @@ document.addEventListener("DOMContentLoaded", () => {
       var modalAlias = document.getElementById('jvx-modal-alias');
       var eligiendoAlias = modalAlias && modalAlias.style.display !== 'none';
 
-      // Si ya tiene cuenta (alias o avatar guardado) y no está eligiendo alias, lanzar toast si aún no se mostró
       if ((aliasGuardado || avatarGuardado) && !eligiendoAlias && bienvenidaMostradaPara !== mail) {
         bienvenidaMostradaPara = mail;
         var nombreToast = aliasGuardado || (aliasEl && aliasEl.textContent.trim() !== 'Usuario' ? aliasEl.textContent.trim() : mail.split('@')[0]);
@@ -9217,28 +9183,18 @@ document.addEventListener("DOMContentLoaded", () => {
         btnTop.style.setProperty('background', 'rgba(239, 68, 68, 0.16)', 'important');
         btnTop.style.setProperty('border-color', 'rgba(239, 68, 68, 0.5)', 'important');
       }
-
-      if (refEl) {
-        var prefijo = mail.split('@')[0].replace(/[^a-zA-Z0-9]/g, '').substring(0, 4).toUpperCase();
-        var hash = 0;
-        for (var i = 0; i < mail.length; i++) {
-          hash = ((hash << 5) - hash) + mail.charCodeAt(i);
-          hash |= 0;
-        }
-        var num = Math.abs(hash % 900) + 100;
-        refEl.textContent = 'JVX-' + prefijo + num;
-      }
     } else {
       resetearBotonSuperior();
-      restaurarModalLogin();
     }
   }
 
   window.jvxCopiarReferido = function() {
-    var codigo = document.getElementById('jvx-codigo-referido').textContent.trim();
+    var refEl = document.getElementById('jvx-codigo-referido-drop') || document.getElementById('jvx-codigo-referido');
+    var codigo = refEl ? refEl.textContent.trim() : 'JVX-000';
     var link = window.location.origin + '/?ref=' + codigo;
     navigator.clipboard.writeText(link).then(function() {
-      var btn = document.getElementById('jvx-btn-copiar-ref');
+      var btn = document.getElementById('jvx-btn-copiar-ref-drop') || document.getElementById('jvx-btn-copiar-ref');
+      if (!btn) return;
       var orig = btn.textContent;
       btn.textContent = '¡Copiado!';
       btn.style.background = '#22c55e';
