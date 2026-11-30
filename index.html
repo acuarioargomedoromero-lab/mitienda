@@ -3781,878 +3781,444 @@ function limpiarYCerrarCarrito() {
     window.totalConComision = 0;
       
 </script>
- <!-- NUEVO BOTÓN UNIFICADO DE MÉTODOS DE PAGO -->
-<div style="text-align: center; margin-top: 15px; margin-bottom: 15px;">
-    <button type="button" onclick="document.getElementById('modal-qr-pago').style.display='block'" style="width: 100%; max-width: 360px; padding: 12px; background: rgba(255, 255, 255, 0.03); border: 1px dashed #333333; border-radius: 10px; color: #ffffff; font-weight: bold; cursor: pointer;">
-        💳 <span id="metodo-elegido-txt" style="color: #00e575;">ELEGIR MÉTODO DE PAGO ( NINGUNO )</span>
-    </button>
-</div>
+<!-- ========================================================= -->
+<!-- CHECKOUT FINTECH LIMPIO (YAPE PRIMERO + WALLETS COMPACTOS) -->
+<!-- ========================================================= -->
+<div id="jvx-carrito-checkout" style="margin-top: 16px; padding-bottom: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
 
+  <!-- 1. SELECTOR DE MÉTODO DE PAGO -->
+  <button type="button" id="jvx-btn-abrir-pagos" onclick="jvxAbrirModalPagos()" style="
+    width: 100%;
+    background: #181a20;
+    border: 1px solid #2b303d;
+    border-radius: 14px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  ">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div id="jvx-selector-icono" style="
+        width: 34px; height: 34px; border-radius: 10px; background: #222632;
+        display: flex; align-items: center; justify-content: center; font-size: 16px;
+      ">💳</div>
+      <div style="text-align: left;">
+        <div style="font-size: 11px; color: #848e9c; font-weight: 500;">Método de pago</div>
+        <div id="jvx-selector-texto" style="font-size: 14px; font-weight: 600; color: #ffffff; margin-top: 1px;">Seleccionar forma de pago</div>
+      </div>
+    </div>
+    <span style="font-size: 12px; font-weight: 600; color: #00e575; background: rgba(0, 229, 117, 0.1); padding: 5px 10px; border-radius: 8px;">Elegir</span>
+  </button>
 
+  <!-- 2. RESUMEN DE TOTAL Y DESGLOSE -->
+  <div id="contenedor-total-fijo" style="margin-top: 12px; background: #181a20; border: 1px solid #2b303d; border-radius: 14px; padding: 14px 16px;">
+    <div onclick="jvxToggleDesglose()" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+      <span style="font-size: 14px; font-weight: 600; color: #eaecef;">Total a pagar</span>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span id="total-carrito" style="font-size: 19px; font-weight: 700; color: #00e575;">S/ 0.00</span>
+        <svg id="svg-flecha-desglose" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#848e9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s;">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </div>
 
-<!-- ======================================================== -->
-<!--  BLOQUE DEFINITIVO: MODAL CON TAMAÑO DE LOGOS ESTÁNDAR    -->
-<!-- ======================================================== -->
-
-<!-- CONTENEDOR NEGRO DE FONDO -->
-<div id="modal-qr-pago" style="display: none; position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; background: rgba(0, 0, 0, 0.85) !important; z-index: 999999 !important;">
-    
-    <!-- CAJA DEL MENÚ FORZADA EN EL CENTRO EXACTO -->
-    <div style="background: #1c1d22; padding: 25px 20px; border-radius: 12px; max-width: 360px; width: 90%; position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; border: 1px solid #2d3139; box-shadow: 0 10px 30px rgba(0,0,0,0.6); margin: 0 !important;">
-        
-        <!-- Botón Cerrar (X) -->
-        <button type="button" onclick="document.getElementById('modal-qr-pago').style.display = 'none';" style="position: absolute; top: 12px; right: 15px; background: none; border: none; color: #8a8a8a; font-size: 18px; cursor: pointer; font-weight: bold; padding: 5px;">✕</button>
-        
-        <h3 style="color: #00e575; margin-top: 5px; margin-bottom: 5px; font-family: sans-serif; font-size: 15px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; text-align: center;">
-            ✨ Métodos de Pago
-        </h3> 
-        <p style="color: #666; font-size: 11px; text-align: center; margin-top: 0; margin-bottom: 20px; font-family: sans-serif;">Selecciona tu forma de pago autorizada</p>
-
-                <!-- Opciones de Selección con Logos más Grandes, Redondeados y Títulos Limpios -->
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-            
-            <!-- Opción 1: Yape -->
-            <div onclick="window.gestionarMetodoSeleccionado('Yape');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; gap: 15px;">
-                <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #000; border-radius: 8px; overflow: hidden; padding: 2px; border: 1px solid #222;">
-                    <img src="Yape.png" alt="Yape" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">
-                </div>
-                <div style="text-align: left;">
-                    <p style="color: #ff007f; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">YAPE</p>
-                    <span style="color: #777; font-size: 10.5px; font-family: sans-serif; display: block;">Pago instantáneo sin comisiones extra.</span>
-                </div>
-            </div>
-
-            <!-- Opción 2: Plin -->
-            <div onclick="window.gestionarMetodoSeleccionado('Plin');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; gap: 15px;">
-                <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #000; border-radius: 8px; overflow: hidden; padding: 2px; border: 1px solid #222;">
-                    <img src="Plin.png" alt="Plin" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">
-                </div>
-                <div style="text-align: left;">
-                    <p style="color: #00d2c4; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">PLIN</p>
-                    <span style="color: #777; font-size: 10.5px; font-family: sans-serif; display: block;">Transferencia directa e inmediata.</span>
-                </div>
-            </div>
-
-            <!-- Opción 3: Tarjeta -->
-            <div onclick="window.gestionarMetodoSeleccionado('Tarjeta');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; gap: 15px;">
-                <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #ffffff; border-radius: 8px; overflow: hidden; padding: 4px; border: 1px solid #ddd;">
-                    <img src="Tarjeta.jpg" alt="Tarjetas" style="width: 100%; height: 100%; object-fit: contain; border-radius: 4px;">
-                </div>
-                <div style="text-align: left;">
-                    <p style="color: #ffffff; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">TARJETA (Crédito / Débito)</p>
-                    <span style="color: #8a8a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Visa, Mastercard, Amex, Diners, etc.</span>
-                    <div style="color: #ff0044; font-size: 10px; font-weight: bold; margin-top: 3px; font-family: sans-serif;">⚡ Lleva comisión automática de pasarela</div>
-                </div>
-            </div>
-
-<!-- Opción 4: PagoEfectivo -->
-<div id="opcion-pagoefectivo" onclick="window.verificarPagoEfectivo()" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: not-allowed; display: flex; align-items: center; gap: 15px; opacity: 0.45; filter: grayscale(100%); transition: all 0.25s ease;">
-  <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #fff; border-radius: 6px; overflow: hidden;">
-    <img src="Efectivo .jpeg" alt="PagoEfectivo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+    <div id="panel-desglose-comisiones" style="display: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid #252934; font-size: 13px; color: #848e9c;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+        <span>Subtotal</span>
+        <span id="desglose-base" style="color: #eaecef; font-weight: 500;">S/ 0.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between;">
+        <span id="desglose-label-cargo">Cargo por procesamiento</span>
+        <span id="desglose-comision" style="color: #94a3b8; font-weight: 500;">S/ 0.00</span>
+      </div>
+    </div>
   </div>
-  <div style="text-align: left; flex: 1;">
-    <p style="color: #ffb703; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">PAGO EFECTIVO <span id="tag-minimo-pe" style="background: #222; color: #ffb703; font-size: 9.5px; padding: 2px 6px; border-radius: 4px; margin-left: 5px;">Mín. S/ 50</span></p>
-    <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Banca móvil o agentes autorizados con código CIP.</span>
-    <div style="color: #ffb703; font-size: 10px; font-weight: bold; margin-top: 3px; font-family: sans-serif;">⚡ Lleva comisión automática de pasarela</div>
+
+  <!-- 3. BOTÓN PRINCIPAL -->
+  <button type="button" id="jvx-btn-comprar-principal" onclick="jvxProcesarCheckout()" style="
+    width: 100%;
+    margin-top: 14px;
+    background: #00e575;
+    color: #0b0e11;
+    border: none;
+    border-radius: 14px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+  ">
+    <span id="jvx-btn-comprar-texto">Comprar ahora</span>
+  </button>
+
+  <!-- 4. SEGUIR COMPRANDO (CIERRA EL MODAL COMPLETO DEL CARRITO) -->
+  <button type="button" onclick="
+    let padre = this.parentElement;
+    while (padre && padre !== document.body) {
+      if (window.getComputedStyle(padre).position === 'fixed') {
+        padre.style.display = 'none';
+        break;
+      }
+      padre = padre.parentElement;
+    }
+  " style="
+    width: 100%;
+    margin-top: 8px;
+    background: transparent;
+    border: none;
+    color: #848e9c;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px;
+    cursor: pointer;
+  ">
+    ← Volver a la tienda
+  </button>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL DE PAGOS (YAPE PRIMERO + WALLETS COMPACTOS ABAJO)   -->
+<!-- ========================================================= -->
+<div id="jvx-modal-pagos" onclick="if(event.target === this) jvxCerrarModalPagos()" style="
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 999999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+">
+  <div style="
+    background: #13151a;
+    border: 1px solid #262a35;
+    border-radius: 22px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+  ">
+    <!-- Cabecera -->
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+      <div>
+        <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #ffffff;">Método de pago</h3>
+        <p style="margin: 2px 0 0; font-size: 12px; color: #848e9c;">Selecciona cómo deseas pagar tu pedido</p>
+      </div>
+      <button type="button" onclick="jvxCerrarModalPagos()" style="
+        background: #1e222b; border: none; color: #848e9c;
+        width: 30px; height: 30px; border-radius: 50%; font-size: 14px;
+        cursor: pointer; display: flex; align-items: center; justify-content: center;
+      ">✕</button>
+    </div>
+
+    <!-- BLOQUE 1: MÉTODOS PRINCIPALES (YAPE, PLIN, TARJETA, PAGOEFECTIVO) -->
+    <div style="background: #191c23; border: 1px solid #242834; border-radius: 16px; overflow: hidden; margin-bottom: 14px;">
+
+      <!-- Yape -->
+      <div onclick="jvxSeleccionarMetodo('yape', 'Yape', '💜', 0, 0)" style="
+        padding: 12px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid #232732;
+      ">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="Yape.png" alt="Yape" style="width: 34px; height: 34px; border-radius: 9px; object-fit: cover;">
+          <div>
+            <div style="font-size: 14px; font-weight: 600; color: #f5f5f5;">Yape</div>
+            <div style="font-size: 11px; color: #848e9c;">Transferencia directa</div>
+          </div>
+        </div>
+        <span style="color: #687385; font-size: 16px;">›</span>
+      </div>
+
+      <!-- Plin -->
+      <div onclick="jvxSeleccionarMetodo('plin', 'Plin', '🩵', 0, 0)" style="
+        padding: 12px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid #232732;
+      ">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="Plin.png" alt="Plin" style="width: 34px; height: 34px; border-radius: 9px; object-fit: cover;">
+          <div>
+            <div style="font-size: 14px; font-weight: 600; color: #f5f5f5;">Plin</div>
+            <div style="font-size: 11px; color: #848e9c;">Transferencia inmediata</div>
+          </div>
+        </div>
+        <span style="color: #687385; font-size: 16px;">›</span>
+      </div>
+
+      <!-- Tarjeta -->
+      <div onclick="jvxSeleccionarMetodo('tarjeta', 'Tarjeta de Crédito / Débito', '💳', 0.047082, 1.18)" style="
+        padding: 12px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid #232732;
+      ">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 34px; height: 34px; border-radius: 9px; background: #232836; display: flex; align-items: center; justify-content: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; color: #f5f5f5;">Tarjeta de crédito o débito</div>
+            <div style="font-size: 11px; color: #848e9c;">Visa, Mastercard, Amex, Diners</div>
+          </div>
+        </div>
+        <span style="color: #687385; font-size: 16px;">›</span>
+      </div>
+
+      <!-- PagoEfectivo -->
+      <div onclick="jvxSeleccionarMetodo('pagoefectivo', 'PagoEfectivo (CIP)', '🧾', 0.047082, 1.18)" style="
+        padding: 12px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      ">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="Efectivo .jpeg" alt="PagoEfectivo" style="width: 34px; height: 34px; border-radius: 9px; object-fit: cover;">
+          <div>
+            <div style="font-size: 14px; font-weight: 600; color: #f5f5f5;">PagoEfectivo</div>
+            <div style="font-size: 11px; color: #848e9c;">Código CIP · Banca móvil y agentes</div>
+          </div>
+        </div>
+        <span style="color: #687385; font-size: 16px;">›</span>
+      </div>
+
+    </div>
+
+    <!-- BLOQUE 2: BILLETERAS DIGITALES COMPACTAS LADO A LADO (GOOGLE PAY & APPLE PAY) -->
+    <div style="font-size: 11px; font-weight: 500; color: #848e9c; margin-bottom: 8px; padding-left: 2px;">
+      Billeteras digitales (tarjetas virtuales)
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
+      
+      <!-- Botón Google Pay compacto -->
+      <button type="button" onclick="jvxSeleccionarMetodo('googlepay', 'Google Pay', 'GPay', 0.047082, 1.18)" style="
+        background: #0b0d10;
+        border: 1px solid #2f3441;
+        border-radius: 10px;
+        height: 38px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      ">
+        <svg height="16" viewBox="0 0 41 17" xmlns="http://www.w3.org/2000/svg" aria-label="G Pay">
+          <path fill="#FFFFFF" d="M19.526 2.635v4.083h2.518c.6 0 1.096-.202 1.488-.605.403-.402.605-.882.605-1.437 0-.544-.202-1.018-.605-1.422-.392-.413-.888-.62-1.488-.62h-2.518zm0 5.52v4.736h-1.504V1.198h3.99c1.013 0 1.873.337 2.582 1.012.72.675 1.08 1.497 1.08 2.466 0 .991-.36 1.819-1.08 2.482-.697.665-1.559.996-2.583.996h-2.485v.001zm7.394 1.988c0 .392.166.718.499.98.332.262.722.392 1.168.392.632 0 1.196-.234 1.692-.702.496-.469.744-1.019.744-1.65-.468-.37-1.122-.555-1.962-.555-.61 0-1.12.148-1.528.442-.409.294-.613.658-.613 1.093zm1.946-5.585c1.112 0 1.989.297 2.633.89.643.594.964 1.408.964 2.442v4.936h-1.438v-1.11h-.065c-.622.915-1.45 1.372-2.486 1.372-.882 0-1.621-.262-2.215-.785-.594-.523-.891-1.176-.891-1.96 0-.828.313-1.487.939-1.977.627-.49 1.463-.735 2.51-.735.893 0 1.629.164 2.207.49v-.343c0-.523-.207-.966-.621-1.33-.414-.365-.9-.547-1.456-.547-.839 0-1.503.354-1.994 1.062l-1.324-.833c.73-1.045 1.809-1.568 3.237-1.568zm11.787.261l-5.02 11.545h-1.553l1.864-4.034-3.303-7.51h1.635l2.387 5.76h.033l2.322-5.76h1.635z"/>
+          <path fill="#4285F4" d="M13.448 7.134c0-.473-.04-.93-.116-1.366H6.98v2.588h3.634a3.11 3.11 0 0 1-1.348 2.042v1.68h2.178c1.276-1.176 2.004-2.907 2.004-4.944z"/>
+          <path fill="#34A853" d="M6.98 13.7c1.82 0 3.35-.601 4.466-1.627l-2.178-1.68c-.605.406-1.38.648-2.288.648-1.758 0-3.248-1.186-3.78-2.782H.95v1.732A6.743 6.743 0 0 0 6.98 13.7z"/>
+          <path fill="#FBBC04" d="M3.2 8.26a4.05 4.05 0 0 1 0-2.578V3.95H.95a6.748 6.748 0 0 0 0 6.042L3.2 8.26z"/>
+          <path fill="#EA4335" d="M6.98 2.9c.99 0 1.88.34 2.58 1.008l1.932-1.932C10.326.887 8.797.24 6.98.24A6.743 6.743 0 0 0 .95 3.95l2.25 1.732C3.732 4.086 5.222 2.9 6.98 2.9z"/>
+        </svg>
+      </button>
+
+      <!-- Botón Apple Pay compacto -->
+      <button type="button" onclick="jvxSeleccionarMetodo('applepay', 'Apple Pay', 'APay', 0.047082, 1.18)" style="
+        background: #0b0d10;
+        border: 1px solid #2f3441;
+        border-radius: 10px;
+        height: 38px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      ">
+        <svg height="16" viewBox="0 0 42 17" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg" aria-label="Apple Pay">
+          <path d="M7.94 3.44c.47-.58.79-1.38.7-2.18-.68.03-1.51.45-2 1.03-.43.5-.81 1.32-.71 2.1.76.06 1.54-.38 2.01-.95zm.69 1.18c-1.11-.07-2.06.63-2.59.63-.53 0-1.35-.6-2.23-.58-1.15.02-2.21.67-2.8 1.7-1.2 2.08-.31 5.16.85 6.85.57.82 1.25 1.75 2.14 1.71.86-.03 1.19-.55 2.22-.55 1.03 0 1.33.55 2.23.53.92-.02 1.5-.83 2.07-1.66.65-.95.92-1.88.94-1.93-.02-.01-1.8-.69-1.82-2.75-.02-1.72 1.4-2.55 1.47-2.59-.81-1.18-2.06-1.31-2.48-1.36zM18.96 2.18h3.48c2.02 0 3.43 1.39 3.43 3.41 0 2.03-1.44 3.43-3.49 3.43h-2.24v4.41h-1.18V2.18zm1.18 1.03v4.78h1.95c1.49 0 2.34-.8 2.34-2.39 0-1.59-.85-2.39-2.34-2.39h-1.95zm6.57 7.89c0-1.36 1.03-2.19 2.86-2.3l2.11-.13v-.6c0-.87-.58-1.38-1.55-1.38-.82 0-1.41.39-1.54 1.01h-1.08c.09-1.16 1.12-1.98 2.66-1.98 1.61 0 2.64.85 2.64 2.22v5.49h-1.1v-1.31h-.03c-.45.86-1.38 1.41-2.39 1.41-1.49 0-2.58-.95-2.58-2.43zm4.97-.65v-.66l-1.91.12c-1.16.07-1.79.52-1.79 1.24 0 .74.63 1.22 1.55 1.22 1.21 0 2.15-.82 2.15-1.92zm3.26 5.42v-.97c.16.04.45.06.63.06.65 0 1.02-.28 1.26-1.01l.14-.43-2.83-7.82h1.25l2.16 6.46h.03l2.16-6.46h1.21l-2.94 8.21c-.59 1.65-1.26 2.03-2.54 2.03-.18 0-.42-.02-.53-.07z"/>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- BLOQUE 3: INTERNACIONAL Y CRIPTO (DESPLEGABLE COMPACTO) -->
+    <div>
+      <button type="button" onclick="
+        const box = document.getElementById('jvx-otros-internacional');
+        const abierto = box.style.display === 'block';
+        box.style.display = abierto ? 'none' : 'block';
+        document.getElementById('jvx-flecha-int').innerText = abierto ? '▾' : '▴';
+      " style="
+        width: 100%; background: #191c23; border: 1px solid #242834; border-radius: 12px; color: #cbd5e1;
+        font-size: 12px; font-weight: 600; display: flex; align-items: center;
+        justify-content: space-between; cursor: pointer; padding: 11px 14px;
+      ">
+        <span>🌍 Pagos internacionales y cripto</span>
+        <span id="jvx-flecha-int" style="color: #848e9c;">▾</span>
+      </button>
+
+      <div id="jvx-otros-internacional" style="display: none; margin-top: 8px; background: #191c23; border: 1px solid #242834; border-radius: 14px; overflow: hidden;">
+        <!-- PayPal -->
+        <div onclick="jvxSeleccionarMetodo('paypal', 'PayPal (USD)', '🅿️', 0.054, 1.15)" style="
+          padding: 11px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+          border-bottom: 1px solid #232732;
+        ">
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <img src="Paypal1.png" alt="PayPal" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover;">
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: #f5f5f5;">PayPal</div>
+              <div style="font-size: 11px; color: #848e9c;">Pago en USD</div>
+            </div>
+          </div>
+          <span style="color: #687385; font-size: 16px;">›</span>
+        </div>
+
+        <!-- Binance Pay -->
+        <div onclick="jvxSeleccionarMetodo('binance', 'Binance Pay (USDT)', '🪙', 0, 0)" style="
+          padding: 11px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+          border-bottom: 1px solid #232732;
+        ">
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <img src="Binance2.jpeg" alt="Binance" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover;">
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: #f5f5f5;">Binance Pay (USDT)</div>
+              <div style="font-size: 11px; color: #848e9c;">Transferencia directa</div>
+            </div>
+          </div>
+          <span style="color: #687385; font-size: 16px;">›</span>
+        </div>
+
+        <!-- Países LATAM -->
+        <div style="padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+          <div onclick="jvxSeleccionarMetodo('latam_ar', 'Argentina (ARS)', '🇦🇷', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇦🇷 Argentina</div>
+          <div onclick="jvxSeleccionarMetodo('latam_co', 'Colombia (COP)', '🇨🇴', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇨🇴 Colombia</div>
+          <div onclick="jvxSeleccionarMetodo('latam_br', 'Brasil (PIX)', '🇧🇷', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇧🇷 Brasil</div>
+          <div onclick="jvxSeleccionarMetodo('latam_cl', 'Chile (CLP)', '🇨🇱', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇨🇱 Chile</div>
+          <div onclick="jvxSeleccionarMetodo('latam_ec', 'Ecuador (USD)', '🇪🇨', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇪🇨 Ecuador</div>
+          <div onclick="jvxSeleccionarMetodo('latam_mx', 'México (MXN)', '🇲🇽', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇲🇽 México</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie de seguridad limpio -->
+    <div style="margin-top: 16px; text-align: center;">
+      <span style="font-size: 11px; color: #687385;">🔒 Transacciones 100% protegidas y verificadas</span>
+    </div>
   </div>
 </div>
 
-<!-- Aviso dinámico cuando el monto es menor a S/ 50 -->
-<div id="aviso-pagoefectivo" style="display: none; background: rgba(255, 183, 3, 0.12); border: 1px solid #ffb703; color: #ffd166; padding: 10px 12px; border-radius: 8px; font-size: 11.5px; font-family: sans-serif; text-align: center; line-height: 1.4;">
-  ⚠️ <b>Monto mínimo requerido:</b> PagoEfectivo solo está disponible para compras desde <b>S/ 50.00</b>. Usa Yape o Plin para montos menores.
-</div>
-
+<!-- ========================================================= -->
+<!-- LÓGICA DE CÁLCULO DE COMISIONES Y ACTUALIZACIÓN EN VIVO   -->
+<!-- ========================================================= -->
 <script>
 (function() {
-  // Busca el monto total actual en tu carrito leyendo el símbolo S/
-  function obtenerMontoCarrito() {
-    const posiblesIds = ['cart-total', 'total-carrito', 'subtotal-carrito', 'monto-total'];
-    for (let id of posiblesIds) {
-      const el = document.getElementById(id);
-      if (el && el.innerText.includes('S/')) {
-        return parseFloat(el.innerText.replace(/[^0-9.]/g, '')) || 0;
-      }
-    }
-    // Respaldo automático: lee los textos de precios en el carrito
-    let maxMonto = 0;
-    document.querySelectorAll('span, p, div, strong, b').forEach(el => {
-      if (el.children.length === 0 && /S\/\s*\d+(\.\d+)?/.test(el.innerText)) {
-        const val = parseFloat(el.innerText.replace(/[^0-9.]/g, ''));
-        if (!isNaN(val) && val > maxMonto && val < 50000) {
-          maxMonto = val;
-        }
-      }
+  window.jvxMetodoActual = null;
+  window.jvxComisionPct = 0;
+  window.jvxComisionFija = 0;
+
+  window.jvxAbrirModalPagos = function() {
+    const m = document.getElementById('jvx-modal-pagos');
+    if (m) m.style.display = 'flex';
+  };
+
+  window.jvxCerrarModalPagos = function() {
+    const m = document.getElementById('jvx-modal-pagos');
+    if (m) m.style.display = 'none';
+  };
+
+  window.jvxToggleDesglose = function() {
+    const panel = document.getElementById('panel-desglose-comisiones');
+    const flecha = document.getElementById('svg-flecha-desglose');
+    if (!panel) return;
+    const visible = panel.style.display === 'block';
+    panel.style.display = visible ? 'none' : 'block';
+    if (flecha) flecha.style.transform = visible ? 'rotate(0deg)' : 'rotate(180deg)';
+  };
+
+  function obtenerSubtotalBase() {
+    let suma = 0;
+    const items = document.querySelectorAll('#cart-items [data-price], .cart-item-price, #lista-carrito span');
+    items.forEach(el => {
+      const m = el.innerText.match(/S\/\s*(\d+(\.\d+)?)/);
+      if (m) suma += parseFloat(m[1]);
     });
-    return maxMonto;
-  }
+    if (suma > 0) return suma;
 
-  // Enciende o apaga el botón según si llega a S/ 50
-  function sincronizarEstadoPagoEfectivo() {
-    const monto = obtenerMontoCarrito();
-    const btnPE = document.getElementById('opcion-pagoefectivo');
-    const tagMin = document.getElementById('tag-minimo-pe');
-    const aviso = document.getElementById('aviso-pagoefectivo');
-
-    if (!btnPE) return;
-
-    if (monto >= 50) {
-      btnPE.style.opacity = '1';
-      btnPE.style.filter = 'none';
-      btnPE.style.cursor = 'pointer';
-      if (tagMin) tagMin.style.display = 'none';
-      if (aviso) aviso.style.display = 'none';
-    } else {
-      btnPE.style.opacity = '0.45';
-      btnPE.style.filter = 'grayscale(100%)';
-      btnPE.style.cursor = 'not-allowed';
-      if (tagMin) tagMin.style.display = 'inline-block';
+    if (window.jvxSubtotalGuardado && window.jvxSubtotalGuardado > 0) return window.jvxSubtotalGuardado;
+    const totalEl = document.getElementById('total-carrito');
+    if (totalEl) {
+      const m = totalEl.innerText.match(/S\/\s*(\d+(\.\d+)?)/);
+      if (m) return parseFloat(m[1]);
     }
+    return 0;
   }
 
-  // Acción al tocar el botón
-  window.verificarPagoEfectivo = function() {
-    const monto = obtenerMontoCarrito();
-    const aviso = document.getElementById('aviso-pagoefectivo');
+  window.jvxRecalcularCarrito = function() {
+    const base = obtenerSubtotalBase();
+    if (!window.jvxMetodoActual || base <= 0) {
+      window.jvxSubtotalGuardado = base;
+    }
 
-    if (monto < 50) {
-      aviso.style.display = 'block';
-      clearTimeout(window.timerAvisoPE);
-      window.timerAvisoPE = setTimeout(() => { aviso.style.display = 'none'; }, 4500);
-    } else {
-      aviso.style.display = 'none';
-      if (typeof window.gestionarMetodoSeleccionado === 'function') {
-        window.gestionarMetodoSeleccionado('PagoEfectivo');
-      }
+    let totalFinal = base;
+    let comision = 0;
+
+    if (base > 0 && (window.jvxComisionPct > 0 || window.jvxComisionFija > 0)) {
+      totalFinal = (base + window.jvxComisionFija) / (1 - window.jvxComisionPct);
+      totalFinal = Math.ceil(totalFinal * 100) / 100;
+      comision = +(totalFinal - base).toFixed(2);
+    }
+
+    window.comisionCalculada = comision;
+    window.totalConComision = totalFinal;
+
+    const elTotal = document.getElementById('total-carrito');
+    const elBase = document.getElementById('desglose-base');
+    const elCom = document.getElementById('desglose-comision');
+    const elBtnTxt = document.getElementById('jvx-btn-comprar-texto');
+
+    if (elTotal) elTotal.innerText = 'S/ ' + totalFinal.toFixed(2);
+    if (elBase) elBase.innerText = 'S/ ' + base.toFixed(2);
+    if (elCom) elCom.innerText = 'S/ ' + comision.toFixed(2);
+
+    if (elBtnTxt && window.jvxMetodoActual) {
+      const esPasarela = ['tarjeta', 'googlepay', 'applepay', 'pagoefectivo', 'paypal'].includes(window.jvxMetodoActual.id);
+      elBtnTxt.innerText = esPasarela
+        ? `Pagar S/ ${totalFinal.toFixed(2)} ahora`
+        : `Continuar pedido (S/ ${totalFinal.toFixed(2)})`;
     }
   };
 
-  // Revisa automáticamente cada medio segundo por si abren el modal o cambian productos
-  setInterval(sincronizarEstadoPagoEfectivo, 500);
+  window.jvxSeleccionarMetodo = function(id, nombre, icono, pct, fijo) {
+    const base = obtenerSubtotalBase();
+    if (id === 'pagoefectivo' && base > 0 && base < 5) {
+      alert('El monto mínimo para PagoEfectivo es S/ 5.00.');
+      return;
+    }
+
+    window.jvxMetodoActual = { id, nombre };
+    window.jvxComisionPct = pct;
+    window.jvxComisionFija = fijo;
+
+    const txtSel = document.getElementById('jvx-selector-texto');
+    const icoSel = document.getElementById('jvx-selector-icono');
+    if (txtSel) txtSel.innerText = nombre;
+    if (icoSel) icoSel.innerText = icono === 'GPay' ? '🇬' : (icono === 'APay' ? '📱' : icono);
+
+    const panel = document.getElementById('panel-desglose-comisiones');
+    const flecha = document.getElementById('svg-flecha-desglose');
+    if (panel && (pct > 0 || fijo > 0)) {
+      panel.style.display = 'block';
+      if (flecha) flecha.style.transform = 'rotate(180deg)';
+    }
+
+    window.jvxRecalcularCarrito();
+    window.jvxCerrarModalPagos();
+  };
+
+  window.jvxProcesarCheckout = function() {
+    if (!window.jvxMetodoActual) {
+      window.jvxAbrirModalPagos();
+      return;
+    }
+    alert('Método seleccionado: ' + window.jvxMetodoActual.nombre + ' | Total: S/ ' + (window.totalConComision || 0).toFixed(2));
+  };
 })();
 </script>
 
-          <!-- Botón interruptor para navegar entre Perú, Internacional y Más Países -->
-<div id="btn-alternar-metodos" onclick="window.alternarVistaPagos()" style="color: #00e575; cursor: pointer; padding: 12px 4px; font-size: 13.5px; user-select: none; font-weight: bold; display: flex; align-items: center; gap: 8px; margin-top: 4px; transition: all 0.2s ease;">
-  <svg id="flecha-alternar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e575" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.25s ease;">
-    <polyline points="6 9 12 15 18 9"></polyline>
-  </svg>
-  <span id="texto-alternar">Ver otros métodos de pago</span>
-</div>
-
-<!-- Contenedor de Otros Métodos (Vista 2) -->
-<div id="contenedor-otros-metodos" style="display: none; flex-direction: column; gap: 12px; width: 100%;">
-
-  <!-- Opción 5: PayPal (Encendido y activo) -->
-  <div onclick="window.gestionarMetodoSeleccionado('PayPal');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #fff; border-radius: 6px;">
-      <img src="Paypal1.png" alt="PayPal" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #0070ba; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">PAYPAL</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Paga de forma segura con tu saldo o tarjetas asociadas.</span>
-      <div style="color: #ff0044; font-size: 10px; font-weight: bold; margin-top: 3px; font-family: sans-serif;">⚡ Lleva comisión automática de pasarela</div>
-    </div>
-  </div>
-
-  <!-- Opción 6: Binance (Encendido y activo) -->
-  <div onclick="window.gestionarMetodoSeleccionado('Binance');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #000; border-radius: 6px;">
-      <img src="Binance2.jpeg" alt="Binance" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #f3ba2f; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">BINANCE PAY</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Transfiere de forma rápida desde tu billetera cripto.</span>
-    </div>
-  </div>
-
-  <!-- Opción 7: Mercado Pago (Argentina) -->
-  <div onclick="window.gestionarMetodoSeleccionado('Argentina - Mercado Pago / CVU');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #009ee322; border: 1px solid #009ee366; border-radius: 6px; font-size: 20px;">
-      🇦🇷
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #00b1ea; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">MERCADO PAGO (ARGENTINA)</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Transferencia en Pesos Argentinos (ARS), CVU o Alias.</span>
-    </div>
-  </div>
-
-  <!-- Opción 8: Colombia (Nequi / Bancolombia) -->
-  <div onclick="window.gestionarMetodoSeleccionado('Colombia - Nequi / Daviplata / Bancolombia');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #ff006622; border: 1px solid #ff006666; border-radius: 6px; font-size: 20px;">
-      🇨🇴
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #ff4081; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">NEQUI / BANCOLOMBIA (COL)</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Transferencia directa en Pesos Colombianos (COP) o Daviplata.</span>
-    </div>
-  </div>
-
-  <!-- Opción 9: Brasil (Pix) -->
-  <div onclick="window.gestionarMetodoSeleccionado('Brasil - Pix');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #32bcad22; border: 1px solid #32bcad66; border-radius: 6px; font-size: 20px;">
-      🇧🇷
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #32bcad; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">PIX INMEDIATO (BRASIL)</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Pago instantáneo en Reales Brasileños (BRL) vía llave Pix.</span>
-    </div>
-  </div>
-
-  <!-- Opción 10: Botón para abrir los Países Restantes -->
-  <div onclick="window.abrirMasPaisesLatam()" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #00e57522; border: 1px solid #00e57555; border-radius: 6px; font-size: 20px;">
-      🌎
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #00e575; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">OTROS PAÍSES LATAM →</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Chile (CuentaRUT), Ecuador (Pichincha), Bolivia (QR), México (CLABE).</span>
-    </div>
-  </div>
-
-</div>
-<!-- Contenedor de Países Restantes (Vista 3) -->
-<div id="contenedor-mas-paises" style="display: none; flex-direction: column; gap: 12px; width: 100%;">
-
-  <!-- Chile -->
-  <div onclick="window.gestionarMetodoSeleccionado('Chile - CuentaRUT (Banco Estado)');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #e6394622; border: 1px solid #e6394666; border-radius: 6px; font-size: 20px;">
-      🇨🇱
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #ff5a67; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">CHILE (CLP)</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">CuentaRUT (BancoEstado)</span>
-    </div>
-  </div>
-
-  <!-- Ecuador -->
-  <div onclick="window.gestionarMetodoSeleccionado('Ecuador - Banco Pichincha / Guayaquil');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #ffd16622; border: 1px solid #ffd16666; border-radius: 6px; font-size: 20px;">
-      🇪🇨
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #ffd166; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">ECUADOR (USD)</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Banco Pichincha o Banco Guayaquil</span>
-    </div>
-  </div>
-
-  <!-- Bolivia -->
-  <div onclick="window.gestionarMetodoSeleccionado('Bolivia - Código QR ');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #06d6a022; border: 1px solid #06d6a066; border-radius: 6px; font-size: 20px;">
-      🇧🇴
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #06d6a0; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">BOLIVIA (BOB)</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Código QR</span>
-    </div>
-  </div>
-
-  <!-- México -->
-  <div onclick="window.gestionarMetodoSeleccionado('México - Transferencia CLABE');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #00e57522; border: 1px solid #00e57566; border-radius: 6px; font-size: 20px;">
-      🇲🇽
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #00e575; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">MÉXICO (MXN)</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Transferencia cuenta CLABE</span>
-    </div>
-  </div>
-
-  <!-- Otro País -->
-  <div onclick="window.gestionarMetodoSeleccionado('Otro País');" style="background: #111216; padding: 14px 15px; border-radius: 8px; border: 1px solid #222; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 15px;">
-    <div style="width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; background: #ffb70322; border: 1px solid #ffb70366; border-radius: 6px; font-size: 20px;">
-      🌐
-    </div>
-    <div style="text-align: left; flex: 1;">
-      <p style="color: #ffb703; font-size: 13px; font-weight: bold; margin: 0 0 2px 0;">OTRO PAÍS / REMESA</p>
-      <span style="color: #888a8a; font-size: 10.5px; font-family: sans-serif; display: block;">Consulta disponibilidad para tu país o envío internacional.</span>
-    </div>
-  </div>
-
-</div>
-
-<script>
-  window.nivelVistaPagos = 'peru';
-
-  window.alternarVistaPagos = function() {
-    const btnAlternar = document.getElementById('btn-alternar-metodos');
-    const contenedorOtros = document.getElementById('contenedor-otros-metodos');
-    const contenedorMasPaises = document.getElementById('contenedor-mas-paises');
-    const flecha = document.getElementById('flecha-alternar');
-    const texto = document.getElementById('texto-alternar');
-    const avisoPE = document.getElementById('aviso-pagoefectivo');
-    const contenedorPadre = btnAlternar.parentElement;
-
-    if (window.nivelVistaPagos === 'peru') {
-      window.nivelVistaPagos = 'otros';
-      if (avisoPE) avisoPE.style.display = 'none';
-
-      Array.from(contenedorPadre.children).forEach(el => {
-        if (
-          el !== btnAlternar &&
-          el !== contenedorOtros &&
-          el !== contenedorMasPaises &&
-          el.tagName === 'DIV' &&
-          (el.innerText.includes('YAPE') || el.innerText.includes('PLIN') || el.innerText.includes('TARJETA') || el.innerText.includes('PAGO EFECTIVO'))
-        ) {
-          el.dataset.displayPrevio = el.style.display || 'flex';
-          el.style.display = 'none';
-        }
-      });
-
-      contenedorOtros.style.display = 'flex';
-      contenedorMasPaises.style.display = 'none';
-      flecha.style.transform = 'rotate(180deg)';
-      texto.innerText = 'Volver a métodos principales (Perú)';
-
-    } else if (window.nivelVistaPagos === 'mas_paises') {
-      window.nivelVistaPagos = 'otros';
-      contenedorMasPaises.style.display = 'none';
-      contenedorOtros.style.display = 'flex';
-      flecha.style.transform = 'rotate(180deg)';
-      texto.innerText = 'Volver a métodos principales (Perú)';
-
-    } else {
-      window.nivelVistaPagos = 'peru';
-      contenedorOtros.style.display = 'none';
-      contenedorMasPaises.style.display = 'none';
-
-      Array.from(contenedorPadre.children).forEach(el => {
-        if (
-          el !== btnAlternar &&
-          el !== contenedorOtros &&
-          el !== contenedorMasPaises &&
-          el.tagName === 'DIV' &&
-          (el.innerText.includes('YAPE') || el.innerText.includes('PLIN') || el.innerText.includes('TARJETA') || el.innerText.includes('PAGO EFECTIVO'))
-        ) {
-          el.style.display = el.dataset.displayPrevio || 'flex';
-        }
-      });
-
-      flecha.style.transform = 'rotate(0deg)';
-      texto.innerText = 'Ver otros métodos de pago';
-    }
-  };
-
-  window.abrirMasPaisesLatam = function() {
-    window.nivelVistaPagos = 'mas_paises';
-    document.getElementById('contenedor-otros-metodos').style.display = 'none';
-    document.getElementById('contenedor-mas-paises').style.display = 'flex';
-    document.getElementById('texto-alternar').innerText = '← Volver a otros métodos';
-  };
-</script>
-
-            
-        </div>
-
-        <!-- Apartado de Seguridad Inferior -->
-        <div style="margin-top: 20px; border-top: 1px solid #222; padding-top: 12px; text-align: center;">
-            <p style="color: #8a8a8a; font-size: 11px; margin: 0; font-family: sans-serif; font-weight: bold;">
-                👤 Titular Principal: <span style="color: #fff;">Elvis Argomedo</span>
-            </p>
-            <p style="color: #555; font-size: 9.5px; margin: 4px 0 0 0; font-family: sans-serif;">🔒 Transacciones 100% protegidas y verificadas</p>
-        </div>
-<!-- CEREBRO INTERNO PARA MÉTODOS DE PAGO Y COMISIONES -->
-<script>
-    // Variables globales para guardar la configuración del pago
-    window.metodoSeleccionado = "Ninguno";
-    window.comisionCalculada = 0;
-    window.totalConComision = 0;
-
-    window.gestionarMetodoSeleccionado = function(tipo) {
-        console.log("Método seleccionado:", tipo);
-        window.metodoSeleccionado = tipo;
-            // CANDADO: Si el carrito está en S/ 0.00, limpia el botón a Ninguno y frena todo
-    let spanTotalValidar = document.getElementById('total-carrito');
-    let textoValidar = spanTotalValidar ? spanTotalValidar.innerText : "";
-    let montoValidar = parseFloat(textoValidar.replace(/[^0-9.]/g, '')) || 0;
-
-    if (montoValidar === 0) {
-        let txtMetodoElegido = document.getElementById('metodo-elegido-txt');
-        if (txtMetodoElegido) {
-            txtMetodoElegido.innerHTML = "ELEGIR MÉTODO DE PAGO (NINGUNO)";
-        }
-        window.metodoSeleccionado = "Ninguno";
-        window.comisionCalculada = 0;
-        window.totalConComision = 0;
-        if (spanTotalValidar) spanTotalValidar.innerHTML = "S/ 0.00";
-        return; // Detiene la función por completo
-    }
-
-        // 1. Cambiamos el texto indicativo del botón principal del carrito
-const txtBotonPrincipal = document.getElementById('metodo-elegido-txt');
-if (txtBotonPrincipal) {
-  txtBotonPrincipal.innerText = 'MÉTODO DE PAGO ( ' + tipo.toUpperCase() + ' )';
-  txtBotonPrincipal.style.color = '#00e575';
-}
-
-        // 2. Buscamos el elemento del total en tu carrito
-        const spanTotal = document.getElementById('total-carrito');
-        if (!spanTotal) {
-            console.error("No se encontró el elemento con ID: total-carrito");
-            return;
-        }
         
-     // 3. Recuperamos el precio neto original protegiendo el cambio de moneda de PayPal
-    let totalBase = 0;
-    
-    // Si la pantalla tiene dólares ($), recuperamos los Soles de forma dinámica dividiendo el subtotal sin comisiones
-    if (spanTotal.innerText.includes('$')) {
-        // Buscamos el precio antiguo tachado en gris (que es la base en dólares antes de la comisión de PayPal)
-        let spanTachado = spanTotal.querySelector('span[style*="line-through"]');
-        if (spanTachado) {
-            let montoDolarBase = parseFloat(spanTachado.innerText.replace(/[^0-9.]/g, '')) || 0;
-            totalBase = montoDolarBase * 3.80; // Lo multiplicamos por la tasa para regresar a los Soles exactos
-        } else {
-            // Si por alguna razón no encuentra el tachado, deshacemos la formula matemática de PayPal de forma dinámica
-            let textoDolarTotal = spanTotal.innerText.split(' ')[0].replace(/[^0-9.]/g, '');
-            let totalDolarConComision = parseFloat(textoDolarTotal) || 0;
-            let baseUSD = (totalDolarConComision * 0.946) - 0.30;
-            totalBase = baseUSD * 3.80;
-        }
-    } else {
-        // Flujo normal e independiente para Soles (Yape, Plin, Tarjeta, PagoEfectivo)
-        let textoLimpio = spanTotal.innerText.replace(/[^\d.]/g, '');
-        totalBase = parseFloat(textoLimpio) || 0;
-
-        if (window.totalConComision > 0 && window.comisionCalculada > 0) {
-            totalBase = window.totalConComision - window.comisionCalculada;
-        }
-    }
-    
-    // Forzamos el redondeo limpio a dos decimales
-    totalBase = Math.round(totalBase * 100) / 100;
-
-
-        // 4. Cerramos el modal principal de opciones
-        document.getElementById('modal-qr-pago').style.setProperty('display', 'none', 'important');
-
-        // 5. Evaluamos qué botón presionó el cliente
-                // ==========================================
-        // 1. BLOQUE PARA SELECCIÓN DE YAPE
-        // ==========================================
-            // ==========================================
-        // 1. BLOQUE DE YAPE COMPLETO Y DEFINITIVO
-                // ==========================================
-        // 1. BLOQUE PARA SELECCIÓN DE YAPE (CORREGIDO DESCARGA)
-        // ==========================================
-        if (tipo === 'Yape') {
-            setTimeout(function() {
-                let avisoPrevio = document.getElementById('custom-alert-tarjeta-gaming'); 
-                if (avisoPrevio) avisoPrevio.remove();
-
-                let modalAlert = document.createElement('div');
-                modalAlert.id = 'custom-alert-tarjeta-gaming'; 
-                modalAlert.style.cssText = "position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999999; padding: 20px; box-sizing: border-box;";
-
-                modalAlert.innerHTML = `
-                    <div style="background: #141519; border: 2px solid #7422b2; border-radius: 12px; padding: 25px; max-width: 360px; width: 100%; text-align: center; font-family: sans-serif; box-shadow: 0 8px 24px rgba(116,34,178,0.3);">
-                        
-                        <!-- TÍTULO CHECKOUT SEGURO -->
-                        <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 15px;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e575" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                            <span style="color: #ffffff; font-size: 15px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Checkout Seguro</span>
-                        </div>
-                        <h3 style="color: #a0a5b5; margin: 0 0 16px 0; font-size: 16px; font-weight: normal;">
-                            Transferencia directa por <span style="color: #ffffff; font-weight: bold;">Yape</span>
-                        </h3>
-                        
-                        <p style="color: #a0a5b5; font-size: 13px; margin: 0 0 14px 0; line-height: 1.4;">
-                            Seleccionaste Yape. Este método de pago <span style="color: #ffffff; font-weight: bold; background: rgba(116,34,178,0.2); padding: 2px 4px; border-radius: 4px;">no cuenta con comisiones adicionales</span>.
-                        </p>
-
-                        <!-- Contenedor QR Grande -->
-                        <div style="background: #ffffff; border: 2px solid #7422b2; border-radius: 10px; display: inline-block; width: 180px; height: 180px; overflow: hidden;">
-                            <img id="img-qr-yape-visible" src="yapegxd.png" alt="QR Yape" style="width: 100%; height: 100%; display: block; object-fit: cover;">
-                        </div>
-
-                        <!-- BOTÓN CON EXTRACTOR AUTOMÁTICO DE RUTA -->
-                        <div style="margin: 8px 0 16px 0;">
-                            <a id="btn-descargar-qr-yape" href="#" download="QR_Pago_Yape_JonVxnts.png" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(116, 34, 178, 0.1); color: #c48dfa; border: 1px solid rgba(116, 34, 178, 0.4); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; text-decoration: none; cursor: pointer; transition: background 0.2s;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                                Guardar código QR
-                            </a>
-                        </div>
-
-                        <p style="color: #a0a5b5; font-size: 12px; margin: 0 0 15px 0;">
-                            Por favor, pague al código QR superior para procesar su solicitud.
-                        </p>
-
-                        <!-- CASILLA DE VERIFICACIÓN -->
-                        <div style="display: flex; align-items: center; gap: 10px; text-align: left; background: #1c1d22; padding: 12px; border-radius: 6px; margin-bottom: 18px; border: 1px solid #7422b2;">
-                            <input type="checkbox" id="check-terminos-yape" style="transform: scale(1.1); accent-color: #7422b2; cursor: pointer;">
-                            <label for="check-terminos-yape" style="color: #ffffff; font-size: 12.5px; cursor: pointer; user-select: none;">
-                                Confirmo mi orden y acepto realizar la transferencia.
-                            </label>
-                        </div>
-
-                        <!-- Botones de Acción -->
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
-                            <button type="button" id="btn-continuar-yape" disabled style="background: #333333; color: #888888; border: none; padding: 11px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: not-allowed; transition: 0.2s;">
-                                Aceptar y continuar
-                            </button>
-                            <button type="button" id="btn-cancelar-yape" style="background: transparent; color: #a0a5b5; border: 1px solid #2c2d33; padding: 10px; border-radius: 6px; font-size: 12px; cursor: pointer;">
-                                Seleccionar otro
-                            </button>
-                        </div>
-
-                    </div>
-                `;
-
-                document.body.appendChild(modalAlert);
-
-                // TRUCO DE REPARACIÓN: Extraemos dinámicamente la imagen que carga en el recuadro grande
-                const imgVisible = document.getElementById('img-qr-yape-visible');
-                const btnDescarga = document.getElementById('btn-descargar-qr-yape');
-                if (imgVisible && btnDescarga) {
-                    btnDescarga.href = imgVisible.src;
-                }
-
-                const checkbox = document.getElementById('check-terminos-yape');
-                const btnContinuar = document.getElementById('btn-continuar-yape');
-                const btnCancelar = document.getElementById('btn-cancelar-yape');
-
-                checkbox.addEventListener('change', function() {
-                    if (this.checked) {
-                        btnContinuar.disabled = false;
-                        btnContinuar.style.background = '#7422b2';
-                        btnContinuar.style.color = '#ffffff';
-                        btnContinuar.style.cursor = 'pointer';
-                    } else {
-                        btnContinuar.disabled = true;
-                        btnContinuar.style.background = '#333333';
-                        btnContinuar.style.color = '#888888';
-                        btnContinuar.style.cursor = 'not-allowed';
-                    }
-                });
-
-                btnCancelar.addEventListener('click', function() { modalAlert.remove(); });
-
-                btnContinuar.addEventListener('click', function() {
-                    modalAlert.remove();
-                    try {
-                        let txtMetodo = document.getElementById('txt-metodo-pago');
-                        if (txtMetodo) txtMetodo.innerHTML = "💳 ELEGIR MÉTODO DE PAGO ( YAPE )";
-                    } catch (e) {}
-                    try {
-                        let spanTotal = document.getElementById('span-total'); 
-                        if (spanTotal) spanTotal.innerHTML = "S/ " + totalBase;
-                        let txtBase = document.getElementById('txt-base-pago');
-                        let txtComision = document.getElementById('txt-comision-pago');
-                        if (txtBase) txtBase.innerText = "S/ " + totalBase;
-                        if (txtComision) txtComision.innerText = "S/ 0.00"; 
-                    } catch (e) {}
-                    if (typeof window.inyectarMontosAlDesglose === 'function') {
-                        window.inyectarMontosAlDesglose(totalBase);
-                    }
-                });
-            }, 50);
-        }
-
-        // ==========================================
-        // 2. BLOQUE PARA SELECCIÓN DE PLIN (CORREGIDO DESCARGA)
-        // ==========================================
-        else if (tipo === 'Plin') {
-            setTimeout(function() {
-                let avisoPrevio = document.getElementById('custom-alert-tarjeta-gaming'); 
-                if (avisoPrevio) avisoPrevio.remove();
-
-                let modalAlert = document.createElement('div');
-                modalAlert.id = 'custom-alert-tarjeta-gaming'; 
-                modalAlert.style.cssText = "position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999999; padding: 20px; box-sizing: border-box;";
-
-                modalAlert.innerHTML = `
-                    <div style="background: #141519; border: 2px solid #00adef; border-radius: 12px; padding: 25px; max-width: 360px; width: 100%; text-align: center; font-family: sans-serif; box-shadow: 0 8px 24px rgba(0, 173, 239, 0.25);">
-                        
-                        <!-- TÍTULO CHECKOUT SEGURO PLIN -->
-                        <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 15px;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00adef" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                            <span style="color: #ffffff; font-size: 15px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Checkout Seguro</span>
-                        </div>
-                        <h3 style="color: #a0a5b5; margin: 0 0 16px 0; font-size: 16px; font-weight: normal;">
-                            Transferencia directa por <span style="color: #00adef; font-weight: bold;">Plin</span>
-                        </h3>
-                        
-                        <p style="color: #a0a5b5; font-size: 13px; margin: 0 0 14px 0; line-height: 1.4;">
-                            Seleccionaste Plin. Este método de pago <span style="color: #ffffff; font-weight: bold; background: rgba(0, 86, 179, 0.3); padding: 2px 4px; border-radius: 4px;">no cuenta con comisiones adicionales</span>.
-                        </p>
-
-                        <!-- Contenedor QR Grande de Plin -->
-                        <div style="background: #ffffff; border: 2px solid #00adef; border-radius: 10px; display: inline-block; width: 180px; height: 180px; overflow: hidden;">
-                            <img id="img-qr-plin-visible" src="plingxd.png" alt="QR Plin" style="width: 100%; height: 100%; display: block; object-fit: cover;">
-                        </div>
-
-                        <!-- BOTÓN CON EXTRACTOR AUTOMÁTICO DE RUTA -->
-                        <div style="margin: 8px 0 16px 0;">
-                            <a id="btn-descargar-qr-plin" href="#" download="QR_Pago_Plin_JonVxnts.png" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 173, 239, 0.1); color: #00adef; border: 1px solid rgba(0, 173, 239, 0.4); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; text-decoration: none; cursor: pointer; transition: background 0.2s;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                                Descargar código QR
-                            </a>
-                        </div>
-
-                        <p style="color: #a0a5b5; font-size: 12px; margin: 0 0 15px 0;">
-                            Por favor, pague al código QR superior para procesar su solicitud.
-                        </p>
-
-                        <!-- CASILLA DE VERIFICACIÓN -->
-                        <div style="display: flex; align-items: center; gap: 10px; text-align: left; background: #1c1d22; padding: 12px; border-radius: 6px; margin-bottom: 18px; border: 1px solid #0056b3;">
-                            <input type="checkbox" id="check-terminos-plin" style="transform: scale(1.1); accent-color: #00adef; cursor: pointer;">
-                            <label for="check-terminos-plin" style="color: #ffffff; font-size: 12.5px; cursor: pointer; user-select: none;">
-                                Confirmo mi orden y acepto realizar la transferencia.
-                            </label>
-                        </div>
-
-                        <!-- Botones de Acción -->
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
-                            <button type="button" id="btn-continuar-plin" disabled style="background: #333333; color: #888888; border: none; padding: 11px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: not-allowed; transition: 0.2s;">
-                                Aceptar y continuar
-                            </button>
-                            <button type="button" id="btn-cancelar-plin" style="background: transparent; color: #a0a5b5; border: 1px solid #2c2d33; padding: 10px; border-radius: 6px; font-size: 12px; cursor: pointer;">
-                                Seleccionar otro
-                            </button>
-                        </div>
-
-                    </div>
-                `;
-
-                document.body.appendChild(modalAlert);
-
-                // TRUCO DE REPARACIÓN: Extraemos dinámicamente la imagen que carga en el recuadro grande
-                const imgVisible = document.getElementById('img-qr-plin-visible');
-                const btnDescarga = document.getElementById('btn-descargar-qr-plin');
-                if (imgVisible && btnDescarga) {
-                    btnDescarga.href = imgVisible.src;
-                }
-
-                const checkbox = document.getElementById('check-terminos-plin');
-                const btnContinuar = document.getElementById('btn-continuar-plin');
-                const btnCancelar = document.getElementById('btn-cancelar-plin');
-
-                checkbox.addEventListener('change', function() {
-                    if (this.checked) {
-                        btnContinuar.disabled = false;
-                        btnContinuar.style.background = '#00adef';
-                        btnContinuar.style.color = '#141519';
-                        btnContinuar.style.cursor = 'pointer';
-                    } else {
-                        btnContinuar.disabled = true;
-                        btnContinuar.style.background = '#333333';
-                        btnContinuar.style.color = '#888888';
-                        btnContinuar.style.cursor = 'not-allowed';
-                    }
-                });
-
-                btnCancelar.addEventListener('click', function() { modalAlert.remove(); });
-
-                btnContinuar.addEventListener('click', function() {
-                    modalAlert.remove();
-                    try {
-                        let txtMetodo = document.getElementById('metodo-elegido-txt');
-                        if (txtMetodo) txtMetodo.innerText = "ELEGIR MÉTODO DE PAGO ( PLIN )";
-                    } catch (e) {}
-                    try {
-                        let spanTotal = document.getElementById('span-total');
-                        if (spanTotal) spanTotal.innerHTML = "S/ " + totalBase.toFixed(2);
-                        let txtBase = document.getElementById('desglose-base');
-                        let txtComision = document.getElementById('desglose-comision');
-                        if (txtBase) txtBase.innerText = "S/ " + totalBase.toFixed(2);
-                        if (txtComision) txtComision.innerText = "S/ 0.00";
-                    } catch (e) {}
-                    if (typeof window.inyectarMontosAlDesglose === 'function') {
-                        window.inyectarMontosAlDesglose(totalBase, 0);
-                    }
-                });
-            }, 50);
-        }
-
-
-                
-
-        // ==========================================
-        // 3. BLOQUE PARA SELECCIÓN DE TARJETA
-        // ==========================================
-        else if (tipo === 'Tarjeta') {
-            let comisionBase = totalBase * 0.0344;
-            let igvComision = comisionBase * 0.18;
-
-            window.comisionCalculada = Math.round((comisionBase + igvComision) * 100) / 100;
-            window.totalConComision = totalBase + window.comisionCalculada;
-
-            // Buscamos el contenedor interno de tu modal de métodos de pago
-            let contenedorModal = document.getElementById('panel-desglose-comisiones')?.parentElement || document.querySelector('.metodos-disponibles')?.parentElement || document.body;
-
-            // Si ya existía un aviso previo, lo removemos para actualizar los datos
-            let avisoPrevio = document.getElementById('custom-alert-tarjeta-gamer');
-            if (avisoPrevio) avisoPrevio.remove();
-
-            // Creamos el aviso con el diseño horizontal, icono de tarjeta y título mejorado
-            let modalAlert = document.createElement('div');
-            modalAlert.id = 'custom-alert-tarjeta-gamer';
-            modalAlert.style.cssText = "position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 11, 14, 0.9); display: flex; justify-content: center; align-items: center; z-index: 100000; padding: 15px; box-sizing: border-box;";
-            
-            modalAlert.innerHTML = `
-                <div style="background: #141519; border: 1px solid #252830; max-width: 360px; width: 100%; padding: 25px 20px; border-radius: 16px; text-align: center; box-shadow: 0px 20px 40px rgba(0,0,0,0.7); font-family: system-ui, -apple-system, sans-serif;">
-                    <div style="margin-bottom: 15px; display: flex; justify-content: center;">
-                        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#00e575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(0,229,117,0.4));">
-                            <rect width="20" height="14" x="2" y="5" rx="2"/>
-                            <line x1="2" x2="22" y1="10" y2="10"/>
-                        </svg>
-                    </div>
-                    <h3 style="color: #ffffff; margin: 0 0 10px 0; font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Recargo por Pasarela</h3>
-                    <p style="color: #a0a5b5; font-size: 14px; line-height: 1.5; margin: 0 0 25px 0;">
-                        Has seleccionado cobro con Tarjeta. Se ha añadido automáticamente la comisión de pasarela de: 
-                        <span style="color: #00e575; font-weight: bold; font-size: 16px; display: block; margin-top: 5px;">S/ ${window.comisionCalculada.toFixed(2)}</span>
-                    </p>
-                    <div style="display: flex; flex-direction: row; gap: 10px; width: 100%;">
-                        <button type="button" id="btn-gamer-cancelar" style="flex: 1; background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 12px 5px; border-radius: 8px; font-weight: bold; font-size: 11px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap;">
-                            Seleccionar otro
-                        </button>
-                        <button type="button" id="btn-gamer-aceptar" style="flex: 1; background: #00e575; color: #0a0b0e; border: none; padding: 12px 5px; border-radius: 8px; font-weight: bold; font-size: 11px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.3px; box-shadow: 0 4px 12px rgba(0,229,117,0.2); white-space: nowrap;">
-                            Aceptar y Continuar
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            contenedorModal.appendChild(modalAlert);
-
-                        // ACCIÓN: EL CLIENTE ACEPTA LA TARJETA
-            document.getElementById('btn-gamer-aceptar').onclick = function() {
-                modalAlert.remove();
-                
-                let txtMetodo = document.getElementById('metodo-elegido-txt');
-                if (txtMetodo) {
-                    txtMetodo.innerText = "ELEGIR MÉTODO DE PAGO ( TARJETA )";
-                    txtMetodo.style.color = "#00e575"; // Asegura el texto verde neón
-                    
-                    // SOLUCIÓN AL FONDO BLANCO: Restauramos el diseño original de la segunda imagen
-                    let botonPadre = txtMetodo.closest('button');
-                    if (botonPadre) {
-                        botonPadre.style.background = "rgba(255, 255, 255, 0.03)"; // Fondo oscuro transparente
-                        botonPadre.style.border = "1px dashed #333333"; // Borde punteado sutil
-                        botonPadre.style.color = "#ffffff";
-                    }
-                }
-
-                spanTotal.innerHTML = '<span style="font-size:12px; color:#666; text-decoration:line-through; margin-right:8px;">S/ ' + totalBase.toFixed(2) + '</span>S/ ' + window.totalConComision.toFixed(2);
-
-                let txtBase = document.getElementById('desglose-base');
-                let txtComision = document.getElementById('desglose-comision');
-                if (txtBase) txtBase.innerText = "S/ " + totalBase.toFixed(2);
-                if (txtComision) txtComision.innerText = "S/ " + window.comisionCalculada.toFixed(2);
-
-                window.inyectarMontosAlDesglose(totalBase, window.comisionCalculada);
-            };
-
-        }
-
-    };
-</script>
-    </div>
-</div>
-
-        <!-- SUB-MODAL INTERNO: QR YAPE -->
-        <div id="submodal-yape" style="display: none; position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; background: rgba(0, 0, 0, 0.85) !important; justify-content: center; align-items: center; z-index: 1000000;">
-            <div style="background: #1c1d22; padding: 25px 20px; border-radius: 12px; max-width: 320px; width: 85%; text-align: center; border: 1px solid #2d3139; position: relative;">
-                <button type="button" onclick="document.getElementById('submodal-yape').style.display = 'none';" style="position: absolute; top: 10px; right: 12px; background: none; border: none; color: #ef4444; font-size: 16px; font-weight: bold; cursor: pointer;">✕</button>
-                <p style="color: #00d2c4; font-weight: bold; font-size: 14px; margin-bottom: 12px; text-transform: uppercase;">🍇 ESCANEA Y PAGA 🍇</p>
-                <img src="img/Yapexdxd.png" alt="QR Yape" style="max-width: 100%; border-radius: 8px;">
-                
-                <!-- Contenedor dinámico donde el Script inyectará el precio exacto -->
-                <p style="color: #888888; font-size: 13px; margin-top: 12px; line-height: 1.4; font-family: system-ui;">Monto exacto a pagar: <br><span style="color: #00e575; font-size: 24px; font-weight: bold;">S/ 0.00</span></p>
-                <p style="color: #888888; font-size: 11px; margin-top: 8px; font-weight: bold;">Titular: Elvis Argomedo</p>
-            </div>
-        </div>
-
-        <!-- SUB-MODAL INTERNO: QR PLIN -->
-        <div id="submodal-plin" style="display: none; position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; background: rgba(0, 0, 0, 0.85) !important; justify-content: center; align-items: center; z-index: 1000000;">
-            <div style="background: #1c1d22; padding: 25px 20px; border-radius: 12px; max-width: 320px; width: 85%; text-align: center; border: 1px solid #2d3139; position: relative;">
-                <button type="button" onclick="document.getElementById('submodal-plin').style.display = 'none';" style="position: absolute; top: 10px; right: 12px; background: none; border: none; color: #ef4444; font-size: 16px; font-weight: bold; cursor: pointer;">✕</button>
-                <p style="color: #ff007f; font-weight: bold; font-size: 14px; margin-bottom: 12px; text-transform: uppercase;">💧 ESCANEA Y PAGA 💧</p>
-                <img src="img/Plinxdxd.png" alt="QR Plin" style="max-width: 100%; border-radius: 8px;">
-                
-                <!-- Contenedor dinámico donde el Script inyectará el precio exacto -->
-                <p style="color: #888888; font-size: 13px; margin-top: 12px; line-height: 1.4; font-family: system-ui;">Monto exacto a pagar: <br><span style="color: #00e575; font-size: 24px; font-weight: bold;">S/ 0.00</span></p>
-                <p style="color: #888888; font-size: 11px; margin-top: 8px; font-weight: bold;">Titular: Elvis Argomedo</p>
-            </div>
-        </div>
-
-
-           <!-- ======================================================= -->
-<!-- CONTENEDOR ENLAZADO CON TU SCRIPT: PRECIO Y DESGLOSE    -->
-<!-- ======================================================= -->
-<!-- IMPORTANTE: Tu JS busca este id o clase para mostrar/ocultar el bloque del total -->
-<div id="contenedor-total-fijo" style="width: 100%; display: flex; flex-direction: column;">
-    
-<!-- ======================================================= -->
-<!-- CONTENEDOR INTEGRADO FINAL: PRECIO, FLECHA Y DESGLOSE  -->
-<!-- ======================================================= -->
-<div style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 0;">
-    <span style="font-size: 16px; font-weight: bold; color: #fff;">Total a pagar:</span>
-    <div style="display: flex; align-items: center; gap: 8px;">
-        <!-- ID que tu script.js principal requiere para inyectar el monto total -->
-        <span id="total-carrito" style="color: #00e575; font-weight: bold; font-size: 22px;">S/ 0.00</span>
-        
-        <!-- BOTÓN NATIVO DE LA FLECHA (INMUNE A BLOQUEOS) -->
-        <button type="button" onclick="let p=document.getElementById('panel-desglose-comisiones'); let f=document.getElementById('svg-flecha-desglose'); if(p.style.display==='none'||p.style.display===''){p.style.display='flex';f.style.transform='rotate(180deg)';}else{p.style.display='none';f.style.transform='rotate(0deg)';}" style="background: transparent; border: none; padding: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-            <svg id="svg-flecha-desglose" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e575" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s ease; pointer-events: none; transform: rotate(180deg);">
-                <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-        </button>
-    </div>
-</div>
-<!-- PÉGALO JUSTO AQUÍ, ARRIBA DEL PANEL DESPLEGABLE -->
-<div id="custom-alert-tarjeta" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); justify-content: center; align-items: center; z-index: 99999; padding: 20px; box-sizing: border-box;">
-    <div style="background: #1c1d22; border: 1px solid #2d3139; max-width: 360px; width: 100%; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0px 10px 25px rgba(0,0,0,0.5);">
-        <div style="font-size: 40px; margin-bottom: 15px; color: #00e575;">⚡</div>
-        <p style="color: #ffffff; font-size: 15px; font-family: sans-serif; line-height: 1.5; margin: 0 0 25px 0; font-weight: 500;">
-            Has seleccionado cobro con Tarjeta. Se ha añadido automáticamente el costo de procesamiento de pasarela de: 
-            <span id="alert-monto-dinamico" style="color: #00e575; font-weight: bold; font-size: 16px;">S/ 0.00</span>
-        </p>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <button type="button" id="btn-alert-aceptar" style="background: #00e575; color: #131419; border: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer;">
-                Aceptar y Continuar
-            </button>
-            <button type="button" id="btn-alert-cancelar" style="background: transparent; color: #ff3333; border: 1px solid #ff3333; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer;">
-                Seleccionar otro método
-            </button>
-        </div>
-    </div>
-</div>
-
-<!-- Aquí continuará tu línea 3793: PANEL DESPLEGABLE CON VALORES VIVOS -->
-
-<!-- PANEL DESPLEGABLE CON VALORES VIVOS -->
-<div id="panel-desglose-comisiones" style="display: flex; flex-direction: column; gap: 8px; background: #131419; border-radius: 6px; padding: 12px; width: 100%; box-sizing: border-box; margin-top: 5px; margin-bottom: 10px;">
-    <div style="display: flex; justify-content: space-between; font-size: 13px; color: #aaa;">
-        <span>Subtotal:</span>
-        <span id="desglose-base" style="color: #fff; font-weight: 500;">S/ 0.00</span>
-    </div>
-    <div style="display: flex; justify-content: space-between; font-size: 13px; color: #aaa;">
-        <span>Cargos :</span>
-        <span id="desglose-comision" style="color: #ff3333; font-weight: bold;">S/ 0.00</span>
-    </div>
-</div>
-
-        <!-- BOTÓN COMPRAR AHORA -->
-        <button type="button" onclick="ejecutarCompraJonVxnts();" style="width: 100%; padding: 15px; background-color: #25D366; color: #000; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; box-shadow: none; outline: none; -webkit-tap-highlight-color: transparent;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000000" style="display: inline-block; vertical-align: middle;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.256 5.26 0 11.748 0c3.141.001 6.094 1.228 8.317 3.455 2.223 2.227 3.447 5.186 3.446 8.328-.003 6.489-5.26 11.743-11.748 11.743-2.016-.001-3.997-.518-5.751-1.5L0 24zm6.464-3.51l.362.215c1.472.875 3.167 1.336 4.908 1.337 5.378 0 9.752-4.37 9.754-9.743.001-2.603-1.011-5.051-2.852-6.894S14.35 2.656 11.748 2.656c-5.38 0-9.754 4.372-9.757 9.744-.001 1.838.487 3.633 1.412 5.2l.237.402-.943 3.44 3.524-.924zM16.55 14.8c-.28-.14-1.654-.816-1.91-.909-.256-.094-.442-.14-.628.14-.186.28-.718.909-.88 1.096-.164.186-.327.21-.607.071-.28-.14-1.184-.437-2.257-1.394-.834-.744-1.398-1.662-1.562-1.943-.164-.282-.017-.434.123-.573.126-.125.28-.327.42-.49.14-.164.186-.28.28-.467.094-.187.046-.35-.023-.49-.069-.14-.628-1.517-.86-2.078-.226-.544-.455-.47-.628-.47h-.535c-.186 0-.49.07-.746.35-.256.28-.979.957-.979 2.335 0 1.378 1.002 2.711 1.142 2.898.14.187 1.973 3.012 4.778 4.22.667.288 1.188.46 1.594.59.67.213 1.28.183 1.762.11.539-.08 1.655-.676 1.887-1.33.232-.655.232-1.216.163-1.33-.07-.113-.256-.205-.536-.346z"/></svg> Comprar ahora</button>
-
-    <!-- BOTÓN SEGUIR COMPRANDO -->
-<!-- BOTÓN SEGUIR COMPRANDO: DETECTOR AUTOMÁTICO DE CONTENEDOR -->
-<button onclick="
-    // Ejecuta tus funciones nativas si existen
-    if(typeof window.toggleCarrito === 'function') { window.toggleCarrito(); }
-    if(typeof window.cerrarCarrito === 'function') { window.cerrarCarrito(); }
-    
-    // RASTREO FORZADO: Busca la caja del carrito hacia arriba y la apaga de golpe
-    let contenedorCarrito = this.closest('[id*=\'carrito\']') || this.closest('[class*=\'cart\']') || this.parentElement.parentElement;
-    if(contenedorCarrito) { contenedorCarrito.style.setProperty('display', 'none', 'important'); }
-" style="background: transparent !important; border: none !important; color: #737373 !important; font-size: 12px !important; font-weight: bold !important; cursor: pointer !important; width: 100% !important; text-align: center !important; letter-spacing: 1px !important; text-transform: uppercase !important; padding: 5px !important; margin-top: 15px !important; font-family: sans-serif !important;">
-    ◄ SEGUIR COMPRANDO
-</button>
-
-</div>
-
-</div>
+</div>        
 <!-- VENTANA MODAL: RECARGAS ILIMITADAS -->
 <div id="modal-recargas" class="modal-container" style="display: none !important;">
     <div class="modal-content" style="background-color: #161719 !important; border: 1px solid #2a2b2f !important; border-radius: 16px !important; width: 100% !important; max-width: 400px !important; padding: 20px !important; box-sizing: border-box !important; color: #ffffff !important; max-height: 85vh !important; overflow-y: auto !important;">

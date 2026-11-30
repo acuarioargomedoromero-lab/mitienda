@@ -1490,7 +1490,11 @@ function abrirModalCelulares(idModal) {
     const modal = document.getElementById(idModal);
     if (modal) {
         modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden'let juegoModuloActivo = null;
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+let juegoModuloActivo = null;
 let bucleRenderRuletaReal = null;
 
 window.abrirHubArcade_Vxnts = function() {
@@ -1741,4 +1745,211 @@ function jvxFiltrar(categoria) {
         }
     });
 }
-        
+        /* ==========================================================================
+   MÓDULO INDEPENDIENTE DE PAYPAL (CONVERSIÓN USD + LINK DIRECTO + WHATSAPP)
+   ========================================================================== */
+(function () {
+  const JVX_PAYPAL_CONFIG = {
+    correoPayPal: "Galletarellenadelimon@gmail.com",
+    whatsappTienda: "51925515732",
+    tipoCambioUSD: 3.40,     // Colchón estratégico para cubrir retiro por Ligo
+    comisionPct: 0.054,      // 5.4% tarifa estándar PayPal
+    comisionFijaUSD: 0.30    // $0.30 USD tarifa fija PayPal
+  };
+
+  // Calcula el monto exacto en USD a pagar y el neto que recibirás
+  function calcularMontosPayPal(subtotalSoles) {
+    const netoUSD = subtotalSoles / JVX_PAYPAL_CONFIG.tipoCambioUSD;
+    const totalBrutoUSD = (netoUSD + JVX_PAYPAL_CONFIG.comisionFijaUSD) / (1 - JVX_PAYPAL_CONFIG.comisionPct);
+    const totalUSD = Math.ceil(totalBrutoUSD * 100) / 100;
+    const recargoUSD = +(totalUSD - netoUSD).toFixed(2);
+    return {
+      subtotalSoles: +subtotalSoles.toFixed(2),
+      netoUSD: +netoUSD.toFixed(2),
+      recargoUSD: recargoUSD,
+      totalUSD: totalUSD
+    };
+  }
+
+  // Obtiene datos del cliente y productos del carrito
+  function obtenerDatosPedido() {
+    const inputs = Array.from(document.querySelectorAll("input"));
+    const inputNombre = inputs.find(i =>
+      (i.placeholder && i.placeholder.toLowerCase().includes("nombre")) ||
+      (i.id && i.id.toLowerCase().includes("nombre"))
+    );
+    const inputCorreo = inputs.find(i =>
+      i.type === "email" ||
+      (i.placeholder && i.placeholder.toLowerCase().includes("correo")) ||
+      (i.id && i.id.toLowerCase().includes("correo"))
+    );
+
+    const nombre = inputNombre ? inputNombre.value.trim() : "";
+    const correo = inputCorreo ? inputCorreo.value.trim() : "";
+
+    // Extrae lista de productos del carrito
+    const productos = [];
+    document.querySelectorAll("#cart-items > div, #lista-carrito > div, .cart-item").forEach(item => {
+      const txt = item.innerText.replace(/\s+/g, " ").replace(/×|✕/g, "").trim();
+      if (txt && txt.includes("S/")) productos.push(txt);
+    });
+
+    return {
+      nombre,
+      correo,
+      productosTexto: productos.length > 0 ? productos.join(" | ") : "Pedido desde tienda web"
+    };
+  }
+
+  // Crea e inyecta el modal limpio de PayPal si aún no existe
+  function asegurarModalPayPal() {
+    if (document.getElementById("jvx-modal-paypal-checkout")) return;
+
+    const modalHTML = `
+      <div id="jvx-modal-paypal-checkout" onclick="if(event.target === this) this.style.display='none'" style="
+        display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+        backdrop-filter: blur(8px); z-index: 1000000; align-items: center;
+        justify-content: center; padding: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      ">
+        <div style="
+          background: #13151a; border: 1px solid #262a35; border-radius: 22px;
+          width: 100%; max-width: 400px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+          color: #ffffff;
+        ">
+          <!-- Cabecera -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="Paypal1.png" alt="PayPal" style="width: 34px; height: 34px; border-radius: 9px; object-fit: cover;">
+              <div>
+                <h3 style="margin: 0; font-size: 16px; font-weight: 700;">Pago con PayPal</h3>
+                <p style="margin: 2px 0 0; font-size: 11px; color: #848e9c;">Conversión automática a Dólares (USD)</p>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('jvx-modal-paypal-checkout').style.display='none'" style="
+              background: #1e222b; border: none; color: #848e9c; width: 30px; height: 30px;
+              border-radius: 50%; font-size: 14px; cursor: pointer;
+            ">✕</button>
+          </div>
+
+          <!-- Caja de Monto Exacto USD -->
+          <div style="background: #191c23; border: 1px solid #262b38; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 14px;">
+            <div style="font-size: 11px; color: #848e9c; text-transform: uppercase; letter-spacing: 0.6px;">Monto total a enviar</div>
+            <div id="jvx-pp-total-usd" style="font-size: 28px; font-weight: 800; color: #38bdf8; margin: 4px 0;">$0.00 USD</div>
+            <div id="jvx-pp-equivalente" style="font-size: 12px; color: #687385;">Equivalente a S/ 0.00 + tarifa PayPal</div>
+          </div>
+
+          <!-- Correo PayPal Copiable -->
+          <div style="background: #191c23; border: 1px solid #262b38; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <div style="overflow: hidden;">
+              <div style="font-size: 10px; color: #848e9c;">Cuenta PayPal destino</div>
+              <div style="font-size: 12px; font-weight: 600; color: #eaecef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${JVX_PAYPAL_CONFIG.correoPayPal}</div>
+            </div>
+            <button type="button" id="jvx-btn-copiar-pp" onclick="
+              navigator.clipboard.writeText('${JVX_PAYPAL_CONFIG.correoPayPal}');
+              this.innerText = '✓ Copiado';
+              this.style.color = '#00e575';
+              setTimeout(() => { this.innerText = 'Copiar'; this.style.color = '#38bdf8'; }, 2000);
+            " style="
+              background: rgba(56, 189, 248, 0.12); border: none; color: #38bdf8;
+              font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+            ">Copiar</button>
+          </div>
+
+          <!-- Botón 1: Abrir PayPal con monto precargado -->
+          <a id="jvx-link-directo-paypal" href="#" target="_blank" rel="noopener" style="
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; background: #0070ba; color: #ffffff; text-decoration: none;
+            font-size: 14px; font-weight: 700; padding: 14px; border-radius: 12px;
+            box-sizing: border-box; margin-bottom: 10px;
+          ">
+            <span>Ir a pagar en PayPal</span>
+            <span>↗</span>
+          </a>
+
+          <!-- Botón 2: Confirmar pago por WhatsApp -->
+          <button type="button" id="jvx-btn-confirmar-pp-wa" style="
+            width: 100%; background: #00e575; color: #0b0e11; border: none;
+            font-size: 14px; font-weight: 700; padding: 14px; border-radius: 12px; cursor: pointer;
+          ">
+            Ya pagué · Enviar comprobante
+          </button>
+
+          <p style="margin: 12px 0 0; font-size: 11px; color: #687385; text-align: center; line-height: 1.4;">
+            Al completar el pago en PayPal, presiona el botón verde para adjuntar tu captura en WhatsApp.
+          </p>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", modalHTML);
+  }
+
+  // Intercepta la selección de PayPal para actualizar la vista previa en USD en el carrito
+  const originalSeleccionar = window.jvxSeleccionarMetodo;
+  window.jvxSeleccionarMetodo = function (id, nombre, icono, pct, fijo) {
+    if (typeof originalSeleccionar === "function") {
+      originalSeleccionar(id, nombre, icono, pct, fijo);
+    }
+    if (id === "paypal") {
+      const baseSoles = window.jvxSubtotalGuardado || 0;
+      if (baseSoles > 0) {
+        const calc = calcularMontosPayPal(baseSoles);
+        const elBtnTxt = document.getElementById("jvx-btn-comprar-texto");
+        if (elBtnTxt) elBtnTxt.innerText = `Pagar $${calc.totalUSD.toFixed(2)} USD con PayPal`;
+      }
+    }
+  };
+
+  // Conecta el botón principal de checkout sin romper los demás métodos
+  const originalCheckout = window.jvxProcesarCheckout;
+  window.jvxProcesarCheckout = function () {
+    if (!window.jvxMetodoActual) {
+      if (typeof window.jvxAbrirModalPagos === "function") window.jvxAbrirModalPagos();
+      return;
+    }
+
+    if (window.jvxMetodoActual.id === "paypal") {
+      const baseSoles = window.jvxSubtotalGuardado || 0;
+      if (baseSoles <= 0) {
+        alert("Tu carrito está vacío. Añade al menos un producto.");
+        return;
+      }
+
+      const datos = obtenerDatosPedido();
+      if (!datos.nombre || !datos.correo) {
+        alert("Por favor completa tu Nombre y Correo Electrónico antes de continuar.");
+        return;
+      }
+
+      asegurarModalPayPal();
+      const calc = calcularMontosPayPal(baseSoles);
+
+      document.getElementById("jvx-pp-total-usd").innerText = `$${calc.totalUSD.toFixed(2)} USD`;
+      document.getElementById("jvx-pp-equivalente").innerText = `Pedido S/ ${calc.subtotalSoles.toFixed(2)} · Incluye tarifa PayPal`;
+
+      // Enlace directo oficial de PayPal con correo y monto exacto precargados
+      const itemName = encodeURIComponent(`Pedido Jon Vxnts - ${datos.nombre}`);
+      const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(JVX_PAYPAL_CONFIG.correoPayPal)}&item_name=${itemName}&amount=${calc.totalUSD.toFixed(2)}&currency_code=USD`;
+      document.getElementById("jvx-link-directo-paypal").href = paypalUrl;
+
+      // Acción del botón verde hacia WhatsApp
+      document.getElementById("jvx-btn-confirmar-pp-wa").onclick = function () {
+        const msg =
+          `¡Hola Jon Vxnts! Realicé mi pago por *PayPal*:\n\n` +
+          `👤 *Cliente:* ${datos.nombre}\n` +
+          `📧 *Correo:* ${datos.correo}\n` +
+          `🛒 *Pedido:* ${datos.productosTexto}\n` +
+          `💵 *Monto enviado:* $${calc.totalUSD.toFixed(2)} USD (S/ ${calc.subtotalSoles.toFixed(2)})\n\n` +
+          `_(Adjunto captura de mi comprobante PayPal)_`;
+        window.open(`https://wa.me/${JVX_PAYPAL_CONFIG.whatsappTienda}?text=${encodeURIComponent(msg)}`, "_blank");
+      };
+
+      document.getElementById("jvx-modal-paypal-checkout").style.display = "flex";
+      return;
+    }
+
+    // Si eligió otro método, delega al flujo correspondiente
+    if (typeof originalCheckout === "function") {
+      originalCheckout();
+    }
+  };
+})();
