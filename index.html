@@ -4102,23 +4102,53 @@ function limpiarYCerrarCarrito() {
 <!-- ========================================================= -->
 <!-- LÓGICA DE CÁLCULO DE COMISIONES Y ACTUALIZACIÓN EN VIVO   -->
 <!-- ========================================================= -->
-<script>
-(function() {
+
+  <script>
+(function () {
   window.jvxMetodoActual = null;
   window.jvxComisionPct = 0;
   window.jvxComisionFija = 0;
+  window.jvxBaseReal = 0;
 
-  window.jvxAbrirModalPagos = function() {
+  // Suma únicamente las tarjetas de productos del carrito (excluye total, desglose y modales)
+  function calcularSumaProductosReales() {
+    const carritoRoot = document.getElementById('jvx-carrito-checkout')?.parentElement;
+    if (!carritoRoot) return 0;
+
+    let suma = 0;
+    const nodos = carritoRoot.querySelectorAll('div, span, p, b, strong');
+    for (let i = 0; i < nodos.length; i++) {
+      const el = nodos[i];
+      if (el.closest('#jvx-carrito-checkout') || el.closest('#jvx-modal-pagos')) continue;
+      if (el.children.length > 0) continue;
+
+      const texto = el.innerText.trim();
+      const match = texto.match(/^S\/\s*(\d+(?:\.\d{1,2})?)$/);
+      if (match) {
+        suma += parseFloat(match[1]);
+      }
+    }
+
+    if (suma > 0) {
+      window.jvxBaseReal = +suma.toFixed(2);
+    } else {
+      window.jvxBaseReal = 0;
+    }
+    return window.jvxBaseReal;
+  }
+
+  window.jvxAbrirModalPagos = function () {
+    calcularSumaProductosReales();
     const m = document.getElementById('jvx-modal-pagos');
     if (m) m.style.display = 'flex';
   };
 
-  window.jvxCerrarModalPagos = function() {
+  window.jvxCerrarModalPagos = function () {
     const m = document.getElementById('jvx-modal-pagos');
     if (m) m.style.display = 'none';
   };
 
-  window.jvxToggleDesglose = function() {
+  window.jvxToggleDesglose = function () {
     const panel = document.getElementById('panel-desglose-comisiones');
     const flecha = document.getElementById('svg-flecha-desglose');
     if (!panel) return;
@@ -4127,30 +4157,9 @@ function limpiarYCerrarCarrito() {
     if (flecha) flecha.style.transform = visible ? 'rotate(0deg)' : 'rotate(180deg)';
   };
 
-  function obtenerSubtotalBase() {
-    let suma = 0;
-    const items = document.querySelectorAll('#cart-items [data-price], .cart-item-price, #lista-carrito span');
-    items.forEach(el => {
-      const m = el.innerText.match(/S\/\s*(\d+(\.\d+)?)/);
-      if (m) suma += parseFloat(m[1]);
-    });
-    if (suma > 0) return suma;
-
-    if (window.jvxSubtotalGuardado && window.jvxSubtotalGuardado > 0) return window.jvxSubtotalGuardado;
-    const totalEl = document.getElementById('total-carrito');
-    if (totalEl) {
-      const m = totalEl.innerText.match(/S\/\s*(\d+(\.\d+)?)/);
-      if (m) return parseFloat(m[1]);
-    }
-    return 0;
-  }
-
-  window.jvxRecalcularCarrito = function() {
-    const base = obtenerSubtotalBase();
-    if (!window.jvxMetodoActual || base <= 0) {
-      window.jvxSubtotalGuardado = base;
-    }
-
+  // Recalcula siempre desde la suma real de productos (nunca acumula comisiones)
+  window.jvxRecalcularCarrito = function () {
+    const base = calcularSumaProductosReales();
     let totalFinal = base;
     let comision = 0;
 
@@ -4160,6 +4169,7 @@ function limpiarYCerrarCarrito() {
       comision = +(totalFinal - base).toFixed(2);
     }
 
+    window.jvxSubtotalGuardado = base;
     window.comisionCalculada = comision;
     window.totalConComision = totalFinal;
 
@@ -4173,21 +4183,27 @@ function limpiarYCerrarCarrito() {
     if (elCom) elCom.innerText = 'S/ ' + comision.toFixed(2);
 
     if (elBtnTxt && window.jvxMetodoActual) {
-      const esPasarela = ['tarjeta', 'googlepay', 'applepay', 'pagoefectivo', 'paypal'].includes(window.jvxMetodoActual.id);
-      elBtnTxt.innerText = esPasarela
-        ? `Pagar S/ ${totalFinal.toFixed(2)} ahora`
-        : `Continuar pedido (S/ ${totalFinal.toFixed(2)})`;
+      if (window.jvxMetodoActual.id === 'paypal') {
+        const netoUSD = base / 3.40;
+        const totalUSD = Math.ceil(((netoUSD + 0.30) / (1 - 0.054)) * 100) / 100;
+        elBtnTxt.innerText = 'Pagar $' + totalUSD.toFixed(2) + ' USD con PayPal';
+      } else {
+        const esPasarela = ['tarjeta', 'googlepay', 'applepay', 'pagoefectivo'].includes(window.jvxMetodoActual.id);
+        elBtnTxt.innerText = esPasarela
+          ? 'Pagar S/ ' + totalFinal.toFixed(2) + ' ahora'
+          : 'Continuar pedido (S/ ' + totalFinal.toFixed(2) + ')';
+      }
     }
   };
 
-  window.jvxSeleccionarMetodo = function(id, nombre, icono, pct, fijo) {
-    const base = obtenerSubtotalBase();
+  window.jvxSeleccionarMetodo = function (id, nombre, icono, pct, fijo) {
+    const base = calcularSumaProductosReales();
     if (id === 'pagoefectivo' && base > 0 && base < 5) {
       alert('El monto mínimo para PagoEfectivo es S/ 5.00.');
       return;
     }
 
-    window.jvxMetodoActual = { id, nombre };
+    window.jvxMetodoActual = { id: id, nombre: nombre };
     window.jvxComisionPct = pct;
     window.jvxComisionFija = fijo;
 
@@ -4198,24 +4214,36 @@ function limpiarYCerrarCarrito() {
 
     const panel = document.getElementById('panel-desglose-comisiones');
     const flecha = document.getElementById('svg-flecha-desglose');
-    if (panel && (pct > 0 || fijo > 0)) {
-      panel.style.display = 'block';
-      if (flecha) flecha.style.transform = 'rotate(180deg)';
+    if (panel) {
+      const tieneComision = (pct > 0 || fijo > 0);
+      panel.style.display = tieneComision ? 'block' : 'none';
+      if (flecha) flecha.style.transform = tieneComision ? 'rotate(180deg)' : 'rotate(0deg)';
     }
 
     window.jvxRecalcularCarrito();
     window.jvxCerrarModalPagos();
   };
 
-  window.jvxProcesarCheckout = function() {
-    if (!window.jvxMetodoActual) {
-      window.jvxAbrirModalPagos();
-      return;
+  // Recalcula sin bucles solo cuando el usuario hace clic en agregar o eliminar producto
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('button') || e.target.innerText === '×' || e.target.innerText === '✕') {
+      setTimeout(window.jvxRecalcularCarrito, 80);
     }
-    alert('Método seleccionado: ' + window.jvxMetodoActual.nombre + ' | Total: S/ ' + (window.totalConComision || 0).toFixed(2));
-  };
+  });
+
+  if (!window.jvxProcesarCheckout) {
+    window.jvxProcesarCheckout = function () {
+      if (!window.jvxMetodoActual) {
+        window.jvxAbrirModalPagos();
+        return;
+      }
+      alert('Método seleccionado: ' + window.jvxMetodoActual.nombre + ' | Total: S/ ' + (window.totalConComision || 0).toFixed(2));
+    };
+  }
 })();
 </script>
+
+
 
         
 </div>        
@@ -8184,8 +8212,9 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     <div id="jvx-sellos-estado" style="font-size: 10px; color: #9ca3af; line-height: 1.3;">
-      Completa 7 compras con saldo (mín. S/ 5) y desbloquea <strong style="color: #ffffff;">25% OFF en Streaming</strong>.
+      Completa <strong style="color: #ffffff;">7 compras</strong> con saldo (mín. S/ 5) y descubre qué esconde tu <strong style="color: #fbbf24;">Caja Misteriosa</strong> 🎁❓
     </div>
+
   </div>
 
   <!-- CAJA DE CÓDIGO DE REFERIDO -->
@@ -8848,19 +8877,19 @@ document.addEventListener("DOMContentLoaded", () => {
         var completado = i <= compras;
         var esMeta = i === 7;
 
-        var bg = completado
+                var bg = completado
           ? 'rgba(34, 197, 94, 0.2)'
-          : (esMeta ? 'rgba(239, 68, 68, 0.12)' : 'rgba(255, 255, 255, 0.04)');
+          : (esMeta ? 'rgba(245, 158, 11, 0.16)' : 'rgba(255, 255, 255, 0.04)');
         var border = completado
           ? '#22c55e'
-          : (esMeta ? 'rgba(239, 68, 68, 0.45)' : 'rgba(255, 255, 255, 0.12)');
-        var colorIcono = completado ? '#4ade80' : (esMeta ? '#f87171' : '#52525b');
+          : (esMeta ? '1.5px dashed #f59e0b' : 'rgba(255, 255, 255, 0.08)');
+        var colorIcono = completado ? '#4ade80' : (esMeta ? '#fbbf24' : '#52525b');
 
         var svgIcono = esMeta
-          // Icono SVG de Ticket / Cupón para el paso 7
-          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="' + colorIcono + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="m9 12 2 2 4-4"/></svg>'
+          // Icono SVG de Caja Misteriosa con signo ?
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="' + colorIcono + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/><text x="17.8" y="19" fill="#ffffff" stroke="none" font-size="9.5" font-weight="900" font-family="sans-serif">?</text></svg>'
           // Icono SVG de Check para los pasos 1 al 6
-          : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="' + colorIcono + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="' + colorIcono + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
         htmlChecks += '<div style="height: 28px; border-radius: 8px; background: ' + bg + '; border: 1px solid ' + border + '; display: flex; align-items: center; justify-content: center;">' + svgIcono + '</div>';
       }
@@ -8874,7 +8903,7 @@ document.addEventListener("DOMContentLoaded", () => {
             + '</div>';
         } else {
           var faltan = 7 - compras;
-          estado.innerHTML = 'Te faltan <strong style="color:#ffffff;">' + faltan + (faltan === 1 ? ' compra' : ' compras') + '</strong> con saldo (mín. S/ 5) para desbloquear <strong style="color:#4ade80;">25% OFF en Streaming</strong>.';
+                 estado.innerHTML = 'Completa <strong style="color:#ffffff;">' + faltan + (faltan === 1 ? ' compra</strong>' : ' compras</strong>') + ' con saldo (mín. S/ 5) y descubre qué esconde tu <strong style="color:#fbbf24;">Caja Misteriosa</strong> 🎁❓';
         }
       }
     });
