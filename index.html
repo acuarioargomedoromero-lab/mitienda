@@ -9907,7 +9907,7 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
 }
 </script>
 <!-- ========================================================================== -->
-<!-- MÓDULO INDEPENDIENTE DE PAYPAL (PEGAR JUSTO ANTES DE </body> EN INDEX.HTML) -->
+<!-- MÓDULO INDEPENDIENTE DE PAYPAL (CORREGIDO: LEE SUBTOTAL REAL EN PANTALLA)  -->
 <!-- ========================================================================== -->
 <script>
 (function () {
@@ -9918,6 +9918,31 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
     comisionPct: 0.054,      // 5.4% tarifa estándar PayPal
     comisionFijaUSD: 0.30    // $0.30 USD tarifa fija PayPal
   };
+
+  function leerSubtotalRealSoles() {
+    // 1. Lee primero el Subtotal del desglose (ej. "S/ 90.00")
+    const elBase = document.getElementById("desglose-base");
+    if (elBase) {
+      const m = elBase.innerText.match(/S\/\s*(\d+(\.\d+)?)/);
+      if (m && parseFloat(m[1]) > 0) return parseFloat(m[1]);
+    }
+
+    // 2. Si aún no se abrió el desglose, suma los productos visibles en el carrito
+    let suma = 0;
+    document.querySelectorAll("#cart-items [data-price], .cart-item-price, #lista-carrito span").forEach(el => {
+      const m = el.innerText.match(/S\/\s*(\d+(\.\d+)?)/);
+      if (m) suma += parseFloat(m[1]);
+    });
+    if (suma > 0) return suma;
+
+    // 3. Respaldo: lee el Total a pagar si no tiene comisión aplicada
+    const elTotal = document.getElementById("total-carrito");
+    if (elTotal) {
+      const m = elTotal.innerText.match(/S\/\s*(\d+(\.\d+)?)/);
+      if (m && parseFloat(m[1]) > 0) return parseFloat(m[1]);
+    }
+    return 0;
+  }
 
   function calcularMontosPayPal(subtotalSoles) {
     const netoUSD = subtotalSoles / JVX_PAYPAL_CONFIG.tipoCambioUSD;
@@ -10043,7 +10068,7 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
   document.addEventListener("click", function (e) {
     if (e.target.closest("[onclick*=\"'paypal'\"]")) {
       setTimeout(function () {
-        const baseSoles = window.jvxSubtotalGuardado || 0;
+        const baseSoles = leerSubtotalRealSoles();
         if (baseSoles > 0) {
           const calc = calcularMontosPayPal(baseSoles);
           const elBtnTxt = document.getElementById("jvx-btn-comprar-texto");
@@ -10053,7 +10078,7 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
     }
   });
 
-  // 2. Intercepta el clic en el botón verde antes que cualquier alert
+  // 2. Intercepta el clic en el botón verde
   document.addEventListener("click", function (e) {
     const btnComprar = e.target.closest("#jvx-btn-comprar-principal");
     if (!btnComprar) return;
@@ -10062,7 +10087,7 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
       e.preventDefault();
       e.stopImmediatePropagation();
 
-      const baseSoles = window.jvxSubtotalGuardado || 0;
+      const baseSoles = leerSubtotalRealSoles();
       if (baseSoles <= 0) {
         alert("Tu carrito está vacío. Añade al menos un producto.");
         return;
