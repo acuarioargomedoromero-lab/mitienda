@@ -3291,34 +3291,66 @@ function toggleMenuSoporteGamer() {
   }
 
   function aplicarEstadoCuposJVX(cuposObj) {
-    let disponibles = 0;
-    const claves = ["primera1", "primera2", "primera3", "primera4", "primera5", "primera6"];
+  let disponibles = 0;
+  const claves = ["primera1", "primera2", "primera3", "primera4", "primera5", "primera6"];
+  const tablaPrecios = {
+    primera1: { promo: 3.00, regular: 4.50 },
+    primera2: { promo: 9.00, regular: 12.50 },
+    primera3: { promo: 15.00, regular: 18.00 },
+    primera4: { promo: 25.00, regular: 35.00 },
+    primera5: { promo: 45.00, regular: 60.00 },
+    primera6: { promo: 115.00, regular: 135.00 }
+  };
 
-    claves.forEach(clave => {
-      const tiene = cuposObj[clave] !== false;
-      if (tiene) disponibles++;
+  claves.forEach(clave => {
+    const tiene = cuposObj[clave] !== false;
+    if (tiene) disponibles++;
 
-      const card = document.getElementById("card-" + clave);
-      const badge = document.getElementById("badge-" + clave);
-      if (!card || !badge) return;
+    const card = document.getElementById("card-" + clave) || document.querySelector('[data-paquete="' + clave + '"]');
+    const badge = document.getElementById("badge-" + clave);
+    const info = tablaPrecios[clave];
+    const precioFinal = tiene ? info.promo : info.regular;
 
-      card.classList.remove("sin-cupo", "seleccionado");
+    if (typeof preciosPrimera !== "undefined") {
+      preciosPrimera[clave] = precioFinal;
+    }
+
+    if (card) {
+      card.classList.remove("sin-cupo");
+      card.dataset.precio = precioFinal.toFixed(2);
+
+      const tachadoEl = card.querySelector('s, del, [style*="line-through"]');
+      if (tachadoEl) {
+        tachadoEl.style.display = tiene ? "" : "none";
+      }
+
+      card.querySelectorAll("div, span, p, strong").forEach(el => {
+        if (el.children.length === 0 && /^S\/\s*\d+\.\d{2}$/.test(el.textContent.trim())) {
+          if (!el.closest('s, del, [style*="line-through"]')) {
+            el.textContent = "S/ " + precioFinal.toFixed(2);
+          }
+        }
+      });
+    }
+
+    if (badge) {
       badge.classList.remove("jvx-cupo-neutro", "jvx-cupo-ok", "jvx-cupo-no");
-
       if (tiene) {
         badge.classList.add("jvx-cupo-ok");
         badge.textContent = "✅ Cupo";
       } else {
-        cantidadesPrimera[clave] = 0;
-        card.classList.add("sin-cupo");
         badge.classList.add("jvx-cupo-no");
-        badge.textContent = "🔒 Sin cupo";
+        badge.textContent = "Precio regular";
       }
-    });
+    }
+  });
 
+  if (typeof actualizarVistaSeleccionPrimera === "function") {
     actualizarVistaSeleccionPrimera();
-    return disponibles;
   }
+  return disponibles;
+}
+
 
   async function verificarJugadorJVX() {
     const input = document.getElementById("jvx-input-id-ff");
@@ -3372,39 +3404,48 @@ const resp = await fetch(urlApi, {
     boxRes.innerHTML = `<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#e5e7eb;"><span class="jvx-radar-loader"></span> Verificando cupos disponibles...</div>`;
     await new Promise(r => setTimeout(r, 400));
 
-    const datosJugador = {
-      nickname: nombreReal,
-      region: "LATAM",
-      cupos: {
-        primera1: true,
-        primera2: true,
-        primera3: true,
-        primera4: true,
-        primera5: true,
-        primera6: true
-      }
-    };
+          const usadosGuardados = JSON.parse(localStorage.getItem("jvx_cupos_usados_" + idLimpio) || "{}");
+      const unMesMs = 30 * 24 * 60 * 60 * 1000;
+      const ahora = Date.now();
 
+      const datosJugador = {
+        nickname: nombreReal,
+        region: "LATAM",
+        cupos: {
+          primera1: !(usadosGuardados.primera1 && (ahora - usadosGuardados.primera1) < unMesMs),
+          primera2: !(usadosGuardados.primera2 && (ahora - usadosGuardados.primera2) < unMesMs),
+          primera3: !(usadosGuardados.primera3 && (ahora - usadosGuardados.primera3) < unMesMs),
+          primera4: !(usadosGuardados.primera4 && (ahora - usadosGuardados.primera4) < unMesMs),
+          primera5: !(usadosGuardados.primera5 && (ahora - usadosGuardados.primera5) < unMesMs),
+          primera6: !(usadosGuardados.primera6 && (ahora - usadosGuardados.primera6) < unMesMs)
+        }
+      };
 
       const cuposActivos = aplicarEstadoCuposJVX(datosJugador.cupos);
-      window.jvxJugadorVerificado = { id: idLimpio, nickname: datosJugador.nickname, region: datosJugador.region };
+      window.jvxJugadorVerificado = { id: idLimpio, nickname: datosJugador.nickname, cupos: datosJugador.cupos };
       guardarEnHistorialJVX(window.jvxJugadorVerificado);
+
+      const textoCupos = cuposActivos === 0
+        ? "⚠️ ID verificado · 0 cupos disponibles (precios regulares)"
+        : (cuposActivos === 1
+          ? "✅ ID verificado · Tienes 1 cupo disponible"
+          : "✅ ID verificado · Tienes " + cuposActivos + " cupos disponibles");
 
       boxRes.style.borderColor = "rgba(34, 197, 94, 0.4)";
       boxRes.style.background = "#0d1612";
-    boxRes.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <div style="font-size:14px;font-weight:800;color:#ffffff;">${datosJugador.nickname}</div>
-          <div style="font-size:11px;color:#9ca3af;">ID: ${idLimpio} · ${datosJugador.region}</div>
+      boxRes.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#ffffff;">${datosJugador.nickname}</div>
+            <div style="font-size:11px;color:#9ca3af;">ID: ${idLimpio} · ${datosJugador.region}</div>
+          </div>
+          <span onclick="window.jvxJugadorVerificado=null;document.getElementById('jvx-resultado-jugador').style.display='none';aplicarEstadoCuposJVX({primera1:true,primera2:true,primera3:true,primera4:true,primera5:true,primera6:true});" style="font-size:11px;color:#ef4444;text-decoration:underline;cursor:pointer;font-weight:700;">Cerrar sesión</span>
         </div>
-                <span onclick="window.jvxJugadorVerificado=null; for(let k in cantidadesPrimera){cantidadesPrimera[k]=0;} actualizarVistaSeleccionPrimera(); const inp=document.getElementById('jvx-input-id-ff'); if(inp){inp.value=''; inp.focus();} const bx=document.getElementById('jvx-resultado-jugador'); if(bx){bx.style.display='none'; bx.innerHTML='';}" style="font-size:11px;color:#ef4444;font-weight:700;cursor:pointer;text-decoration:underline;">Cerrar sesión</span>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);font-size:11.5px;color:${cuposActivos > 0 ? '#4ade80' : '#fbbf24'};font-weight:600;">
+          ${textoCupos}
+        </div>
+      `;
 
-      </div>
-      <div style="margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,0.07);font-size:11.5px;color:#4ade80;font-weight:700;">
-        ✅ ID verificado · Promo sujeta a disponibilidad de cupo
-      </div>
-    `;
 
     } catch (err) {
       boxRes.innerHTML = `<span style="color:#f87171;font-size:12px;">No se pudo verificar el ID. Revisa el número e inténtalo de nuevo.</span>`;
@@ -7356,116 +7397,135 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
-<!-- PANTALLA DE CARGA CON BARRA NEÓN - JON VXNTS -->
-<style>
-  #jon-loader-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #0b0b0e;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 2147483647;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
-  }
-  .jon-loader-title {
-    color: #ff0055;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-size: 2.2rem;
-    font-weight: 800;
-    letter-spacing: 4px;
-    text-shadow: 0 0 18px rgba(255, 0, 85, 0.8);
-    margin: 0 0 25px 0;
-  }
-  .jon-bar-container {
-    width: 260px;
-    height: 10px;
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 0, 85, 0.3);
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
-  }
-  .jon-bar-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #ff0055, #ff4d88);
-    box-shadow: 0 0 15px #ff0055;
-    border-radius: 20px;
-    transition: width 0.2s ease-out;
-  }
-  .jon-loader-info {
-    display: flex;
-    justify-content: space-between;
-    width: 260px;
-    margin-top: 12px;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    color: #a0a5b5;
-  }
-  #jon-percent {
-    color: #ff0055;
-    font-weight: bold;
-  }
-</style>
 
-<div id="jon-loader-overlay">
-  <h1 class="jon-loader-title">JON VXNTS</h1>
+ <!-- PANTALLA DE CARGA ESTILO TRAZADO LÁSER NEÓN (RÁPIDA) -->
+<div id="jv-splash-svg" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at center,#160b12 0%,#08080a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s ease;overflow:hidden;">
   
-  <div class="jon-bar-container">
-    <div class="jon-bar-fill" id="jon-bar"></div>
+  <!-- Aro de energía de fondo -->
+  <div id="jv-ring" style="position:relative;width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,30,86,.22);box-shadow:0 0 40px rgba(255,30,86,.18),inset 0 0 25px rgba(255,30,86,.12);transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s ease;">
+    
+    <!-- 1. Balde de Canchita (Streaming) -->
+    <svg class="jv-icon active" viewBox="0 0 100 100" style="position:absolute;width:68px;height:68px;fill:none;stroke:#ff1e56;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,30,86,.85));">
+      <path class="draw" d="M30 34 C25 25, 36 18, 43 24 C47 16, 58 16, 61 24 C69 19, 77 27, 71 34" />
+      <rect class="draw" x="24" y="34" width="52" height="7" rx="3" />
+      <path class="draw" d="M28 41 L35 84 L65 84 L72 41" />
+      <line class="draw" x1="43" y1="41" x2="45" y2="84" />
+      <line class="draw" x1="57" y1="41" x2="55" y2="84" />
+    </svg>
+
+    <!-- 2. Teléfono (Móviles) -->
+    <svg class="jv-icon" viewBox="0 0 100 100" style="position:absolute;width:68px;height:68px;fill:none;stroke:#ff1e56;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,30,86,.85));opacity:0;">
+      <rect class="draw" x="31" y="14" width="38" height="72" rx="8" />
+      <line class="draw" x1="44" y1="21" x2="56" y2="21" />
+      <line class="draw" x1="43" y1="79" x2="57" y2="79" />
+    </svg>
+
+    <!-- 3. Diamante (Free Fire) -->
+    <svg class="jv-icon" viewBox="0 0 100 100" style="position:absolute;width:68px;height:68px;fill:none;stroke:#ff1e56;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,30,86,.85));opacity:0;">
+      <polygon class="draw" points="32,22 68,22 84,40 50,82 16,40" />
+      <line class="draw" x1="16" y1="40" x2="84" y2="40" />
+      <polyline class="draw" points="32,22 40,40 50,82 60,40 68,22" />
+    </svg>
+
+    <!-- 4. Chip SIM / eSIM (eSIM) -->
+    <svg class="jv-icon" viewBox="0 0 100 100" style="position:absolute;width:68px;height:68px;fill:none;stroke:#ff1e56;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,30,86,.85));opacity:0;">
+      <polygon class="draw" points="28,16 58,16 72,30 72,84 28,84" />
+      <rect class="draw" x="37" y="44" width="26" height="28" rx="4" />
+      <line class="draw" x1="50" y1="44" x2="50" y2="72" />
+      <line class="draw" x1="37" y1="58" x2="63" y2="58" />
+    </svg>
   </div>
 
-  <div class="jon-loader-info">
-    <span>Cargando catálogo...</span>
-    <span id="jon-percent">0%</span>
+  <!-- Texto de categoría -->
+  <div id="jv-svg-label" style="margin-top:22px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;letter-spacing:2.5px;color:rgba(255,255,255,.75);text-transform:uppercase;transition:opacity .2s ease,transform .2s ease;">
+    Streaming
+  </div>
+
+  <!-- Logo Final JON VXNTS -->
+  <div id="jv-svg-final" style="position:absolute;display:flex;flex-direction:column;align-items:center;opacity:0;transform:scale(.88);transition:all .42s cubic-bezier(.22,1,.36,1);pointer-events:none;">
+    <div style="font-family:system-ui,-apple-system,sans-serif;font-weight:900;font-size:32px;letter-spacing:6px;color:#ff1e56;text-shadow:0 0 26px rgba(255,30,86,.9);">
+      JON VXNTS
+    </div>
+    <div style="margin-top:8px;width:90px;height:2px;background:linear-gradient(90deg,transparent,#ff1e56,transparent);"></div>
   </div>
 </div>
 
+<style>
+  #jv-splash-svg .draw {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+  }
+  #jv-splash-svg .jv-icon.active {
+    opacity: 1 !important;
+    animation: jvPopIn .32s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  #jv-splash-svg .jv-icon.active .draw {
+    animation: jvDrawLine .55s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  #jv-splash-svg .jv-icon.exit {
+    animation: jvExplodeOut .26s ease forwards;
+  }
+  @keyframes jvDrawLine {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes jvPopIn {
+    0% { transform: scale(.78) rotate(-6deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  @keyframes jvExplodeOut {
+    0% { transform: scale(1); opacity: 1; filter: blur(0); }
+    100% { transform: scale(1.38); opacity: 0; filter: blur(6px); }
+  }
+</style>
+
 <script>
-  (function() {
-    document.body.style.overflow = 'hidden';
-    const bar = document.getElementById('jon-bar');
-    const percentText = document.getElementById('jon-percent');
-    const loader = document.getElementById('jon-loader-overlay');
-    let progreso = 0;
+(function() {
+  const splash = document.getElementById('jv-splash-svg');
+  const ring = document.getElementById('jv-ring');
+  const label = document.getElementById('jv-svg-label');
+  const finalLogo = document.getElementById('jv-svg-final');
+  const icons = Array.from(document.querySelectorAll('#jv-splash-svg .jv-icon'));
+  const labels = ['Streaming', 'Móviles', 'Free Fire', 'eSIM'];
 
-    // Avance progresivo mientras carga
-    const intervalo = setInterval(() => {
-      if (progreso < 90) {
-        progreso += Math.floor(Math.random() * 8) + 3;
-        if (progreso > 90) progreso = 90;
-        bar.style.width = progreso + '%';
-        percentText.textContent = progreso + '%';
-      }
-    }, 120);
+  if (!splash || !icons.length) return;
 
-    function finalizarCarga() {
-      clearInterval(intervalo);
-      bar.style.width = '100%';
-      percentText.textContent = '100%';
+  let idx = 0;
+  const stepTime = 850;
+
+  const timer = setInterval(() => {
+    const current = icons[idx];
+    current.classList.remove('active');
+    current.classList.add('exit');
+
+    idx++;
+    if (idx < icons.length) {
+      label.style.opacity = '0';
+      setTimeout(() => {
+        icons[idx].classList.add('active');
+        label.textContent = labels[idx];
+        label.style.opacity = '1';
+      }, 150);
+    } else {
+      clearInterval(timer);
+      label.style.opacity = '0';
+      ring.style.transform = 'scale(1.4)';
+      ring.style.opacity = '0';
 
       setTimeout(() => {
-        if (loader && loader.style.visibility !== 'hidden') {
-          loader.style.opacity = '0';
-          loader.style.visibility = 'hidden';
-          document.body.style.overflow = '';
-          setTimeout(() => loader.remove(), 600);
-        }
-      }, 450); // Breve pausa al llegar al 100%
+        finalLogo.style.opacity = '1';
+        finalLogo.style.transform = 'scale(1)';
+      }, 180);
+
+      setTimeout(() => {
+        splash.style.opacity = '0';
+        splash.style.visibility = 'hidden';
+        setTimeout(() => splash.remove(), 450);
+      }, 1100);
     }
-
-    window.addEventListener('load', finalizarCarga);
-
-    // Respaldo de seguridad por si alguna imagen tarda mucho
-    setTimeout(finalizarCarga, 4000);
-  })();
+  }, stepTime);
+})();
 </script>
-<!-- FIN PANTALLA DE CARGA -->
+
 <!-- SISTEMA COMPLETO DE APP VIP (SOLO LOGO EN ÍCONO FLOTANTE + GLOBO + X) - JON VXNTS -->
 <style>
   /* Contenedor flotante compacto a la izquierda */
@@ -8247,12 +8307,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <!-- ACCESOS RÁPIDOS EXTRA (MIS PEDIDOS Y SOPORTE) -->
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
-    <button type="button" onclick="jvxAbrirPedidos()" style="background: #1f1f26; color: #e4e4e7; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 8px; font-size: 12px; font-weight: 600; cursor: pointer;">
-      📦 Mis pedidos
-    </button>
-    <button type="button" onclick="window.open('https://wa.me/51999999999?text=Hola%20Jon%20Vxnts,%20necesito%20ayuda%20con%20mi%20cuenta', '_blank')" style="background: #1f1f26; color: #e4e4e7; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 8px; font-size: 12px; font-weight: 600; cursor: pointer;">
-      💬 Soporte
-    </button>
+            <button type="button" onclick="window.jvxAbrirHistorialDepositos()" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#e4e4e7;font-size:12.5px;font-weight:700;padding:11px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+              💳 Historial
+            </button>
+            <button type="button" onclick="window.jvxAbrirMisCupones()" style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.35);color:#fde68a;font-size:12.5px;font-weight:700;padding:11px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+              🎟️ Mis Cupones
+            </button>
+
   </div>
 
   <!-- BOTONES PRINCIPALES -->
@@ -8701,81 +8762,38 @@ document.addEventListener("DOMContentLoaded", () => {
       var txtOriginal = btnPagar.textContent;
       btnPagar.disabled = true;
 
-      // GOOGLE PAY NATIVO (HOJA NEGRA GOOGLE WALLET EN 1 TOQUE)
-      if (metodoActivo === 'Google Pay') {
-        btnPagar.textContent = 'Abriendo Google Wallet...';
-        try {
-          if (!window.google || !google.payments) {
-            throw new Error('Google Pay no está disponible en este navegador.');
-          }
+// MERCADO PAGO CHECKOUT (SOPORTA GOOGLE WALLET Y TARJETAS)
+if (metodoActivo === 'Google Pay' || metodoActivo === 'Apple Pay') {
+  btnPagar.textContent = 'Conectando con pasarela...';
+  try {
+    var mpRes = await fetch(URL_WORKER_MP, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tipo: 'crear_preferencia_mp',
+        titulo: 'Recarga de Saldo Wallet - JON VXNTS',
+        monto_base: Number(calc.base.toFixed(2)),
+        monto_total: Number(calc.total.toFixed(2)),
+        alias: alias,
+        correo: correo
+      })
+    });
 
-          // En 'TEST' abre la hoja negra de Google Wallet hoy mismo; al aprobar jonvxnts.com en Google Pay Console, cámbialo a 'PRODUCTION'
-          var paymentsClient = new google.payments.api.PaymentsClient({
-            environment: 'TEST'
-          });
+    var mpData = await mpRes.json();
+    if (!mpData.init_point) {
+      throw new Error(mpData.error || 'No se pudo generar el enlace de pago');
+    }
 
-          var paymentDataRequest = {
-            apiVersion: 2,
-            apiVersionMinor: 0,
-            allowedPaymentMethods: [{
-              type: 'CARD',
-              parameters: {
-                allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
-                allowedCardNetworks: ['MASTERCARD', 'VISA']
-              },
-              tokenizationSpecification: {
-                type: 'PAYMENT_GATEWAY',
-                parameters: {
-                  gateway: 'mercadopago',
-                  gatewayMerchantId: MP_PUBLIC_KEY
-                }
-              }
-            }],
-            merchantInfo: {
-              merchantId: GOOGLE_MERCHANT_ID,
-              merchantName: 'Jon Vxnts'
-            },
-            transactionInfo: {
-              totalPriceStatus: 'FINAL',
-              totalPriceLabel: 'Total',
-              totalPrice: calc.total.toFixed(2),
-              currencyCode: 'PEN',
-              countryCode: 'PE'
-            }
-          };
+    window.location.href = mpData.init_point;
+    return;
+  } catch (err) {
+    alert('Pasarela de pago: ' + err.message);
+    btnPagar.disabled = false;
+    btnPagar.textContent = txtOriginal;
+    return;
+  }
+}
 
-          var paymentData = await paymentsClient.loadPaymentData(paymentDataRequest);
-          var mpTokenObj = JSON.parse(paymentData.paymentMethodData.tokenizationData.token);
-
-                    // Confirmación limpia cuando Google Pay está en entorno TEST (para revisión de Google)
-          modal.style.display = 'none';
-          var modalOk = document.getElementById('jvx-gpay-ok-modal');
-          if (modalOk) modalOk.remove();
-          document.body.insertAdjacentHTML('beforeend',
-            '<div id="jvx-gpay-ok-modal" style="position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:sans-serif;">' +
-              '<div style="background:#13151a;border:1px solid #262b38;border-radius:22px;width:100%;max-width:350px;padding:28px 22px;text-align:center;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,0.85);">' +
-                '<div style="width:62px;height:62px;margin:0 auto 14px;border-radius:50%;background:rgba(0,229,117,0.14);border:2px solid #00e575;display:flex;align-items:center;justify-content:center;font-size:28px;color:#00e575;">✓</div>' +
-                '<h3 style="margin:0 0 6px;font-size:20px;font-weight:800;">¡Pago Aprobado!</h3>' +
-                '<p style="margin:0 0 18px;font-size:13px;color:#9ca3af;">Tu recarga con Google Pay se procesó correctamente.</p>' +
-                '<div style="background:#191c23;border:1px solid #262b38;border-radius:14px;padding:14px;margin-bottom:20px;">' +
-                  '<div style="font-size:11px;color:#848e9c;text-transform:uppercase;">Saldo acreditado</div>' +
-                  '<div style="font-size:26px;font-weight:900;color:#00e575;margin-top:2px;">S/ ' + calc.base.toFixed(2) + '</div>' +
-                  '<div style="font-size:11px;color:#687385;margin-top:4px;">Pagado con Google Pay · Total PEN ' + calc.total.toFixed(2) + '</div>' +
-                '</div>' +
-                '<button type="button" onclick="document.getElementById(\'jvx-gpay-ok-modal\').remove()" style="width:100%;background:#00e575;color:#0b0e11;border:none;font-size:14px;font-weight:800;padding:14px;border-radius:12px;cursor:pointer;">Listo, continuar</button>' +
-              '</div>' +
-            '</div>'
-          );
-
-        } catch (err) {
-          if (err.statusCode !== 'CANCELED') {
-            alert('Google Pay: ' + (err.message || err.statusMessage));
-          }
-          btnPagar.disabled = false;
-          btnPagar.textContent = txtOriginal;
-        }
-        return;
-      }
 
       // APPLE PAY NATIVO (HOJA BIOMÉTRICA EN IPHONE / SAFARI)
       if (metodoActivo === 'Apple Pay') {
@@ -10599,6 +10617,323 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
     inyectarBotonSimulacion();
     aplicarEstadoFlotanteSiCompleto();
   }, 400);
+})();
+</script>
+<!-- ========================================================================== -->
+<!-- MÓDULO FINTECH VIP: HISTORIAL DE DEPÓSITOS Y BÓVEDA DE CUPONES             -->
+<!-- ========================================================================== -->
+<script>
+(function () {
+  function obtenerCorreoUsuario() {
+    const ids = ['jvx-perfil-correo', 'jvx-perfil-correo-drop'];
+    for (let i = 0; i < ids.length; i++) {
+      const el = document.getElementById(ids[i]);
+      if (el && el.textContent.trim().includes('@') && el.textContent.trim() !== 'correo@gmail.com') {
+        return el.textContent.trim();
+      }
+    }
+    return 'invitado@jonvxnts.com';
+  }
+
+  function obtenerAliasUsuario() {
+    const ids = ['jvx-perfil-nombre', 'jvx-perfil-nombre-drop'];
+    for (let i = 0; i < ids.length; i++) {
+      const el = document.getElementById(ids[i]);
+      if (el && el.textContent.trim()) return el.textContent.trim();
+    }
+    return 'Cliente';
+  }
+
+  // Actualiza los botones del perfil con iconos SVG limpios y contador dinámico de cupones
+  function mejorarBotonesPerfil() {
+    const mail = obtenerCorreoUsuario();
+    const cupones = JSON.parse(localStorage.getItem('jvx_cupones_' + mail) || '[]');
+    const cantidad = cupones.length;
+
+    document.querySelectorAll('button[onclick*="jvxAbrirHistorialDepositos"]').forEach(function (btn) {
+      if (btn.dataset.jvxStyled) return;
+      btn.dataset.jvxStyled = '1';
+      btn.style.cssText = 'background:#161922;border:1px solid rgba(255,255,255,0.1);color:#f4f4f5;font-size:12px;font-weight:700;padding:11px 10px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all 0.2s;';
+      btn.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+        </svg>
+        <span>Historial</span>
+      `;
+    });
+
+    document.querySelectorAll('button[onclick*="jvxAbrirMisCupones"]').forEach(function (btn) {
+      btn.style.cssText = 'background:linear-gradient(135deg, rgba(251,191,36,0.14), rgba(217,119,6,0.06));border:1px solid rgba(251,191,36,0.38);color:#fde68a;font-size:12px;font-weight:700;padding:11px 10px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;';
+      const badge = cantidad > 0
+        ? `<span style="background:#fbbf24;color:#090a0f;font-size:10px;font-weight:900;padding:1px 6px;border-radius:99px;margin-left:2px;">${cantidad}</span>`
+        : '';
+      btn.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+          <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+        </svg>
+        <span>Cupones</span>${badge}
+      `;
+    });
+  }
+
+  window.jvxRegistrarDepositoHistorial = function (monto, metodo, estado) {
+    const mail = obtenerCorreoUsuario();
+    const key = 'jvx_historial_depositos_' + mail;
+    const lista = JSON.parse(localStorage.getItem(key) || '[]');
+    const ahora = new Date();
+    const fechaStr = ahora.toLocaleDateString('es-PE', { day: '2-digit', month: 'short' }) + ' · ' + ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+
+    lista.unshift({
+      id: 'DEP-' + String(Date.now()).slice(-6),
+      monto: parseFloat(monto || 0).toFixed(2),
+      metodo: metodo || 'Yape',
+      estado: estado || 'En validación',
+      fecha: fechaStr
+    });
+    localStorage.setItem(key, JSON.stringify(lista));
+  };
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('#jvx-btn-pagar-recarga');
+    if (!btn) return;
+    const input = document.getElementById('jvx-input-monto-recarga');
+    const monto = input ? parseFloat(input.value) : 0;
+    if (!monto || monto < 15) return;
+
+    const txt = btn.textContent || '';
+    let metodo = 'Pasarela';
+    if (txt.includes('Yape')) metodo = 'Yape';
+    else if (txt.includes('Plin')) metodo = 'Plin';
+    else if (txt.includes('Google Pay')) metodo = 'Google Pay';
+    else if (txt.includes('Apple Pay')) metodo = 'Apple Pay';
+
+    const estado = (metodo === 'Yape' || metodo === 'Plin') ? 'En validación' : 'Acreditado';
+    window.jvxRegistrarDepositoHistorial(monto, metodo, estado);
+  }, true);
+
+  // 1. MODAL FINTECH: HISTORIAL DE DEPÓSITOS
+  window.jvxAbrirHistorialDepositos = function () {
+    const previo = document.getElementById('jvx-modal-historial-dep');
+    if (previo) previo.remove();
+
+    const mail = obtenerCorreoUsuario();
+    const depositos = JSON.parse(localStorage.getItem('jvx_historial_depositos_' + mail) || '[]');
+
+    let contenidoLista = '';
+    if (depositos.length === 0) {
+      contenidoLista = `
+        <div style="text-align:center; padding:36px 18px;">
+          <div style="width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#f4f4f5; margin-bottom:5px;">Sin movimientos aún</div>
+          <div style="font-size:12px; color:#71717a; line-height:1.45;">Tus recargas por Yape, Plin, tarjeta o Google Pay aparecerán aquí con su estado en tiempo real.</div>
+        </div>
+      `;
+    } else {
+      contenidoLista = depositos.map(function (dep) {
+        const esOk = dep.estado === 'Acreditado';
+        const dotColor = esOk ? '#00e575' : '#fbbf24';
+        const badgeBg = esOk ? 'rgba(0,229,117,0.1)' : 'rgba(251,191,36,0.1)';
+        return `
+          <div style="background:#161922; border:1px solid #232836; border-radius:16px; padding:14px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+              <div>
+                <div style="font-size:10.5px; color:#71717a; font-weight:700; letter-spacing:0.5px;">RECARGA · ${dep.metodo.toUpperCase()}</div>
+                <div style="font-size:19px; font-weight:900; color:#ffffff; margin-top:2px;">+ S/ ${dep.monto}</div>
+              </div>
+              <span style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:${dotColor};background:${badgeBg};padding:4px 9px;border-radius:99px;">
+                <span style="width:6px;height:6px;border-radius:50%;background:${dotColor};"></span>
+                ${dep.estado}
+              </span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid #1f2430; font-size:11px; color:#9ca3af;">
+              <span>${dep.fecha} · <span style="font-family:monospace;color:#71717a;">#${dep.id}</span></span>
+              <button type="button" onclick="window.jvxReclamarDepositoWhatsApp('${dep.id}', '${dep.monto}', '${dep.metodo}', '${dep.fecha}')" style="
+                background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); color:#fca5a5;
+                font-size:10.5px; font-weight:800; padding:5px 10px; border-radius:8px; cursor:pointer;
+              ">Reportar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const html = `
+      <div id="jvx-modal-historial-dep" style="
+        position:fixed; inset:0; z-index:2147483647; background:rgba(5,6,10,0.86); backdrop-filter:blur(10px);
+        display:flex; align-items:center; justify-content:center; padding:18px;
+        font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#ffffff;
+      ">
+        <div style="
+          background:#0f1117; border:1px solid #222634; border-radius:24px; width:100%; max-width:380px;
+          max-height:84vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,0.9);
+        ">
+          <div style="padding:18px 20px; border-bottom:1px solid #1b1f2b; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="margin:0; font-size:15.5px; font-weight:800; letter-spacing:-0.2px;">Historial de Saldo</h3>
+                <span style="font-size:11px; color:#71717a;">Depósitos y seguimiento</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('jvx-modal-historial-dep').remove()" style="
+              background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+              color:#9ca3af; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:13px;
+            ">✕</button>
+          </div>
+
+          <div style="padding:16px; overflow-y:auto; flex:1;">
+            ${contenidoLista}
+          </div>
+
+          <div style="padding:14px 16px; border-top:1px solid #1b1f2b; background:#0b0d12;">
+            <button type="button" onclick="window.jvxReclamarDepositoWhatsApp('MANUAL', '---', 'Transferencia', 'Hoy')" style="
+              width:100%; background:#16a34a; color:#ffffff; border:none;
+              font-size:12.5px; font-weight:800; padding:12px; border-radius:12px; cursor:pointer;
+              display:flex; align-items:center; justify-content:center; gap:8px;
+              box-shadow:0 6px 20px rgba(22, 163, 74, 0.3);
+            ">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>¿No llegó tu depósito? Reportar aquí</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', html);
+  };
+
+  window.jvxReclamarDepositoWhatsApp = function (id, monto, metodo, fecha) {
+    const mail = obtenerCorreoUsuario();
+    const alias = obtenerAliasUsuario();
+    const telefono = (typeof WHATSAPP_ADMIN !== 'undefined') ? WHATSAPP_ADMIN : '51935185698';
+    const texto = 'Hola, necesito ayuda con un depósito de saldo que aún no me llega:\n'
+      + '• Usuario: ' + alias + ' (' + mail + ')\n'
+      + '• ID: ' + id + '\n'
+      + '• Monto: S/ ' + monto + '\n'
+      + '• Método: ' + metodo + '\n'
+      + '• Fecha: ' + fecha + '\n'
+      + 'Adjunto mi comprobante.';
+    window.open('https://wa.me/' + telefono + '?text=' + encodeURIComponent(texto), '_blank');
+  };
+
+  // 2. MODAL WALLET VIP: BÓVEDA DE TICKETS CON FRANJA LATERAL Y TROQUEL
+  window.jvxAbrirMisCupones = function () {
+    const previo = document.getElementById('jvx-modal-mis-cupones');
+    if (previo) previo.remove();
+
+    const mail = obtenerCorreoUsuario();
+    const cupones = JSON.parse(localStorage.getItem('jvx_cupones_' + mail) || '[]');
+
+    let contenidoCupones = '';
+    if (cupones.length === 0) {
+      contenidoCupones = `
+        <div style="text-align:center; padding:38px 18px;">
+          <div style="width:58px;height:58px;margin:0 auto 14px;border-radius:18px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);display:flex;align-items:center;justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+              <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+            </svg>
+          </div>
+          <div style="font-size:14.5px; font-weight:800; color:#f4f4f5; margin-bottom:5px;">Bóveda de tickets vacía</div>
+          <div style="font-size:12px; color:#71717a; line-height:1.45;">Completa las 7 compras de <strong style="color:#fbbf24;">Meta Streaming</strong> y abre la Caja Misteriosa para guardar tus pases VIP aquí.</div>
+        </div>
+      `;
+    } else {
+      contenidoCupones = cupones.map(function (cup, idx) {
+        return `
+          <div style="
+            position:relative; display:flex; background:#151722;
+            border:1px solid rgba(251, 191, 36, 0.35); border-radius:16px; margin-bottom:12px; overflow:hidden;
+            box-shadow:0 10px 26px rgba(0,0,0,0.45);
+          ">
+            <!-- Franja lateral dorada estilo pase VIP -->
+            <div style="
+              width:54px; background:linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+              display:flex; flex-direction:column; align-items:center; justify-content:center;
+              color:#090a0f; font-weight:900; border-right:1.5px dashed #0f1117; position:relative; flex-shrink:0;
+            ">
+              <span style="font-size:15px; line-height:1;">25%</span>
+              <span style="font-size:9px; letter-spacing:0.8px; margin-top:2px;">OFF</span>
+            </div>
+
+            <!-- Muescas circulares superior e inferior en la unión -->
+            <div style="position:absolute; left:47px; top:-7px; width:14px; height:14px; border-radius:50%; background:#0f1117; border-bottom:1px solid rgba(251,191,36,0.35);"></div>
+            <div style="position:absolute; left:47px; bottom:-7px; width:14px; height:14px; border-radius:50%; background:#0f1117; border-top:1px solid rgba(251,191,36,0.35);"></div>
+
+            <!-- Cuerpo del Ticket -->
+            <div style="flex:1; padding:13px 14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                <span style="font-size:9.5px; font-weight:800; color:#fbbf24; letter-spacing:1px;">PASE VIP #${idx + 1}</span>
+                <span style="font-size:9.5px; color:#71717a;">${cup.fecha || 'Activo'}</span>
+              </div>
+              <div style="font-size:14.5px; font-weight:800; color:#ffffff; margin-bottom:2px;">Categoría Streaming</div>
+              <div style="font-size:11px; color:#9ca3af; margin-bottom:10px;">Válido pagando con saldo</div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; background:#0d0f15; border:1px solid #222634; border-radius:9px; padding:5px 6px 5px 10px;">
+                <span style="font-family:monospace; font-size:12px; font-weight:800; color:#fde68a; letter-spacing:0.5px;">${cup.codigo}</span>
+                <button type="button" onclick="navigator.clipboard.writeText('${cup.codigo}'); this.textContent='Copiado ✓'; this.style.background='#00e575'; this.style.color='#090a0f';" style="
+                  background:rgba(251,191,36,0.16); color:#fbbf24; border:1px solid rgba(251,191,36,0.4);
+                  font-size:10.5px; font-weight:800; padding:5px 10px; border-radius:7px; cursor:pointer;
+                ">Copiar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const html = `
+      <div id="jvx-modal-mis-cupones" style="
+        position:fixed; inset:0; z-index:2147483647; background:rgba(5,6,10,0.86); backdrop-filter:blur(10px);
+        display:flex; align-items:center; justify-content:center; padding:18px;
+        font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#ffffff;
+      ">
+        <div style="
+          background:#0f1117; border:1px solid #222634; border-radius:24px; width:100%; max-width:380px;
+          max-height:84vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,0.9);
+        ">
+          <div style="padding:18px 20px; border-bottom:1px solid #1b1f2b; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;border-radius:11px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);display:flex;align-items:center;justify-content:center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                  <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="margin:0; font-size:15.5px; font-weight:800; color:#fde68a;">Bóveda de Cupones</h3>
+                <span style="font-size:11px; color:#71717a;">${cupones.length} ticket(s) disponible(s)</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('jvx-modal-mis-cupones').remove()" style="
+              background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+              color:#9ca3af; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:13px;
+            ">✕</button>
+          </div>
+
+          <div style="padding:16px; overflow-y:auto; flex:1;">
+            ${contenidoCupones}
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', html);
+  };
+ 
+
+  setInterval(mejorarBotonesPerfil, 600);
 })();
 </script>
 
