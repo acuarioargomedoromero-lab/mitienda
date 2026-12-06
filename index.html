@@ -10905,63 +10905,6 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
   setInterval(mejorarBotonesPerfil, 600);
 })();
 </script>
-<!-- INICIO MODO REVISIÓN GOOGLE PAY (BORRAR DESPUÉS DE APROBACIÓN) -->
-<script>
-(function() {
-  function ocultarParaRevision() {
-    var palabrasRestringidas = [
-      'gemini', 'netflix', 'disney', 'spotify', 'youtube', 'hbo', 'max',
-      'prime', 'crunchyroll', 'iptv', 'canva', 'chatgpt', 'chat gpt',
-      'asistente de ia', 'inteligencia artificial', 'paramount', 'vix',
-      'star+', 'apple tv', 'picsart', 'capcut', 'cap cut', 'dgo',
-      'televisión en vivo', 'cuentas free fire', 'numeros virtuales',
-      'números virtuales', 'cambio de divisas', 'lista blanca', 'imei',
-      'buscas tarjeta'
-    ];
-
-    // 1. Oculta tarjetas de productos restringidos
-    var botonesAgregar = document.querySelectorAll('button');
-    botonesAgregar.forEach(function(btn) {
-      var txtBtn = (btn.innerText || '').toLowerCase();
-      if (txtBtn.includes('agregar') || txtBtn.includes('detalles') || txtBtn.includes('cotizar') || txtBtn.includes('cambiar') || txtBtn.includes('consultar')) {
-        // Sube hasta el contenedor de la tarjeta del producto
-        var card = btn.closest('div[style], article, li') || btn.parentElement.parentElement;
-        if (card) {
-          var textoCard = (card.innerText || '').toLowerCase();
-          if (textoCard.length > 0 && textoCard.length < 450) {
-            var ocultar = palabrasRestringidas.some(function(p) {
-              return textoCard.includes(p);
-            });
-            if (ocultar) {
-              card.style.display = 'none';
-            }
-          }
-        }
-      }
-    });
-
-    // 2. Oculta la pestaña/botón "PLATAFORMAS"
-    botonesAgregar.forEach(function(btn) {
-      if ((btn.innerText || '').toUpperCase().includes('PLATAFORMAS')) {
-        btn.style.display = 'none';
-      }
-    });
-
-    // 3. Cambia el subtítulo del footer
-    var elementos = document.querySelectorAll('p, span, div');
-    elementos.forEach(function(el) {
-      if (el.children.length === 0 && el.textContent.includes('Streaming • Recargas Free Fire')) {
-        el.textContent = 'Recargas Digitales • Servicios Móviles • Accesorios';
-      }
-    });
-  }
-
-  ocultarParaRevision();
-  window.addEventListener('load', ocultarParaRevision);
-  setInterval(ocultarParaRevision, 800);
-})();
-</script>
-<!-- FIN MODO REVISIÓN GOOGLE PAY -->
 
 </body>
 </html>
