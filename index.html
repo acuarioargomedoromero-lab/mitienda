@@ -1420,7 +1420,10 @@ function toggleMenuSoporteGamer() {
     { client: "Richard Paul", prod: "Youtube Premium", cat: "streaming", badge: "STREAMING", img: "Richard1k.jpg" },
     { client: "Ladee", prod: "Cap Cut Pro", cat: "streaming", badge: "STREAMING", img: "Ladecref.jpg" },
     { client: "Luis Humberto", prod: "Gemini Pro", cat: "streaming", badge: "STREAMING", img: "Luisref.jpg" },
-    { client: "Alex Burga", prod: "Chat Gpt Plus", cat: "streaming", badge: "STREAMING", img: "Burgaref.jpg" }
+    { client: "Alex Burga", prod: "Chat Gpt Plus", cat: "streaming", badge: "STREAMING", img: "Burgaref.jpg" },
+    { client: "Job Huaman", prod: "Directv Go (Dgo)", cat: "streaming", badge: "STREAMING", img: "Job.jpg" },
+    { client: "Ander San", prod: "Gemini Pro", cat: "streaming", badge: "STREAMING", img: "Job.jpg" },
+    { client: "Yeferson Llasa", prod: "Crunchyroll", cat: "streaming", badge: "STREAMING", img: "Yef.jpg" }
     
   ];
 
@@ -2019,14 +2022,14 @@ function toggleMenuSoporteGamer() {
         <span style="color: #ffffff !important;">📺 PLATAFORMAS</span>
     </button>
     
-    <!-- BOTÓN 3: FREE FIRE -->
+    <!-- BOTÓN 3: JUEGOS -->
     <button class="btn-categoria " onclick="
         document.querySelectorAll('.bloque-categoria').forEach(b => b.style.display = 'none');
-        document.getElementById('caja-freefire').style.display = 'grid';
+        document.getElementById('caja-juegos').style.display = 'grid';
         document.querySelectorAll('.btn-categoria').forEach(btn => btn.classList.remove('active'));
         this.classList.add('active');
     ">
-        <span style="color: #ffffff !important;">🎮 FREE FIRE</span>
+        <span style="color: #ffffff !important;">🎮 JUEGOS</span>
     </button>
     
 
@@ -2206,6 +2209,24 @@ function toggleMenuSoporteGamer() {
 
     </div>
 
+      <!-- PRODUCTO 4: APPLE MUSIC -->
+    <div class="product-card">
+        <div class="product-image-container">
+            <img src="Amusic.jpg" alt="Apple Music" class="product-image">
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">APPLE MUSIC</h3>
+            <p class="product-description" style="color: #888; font-size: 11px; margin: 4px 0;">MÚSICA Y PODCASTS</p>
+            <p class="product-price">S/ 9.00</p>
+        </div>
+        <button class="btn-comprar" onclick="agregarAlCarrito('APPLE MUSIC', 9.00)">
+    <span style="color: #ffffff !important;">🛒 Agregar</span>
+</button>
+        <button class="btn-detalles" onclick="document.getElementById('modalDetalleAppleMusic').style.display='flex'">ⓘ Detalles</button>
+
+    </div>
+  
+
     <!-- PRODUCTO 5: PARAMOUNT -->
     <div class="product-card">
         <div class="product-image-container">
@@ -2248,9 +2269,9 @@ function toggleMenuSoporteGamer() {
         <div class="product-info">
             <h3 class="product-title">DGO</h3>
             <p class="product-description" style="color: #888; font-size: 11px; margin: 4px 0;">TELEVISIÓN EN VIVO</p>
-            <p class="product-price">S/ 20.00</p>
+            <p class="product-price">S/ 35.00</p>
         </div>
-        <button class="btn-comprar" onclick="agregarAlCarrito('DGO', 20.00)">
+        <button class="btn-comprar" onclick="agregarAlCarrito('DGO', 35.00)">
     <span style="color: #ffffff !important;">🛒 Agregar</span>
 </button>
         <button class="btn-detalles" onclick="document.getElementById('modalDetalleDgo').style.display='flex'">ⓘ Detalles</button>
@@ -2371,9 +2392,118 @@ function toggleMenuSoporteGamer() {
         <button class="btn-detalles" onclick="document.getElementById('modalDetallePicsart').style.display='flex'">ⓘ Detalles</button>
 
     </div>
+
+      <!-- PRODUCTO : IPTV SMARTERS PRO-->
+    <div class="product-card">
+        <div class="product-image-container">
+            <img src="Iptv.jpg" alt="Iptv Smarters pro" class="product-image">
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">IPTV SMARTERS</h3>
+            <p class="product-description" style="color: #888; font-size: 11px; margin: 4px 0;">TELEVISIÓN EN VIVO</p>
+            <p class="product-price">S/ 10.00</p>
+        </div>
+        <button class="btn-comprar" onclick="agregarAlCarrito('IPTV SMARTERS', 10.00)">
+    <span style="color: #ffffff !important;">🛒 Agregar</span>
+</button>
+        <button class="btn-detalles" onclick="document.getElementById('modalDetalleIptv').style.display='flex'">ⓘ Detalles</button>
+
+    </div>
 </div>
 <!-- BLOQUE 2: FREE FIRE -->
 <div id="caja-freefire" class="bloque-categoria" style="display: none; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%;">
+<!-- 1) PEGAR EN LÍNEA 2415 (DENTRO DE #caja-freefire, ANTES DE PRODUCTO 1) -->
+<div class="jv-ff-backwrap">
+  <button type="button" class="jv-ff-backbtn" onclick="volverACajaJuegos()" aria-label="Volver a juegos" title="Volver a juegos">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+
+<!-- 2) PEGAR EN TU <style> (REEMPLAZA .jv-ff-backwrap / .jv-ff-backbtn) -->
+<style>
+  #caja-freefire .jv-ff-backwrap {
+    grid-column: 1 / -1 !important;
+    display: flex;
+    justify-content: flex-start;
+    margin: 0 0 4px;
+  }
+
+  #caja-freefire .jv-ff-backbtn {
+    position: relative;
+    overflow: hidden;
+    width: 38px;
+    height: 32px;
+    padding: 0;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    border: 1px solid rgba(255, 77, 109, 0.58);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 50%),
+      linear-gradient(145deg, rgba(190, 18, 60, 0.72), rgba(20, 9, 14, 0.96));
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.65) inset,
+      0 5px 12px rgba(0, 0, 0, 0.45),
+      0 0 10px rgba(255, 59, 92, 0.22);
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  }
+
+  #caja-freefire .jv-ff-backbtn svg {
+    position: relative;
+    z-index: 2;
+    width: 17px;
+    height: 17px;
+    filter: drop-shadow(0 0 4px rgba(255, 190, 202, 0.4));
+  }
+
+  #caja-freefire .jv-ff-backbtn::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -130%;
+    width: 65%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+    transform: rotate(22deg);
+    animation: jvArrowSweep 3.2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes jvArrowSweep {
+    0%, 66% { left: -130%; opacity: 0; }
+    80% { opacity: 1; }
+    100% { left: 170%; opacity: 0; }
+  }
+
+  #caja-freefire .jv-ff-backbtn:active {
+    transform: scale(0.92);
+    border-color: rgba(255, 196, 206, 0.9);
+    background: rgba(255, 59, 92, 0.38);
+  }
+</style>
+
+<!-- 3) PEGAR EN TU <script> (SI AÚN NO TIENES volverACajaJuegos()) -->
+<script>
+  window.volverACajaJuegos = function () {
+    if (typeof window.resetearFiltroJuegos === 'function') {
+      window.resetearFiltroJuegos();
+    }
+    document.querySelectorAll('.bloque-categoria').forEach((b) => {
+      b.style.display = 'none';
+    });
+    const hub = document.getElementById('caja-juegos');
+    if (hub) {
+      hub.style.display = 'grid';
+      hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+</script>
 
         <!-- PRODUCTO 1: PRIMERA RECARGA -->
     <div class="product-card">
@@ -2600,9 +2730,8 @@ function toggleMenuSoporteGamer() {
                 <p class="product-description" style="color: #888 !important; font-size: 11px !important; margin: 4px 0 !important; font-weight: normal !important; text-transform: uppercase !important;">RECIBO TODO TIPO DE MONEDA</p>
                 <p class="product-price">Cotizar 👇</p>
             </div>
-            <button class="btn-comprar" onclick="document.getElementById('modal-detalle-cambio').style.display = 'block';">
-                <span style="color: #ffffff !important;">💱 Cambiar</span>
-            </button>
+<button type="button" class="btn-comprar" onclick="event.preventDefault();event.stopPropagation();window.__FX_OPEN__();" style="color:#ffffff !important;font-weight:normal !important;text-transform:uppercase !important;"><span style="color:#ffffff !important;">⇄ Cambiar</span></button>
+
             <button class="btn-detalles" onclick="alert('Información de Tasa de Cambio');">
                 <span>ℹ️ Detalles</span>
             </button>
@@ -2720,509 +2849,994 @@ function toggleMenuSoporteGamer() {
     </div>
 </div>
 
-     <!-- MODAL CYBER-ESPORTS JON VXNTS: PRIMERA RECARGA (EDICIÓN ELITE) -->
+<!-- MODAL CYBER-ESPORTS JON VXNTS: PRIMERA RECARGA (EDICIÓN ÉLITE) -->
+<!-- ==================== RECARGA DE DIAMANTES (UNIFICADO Y CORREGIDO) ==================== -->
+<!-- ==================== RECARGA · COMPLETO UNIFICADO ==================== -->
 <style>
-  #modal-primera * { box-sizing: border-box; }
-  #modal-primera .jvx-grid-paquetes {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; margin-bottom: 14px;
+  #modal-primera, #modal-primera * { box-sizing: border-box; }
+
+  #modal-primera.modal-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(3, 3, 7, 0.94);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  .jvx-card-pack {
-    background: linear-gradient(165deg, #17171e 0%, #0e0e13 100%);
-    border: 1.5px solid #262632; border-radius: 16px; padding: 14px 10px 12px;
-    text-align: center; position: relative; transition: all 0.22s ease;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    cursor: pointer; user-select: none;
+
+  #modal-primera .jvx-card-modal {
+    position: relative;
+    width: 100%;
+    max-width: 416px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.16), transparent 48%), #09090d;
+    border: 1px solid rgba(251, 113, 133, 0.34);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92), 0 0 32px rgba(239, 68, 68, 0.14);
+    color: #f8fafc;
+    isolation: isolate;
   }
-  .jvx-card-pack:active { transform: scale(0.97); }
-  .jvx-card-pack.seleccionado {
-    border-color: #ef4444; background: linear-gradient(165deg, #291116 0%, #120c0e 100%);
-    box-shadow: 0 0 22px rgba(239, 68, 68, 0.45), inset 0 0 14px rgba(239, 68, 68, 0.16);
+
+  #modal-primera .jvx-top-bar {
+    position: relative;
+    z-index: 30;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px 9px;
+    background: linear-gradient(180deg, rgba(24, 14, 20, 0.92) 0%, rgba(9, 9, 13, 0.4) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
-  .jvx-card-pack.sin-cupo {
-    opacity: 0.35; filter: grayscale(1); border-color: #1c1c24; pointer-events: none; cursor: not-allowed;
+  #modal-primera .jvx-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(251, 113, 133, 0.3);
   }
-  .jvx-tag-top-ventas {
-    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-    background: linear-gradient(90deg, #f59e0b, #d97706); color: #000000;
-    font-size: 9.5px; font-weight: 900; padding: 2px 10px; border-radius: 20px; white-space: nowrap;
+  #modal-primera .jvx-pill-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fb7185;
   }
-  .jvx-img-slot {
-    width: 64px; height: 64px; margin: 2px auto 8px auto;
-    display: flex; align-items: center; justify-content: center;
+  #modal-primera .jvx-close {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #f4f4f5;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  .jvx-img-slot img { width: 100%; height: 100%; object-fit: contain; }
-  .jvx-cupo-pill {
-    margin-top: 7px; font-size: 10.5px; font-weight: 800;
-    display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 8px;
+  #modal-primera .jvx-close:active { transform: scale(0.92); }
+
+  #modal-primera .jvx-scroll {
+    position: relative;
+    z-index: 10;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 10px 12px 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
   }
-  .jvx-cupo-neutro { color: #9ca3af; background: rgba(156, 163, 175, 0.08); }
-  .jvx-cupo-ok { color: #4ade80; background: rgba(34, 197, 94, 0.12); }
-  .jvx-cupo-no { color: #f87171; background: rgba(239, 68, 68, 0.12); }
-  @keyframes jvxRadarSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-  .jvx-radar-loader {
-    width: 15px; height: 15px; border: 2px solid rgba(239, 68, 68, 0.25); border-top-color: #ef4444;
-    border-radius: 50%; animation: jvxRadarSpin 0.7s linear infinite; display: inline-block; flex-shrink: 0;
+
+  #modal-primera .jvx-box {
+    background: linear-gradient(180deg, rgba(24, 24, 33, 0.92) 0%, rgba(14, 14, 20, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 19px;
+    padding: 12px;
+  }
+
+  #modal-primera .jvx-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+  #modal-primera .jvx-step-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #f4f4f5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  #modal-primera .jvx-step-badge {
+    width: 19px;
+    height: 19px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(135deg, #f43f5e, #be123c);
+  }
+
+  #modal-primera .jvx-id-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  #modal-primera .jvx-id-grid input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #2b2b3a;
+    background: #07070b;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    outline: none;
+  }
+  #modal-primera .jvx-id-grid input:focus {
+    border-color: #fb7185;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16);
+  }
+  #modal-primera .jvx-btn-verify {
+    padding: 0 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #f43f5e, #be123c);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  #modal-primera .jvx-loader-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #d4d4d8;
+    line-height: 1.2;
+  }
+  @keyframes jvxRadarSpin { to { transform: rotate(360deg); } }
+  #modal-primera .jvx-radar-loader {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.8px solid rgba(244, 63, 94, 0.25);
+    border-top-color: #f43f5e;
+    animation: jvxRadarSpin 0.7s linear infinite;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  #modal-primera .jvx-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #modal-primera .jvx-card-pack {
+    position: relative;
+    border-radius: 17px;
+    padding: 13px 10px 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(11, 11, 16, 0.98) 100%);
+    border: 1.5px solid #242432;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 7px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  #modal-primera .jvx-card-pack.seleccionado {
+    border-color: #fb7185;
+    background: linear-gradient(165deg, rgba(244, 63, 94, 0.24) 0%, #130b10 76%);
+    box-shadow: 0 0 22px rgba(244, 63, 94, 0.3);
+  }
+  #modal-primera .jvx-pack-tick {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    color: #052e16;
+    background: #4ade80;
+  }
+  #modal-primera .jvx-card-pack.seleccionado .jvx-pack-tick { display: inline-flex; }
+  #modal-primera .jvx-img-slot { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+  #modal-primera .jvx-img-slot img { width: 100%; height: 100%; object-fit: contain; }
+  #modal-primera .jvx-pack-titulo { font-size: 14px; font-weight: 900; color: #fff; }
+  #modal-primera .jvx-pack-precio {
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.13);
+    border: 1px solid rgba(74, 222, 128, 0.32);
+  }
+
+  #modal-primera .jvx-pay-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  #modal-primera .jvx-pay-pill {
+    position: relative;
+    padding: 7px 9px;
+    border-radius: 12px;
+    background: #141720;
+    border: 1.5px solid #262b3a;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  #modal-primera .jvx-pay-pill * { pointer-events: none; }
+  #modal-primera .jvx-pay-pill.activo {
+    border-color: #4ade80;
+    background: rgba(34, 197, 94, 0.16);
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.35);
+  }
+  #modal-primera .jvx-pay-pill-title { font-size: 12px; font-weight: 800; color: #f8fafc; line-height: 1.1; }
+  #modal-primera .jvx-pay-pill-fee   { font-size: 9.5px; color: #94a3b8; line-height: 1.15; }
+  #modal-primera .jvx-pay-pill.activo .jvx-pay-pill-fee { color: #4ade80; }
+
+  #modal-primera .jvx-wallet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #modal-primera .jvx-wallet-btn {
+    background: #0b0d10;
+    border: 1.5px solid #2f3441;
+    border-radius: 11px;
+    height: 34px;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #modal-primera .jvx-wallet-btn * { pointer-events: none; }
+  #modal-primera .jvx-wallet-btn.activo {
+    border-color: #4ade80;
+    background: rgba(34, 197, 94, 0.16);
+  }
+
+  #modal-primera .jvx-hist-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: #15151d;
+    border: 1px solid #252532;
+    cursor: pointer;
+  }
+  #modal-primera .jvx-hist-del { color: #f87171; font-weight: 900; padding: 0 4px; }
+
+  #modal-primera .jvx-foot {
+    position: relative;
+    z-index: 30;
+    flex: 0 0 auto;
+    padding: 11px 14px 13px;
+    background: #0d0d13;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  #modal-primera .jvx-foot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  #modal-primera .jvx-foot-row span { color: #9ca3af; font-size: 12px; font-weight: 600; }
+  #modal-primera .jvx-foot-row strong { color: #4ade80; font-size: 17px; font-weight: 900; }
+  #modal-primera .jvx-btn-wa {
+    width: 100%;
+    padding: 11.5px;
+    border-radius: 13px;
+    background: #1b1b24;
+    border: 1px solid #2c2c38;
+    color: #6b7280;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: not-allowed;
   }
 </style>
-<div id="modal-primera" class="modal-container" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(5px); z-index: 99999; align-items: center; justify-content: center; padding: 10px; font-family: sans-serif;">
-  <div class="modal-content" style="background: #0c0c10; border: 1px solid #262632; border-radius: 22px; width: 100%; max-width: 410px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 65px rgba(0,0,0,0.95); color: #ffffff;">
-    
-    <!-- Cabecera -->
-    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: linear-gradient(135deg, #191013 0%, #0f0f14 100%); border-bottom: 1px solid #22222c;">
-      <div>
-        <span style="display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 1.8px; color: #ef4444; text-transform: uppercase;">⚡ BONO DOBLE · 1 VEZ POR CUPO</span>
-        <h2 style="margin: 2px 0 0 0; font-size: 17.5px; font-weight: 900; letter-spacing: 0.4px;">PRIMERA RECARGA</h2>
-      </div>
-      <span class="close-modal" onclick="document.getElementById('modal-primera').style.display='none'" style="width: 32px; height: 32px; border-radius: 50%; background: #1a1a22; border: 1px solid #2c2c38; color: #9ca3af; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">✕</span>
+
+<div id="modal-primera" class="modal-container" onclick="if(event.target===this)this.style.display='none'">
+  <div class="jvx-card-modal">
+    <div class="jvx-top-bar">
+      <span class="jvx-pill-tag">Recarga de diamantes</span>
+      <button type="button" class="jvx-close" onclick="document.getElementById('modal-primera').style.display='none'" aria-label="Cerrar">✕</button>
     </div>
 
-    <!-- Cuerpo con Scroll -->
-    <div class="scroll-compras" style="padding: 14px; overflow-y: auto; flex: 1;">
-      
+    <div class="jvx-scroll">
       <!-- PASO 1: VERIFICADOR DE ID -->
-      <div style="background: #131319; border: 1px solid #262632; border-radius: 15px; padding: 12px; margin-bottom: 16px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px;">
-          <span style="font-size: 11px; font-weight: 800; color: #f3f4f6; display: flex; align-items: center; gap: 6px;">
-            <span style="background: #ef4444; color: #fff; width: 17px; height: 17px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900;">1</span>
-            VERIFICA TU ID DE JUGADOR
-          </span>
-          <span id="jvx-toggle-historial" onclick="toggleHistorialJVX()" style="font-size: 11px; color: #9ca3af; cursor: pointer; text-decoration: underline;">Historial (0)</span>
+      <div class="jvx-box">
+        <div class="jvx-step-head">
+          <span class="jvx-step-title"><span class="jvx-step-badge">1</span> Verifica tu ID</span>
+          <span id="jvx-toggle-historial" onclick="toggleHistorialJVX()" style="font-size:10.5px;color:#93c5fd;cursor:pointer;text-decoration:underline;">Historial (0)</span>
+        </div>
+        <div class="jvx-id-grid">
+          <input type="number" id="jvx-input-id-ff" placeholder="Ej: 333259182">
+          <button type="button" class="jvx-btn-verify" id="jvx-btn-verificar-id" onclick="verificarJugadorJVX()">Verificar</button>
+        </div>
+        <div id="jvx-resultado-jugador" style="display:none;margin-top:6px;background:#0d1612;border:1px solid rgba(34,197,94,0.4);border-radius:10px;padding:6px 9px;"></div>
+        <div id="jvx-caja-historial" style="display:none;margin-top:8px;border-top:1px solid #22222c;padding-top:7px;">
+          <span style="display:block;font-size:9.5px;color:#6b7280;margin-bottom:5px;text-transform:uppercase;">Últimos 5 IDs consultados</span>
+          <div id="jvx-lista-historial" style="display:flex;flex-direction:column;gap:5px;"></div>
+        </div>
+      </div>
+
+      <!-- PASO 2: PAQUETES -->
+      <div class="jvx-box">
+        <div class="jvx-step-head">
+          <span class="jvx-step-title"><span class="jvx-step-badge">2</span> Elige tu paquete</span>
+          <span style="font-size:10px;color:#9ca3af;">1 por pedido</span>
+        </div>
+        <div class="jvx-grid">
+          <div class="jvx-card-pack" id="card-primera1" data-clave="primera1"><span class="jvx-pack-tick">✓</span><div class="jvx-img-slot"><img src="100d.png" alt="100 + 10" onerror="this.style.visibility='hidden'"></div><div class="jvx-pack-titulo">100 + 10</div><div class="jvx-pack-precio">S/ 3.00</div></div>
+          <div class="jvx-card-pack" id="card-primera2" data-clave="primera2"><span class="jvx-pack-tick">✓</span><div class="jvx-img-slot"><img src="300d.png" alt="310 + 31" onerror="this.style.visibility='hidden'"></div><div class="jvx-pack-titulo">310 + 31</div><div class="jvx-pack-precio">S/ 9.00</div></div>
+          <div class="jvx-card-pack" id="card-primera3" data-clave="primera3"><span class="jvx-pack-tick">✓</span><div class="jvx-img-slot"><img src="500d.png" alt="520 + 52" onerror="this.style.visibility='hidden'"></div><div class="jvx-pack-titulo">520 + 52</div><div class="jvx-pack-precio">S/ 15.00</div></div>
+          <div class="jvx-card-pack" id="card-primera4" data-clave="primera4"><span class="jvx-pack-tick">✓</span><div class="jvx-img-slot"><img src="1kd.png" alt="1.060 + 106" onerror="this.style.visibility='hidden'"></div><div class="jvx-pack-titulo">1.060 + 106</div><div class="jvx-pack-precio">S/ 25.00</div></div>
+          <div class="jvx-card-pack" id="card-primera5" data-clave="primera5"><span class="jvx-pack-tick">✓</span><div class="jvx-img-slot"><img src="2kd.png" alt="2.180 + 218" onerror="this.style.visibility='hidden'"></div><div class="jvx-pack-titulo">2.180 + 218</div><div class="jvx-pack-precio">S/ 45.00</div></div>
+          <div class="jvx-card-pack" id="card-primera6" data-clave="primera6"><span class="jvx-pack-tick">✓</span><div class="jvx-img-slot"><img src="6kd.png" alt="5.600 + 560" onerror="this.style.visibility='hidden'"></div><div class="jvx-pack-titulo">5.600 + 560</div><div class="jvx-pack-precio">S/ 115.00</div></div>
+        </div>
+      </div>
+
+      <!-- PASO 3: MÉTODO DE PAGO -->
+      <div class="jvx-box" id="jvx-paso-pago">
+        <div class="jvx-step-head">
+          <span class="jvx-step-title"><span class="jvx-step-badge">3</span> Método de pago</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr auto; gap: 8px; width: 100%; align-items: stretch;">
-          <input type="number" id="jvx-input-id-ff" placeholder="Ej: 2161920749" style="width: 100%; min-width: 0; background: #09090d; border: 1.5px solid #2c2c3a; border-radius: 10px; padding: 10px 11px; color: #ffffff; font-size: 14px; font-weight: 700; outline: none;">
-          <button type="button" id="jvx-btn-verificar-id" onclick="verificarJugadorJVX()" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); border: none; border-radius: 10px; padding: 0 15px; color: #ffffff; font-weight: 800; font-size: 12.5px; cursor: pointer; white-space: nowrap;">
-            Verificar
+        <div class="jvx-pay-pills">
+          <div class="jvx-pay-pill" data-pay-id="yape" data-pay-nombre="Yape" data-pay-icono="💜" data-pct="0" data-fijo="0">
+            <img src="Yape.png" alt="Yape" style="width:26px;height:26px;border-radius:7px;object-fit:cover;">
+            <div class="jvx-pay-pill-title">Yape</div>
+          </div>
+
+          <div class="jvx-pay-pill" data-pay-id="plin" data-pay-nombre="Plin" data-pay-icono="🩵" data-pct="0" data-fijo="0">
+            <img src="Plin.png" alt="Plin" style="width:26px;height:26px;border-radius:7px;object-fit:cover;">
+            <div class="jvx-pay-pill-title">Plin</div>
+          </div>
+
+          <div class="jvx-pay-pill" data-pay-id="tarjeta" data-pay-nombre="Tarjeta de Crédito / Débito" data-pay-icono="💳" data-pct="0.047082" data-fijo="1.18">
+            <div style="width:26px;height:26px;border-radius:7px;background:#232836;display:flex;align-items:center;justify-content:center;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="jvx-pay-pill-title">Tarjeta</div>
+              <div class="jvx-pay-pill-fee">Visa/MC · +Fee</div>
+            </div>
+          </div>
+
+          <div class="jvx-pay-pill" data-pay-id="pagoefectivo" data-pay-nombre="PagoEfectivo (CIP)" data-pay-icono="🧾" data-pct="0.047082" data-fijo="1.18">
+            <img src="Efectivo .jpeg" alt="PagoEfectivo" style="width:26px;height:26px;border-radius:7px;object-fit:cover;">
+            <div>
+              <div class="jvx-pay-pill-title">PagoEfectivo</div>
+              <div class="jvx-pay-pill-fee">CIP · +Fee</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="jvx-wallet-grid">
+          <button type="button" class="jvx-wallet-btn" data-pay-id="googlepay" data-pay-nombre="Google Pay" data-pay-icono="GPay" data-pct="0.047082" data-fijo="1.18">
+            <svg height="15" viewBox="0 0 41 17" xmlns="http://www.w3.org/2000/svg" aria-label="G Pay">
+              <path fill="#FFFFFF" d="M19.526 2.635v4.083h2.518c.6 0 1.096-.202 1.488-.605.403-.402.605-.882.605-1.437 0-.544-.202-1.018-.605-1.422-.392-.413-.888-.62-1.488-.62h-2.518zm0 5.52v4.736h-1.504V1.198h3.99c1.013 0 1.873.337 2.582 1.012.72.675 1.08 1.497 1.08 2.466 0 .991-.36 1.819-1.08 2.482-.697.665-1.559.996-2.583.996h-2.485v.001zm7.394 1.988c0 .392.166.718.499.98.332.262.722.392 1.168.392.632 0 1.196-.234 1.692-.702.496-.469.744-1.019.744-1.65-.468-.37-1.122-.555-1.962-.555-.61 0-1.12.148-1.528.442-.409.294-.613.658-.613 1.093zm1.946-5.585c1.112 0 1.989.297 2.633.89.643.594.964 1.408.964 2.442v4.936h-1.438v-1.11h-.065c-.622.915-1.45 1.372-2.486 1.372-.882 0-1.621-.262-2.215-.785-.594-.523-.891-1.176-.891-1.96 0-.828.313-1.487.939-1.977.627-.49 1.463-.735 2.51-.735.893 0 1.629.164 2.207.49v-.343c0-.523-.207-.966-.621-1.33-.414-.365-.9-.547-1.456-.547-.839 0-1.503.354-1.994 1.062l-1.324-.833c.73-1.045 1.809-1.568 3.237-1.568zm11.787.261l-5.02 11.545h-1.553l1.864-4.034-3.303-7.51h1.635l2.387 5.76h.033l2.322-5.76h1.635z"/>
+              <path fill="#4285F4" d="M13.448 7.134c0-.473-.04-.93-.116-1.366H6.98v2.588h3.634a3.11 3.11 0 0 1-1.348 2.042v1.68h2.178c1.276-1.176 2.004-2.907 2.004-4.944z"/>
+              <path fill="#34A853" d="M6.98 13.7c1.82 0 3.35-.601 4.466-1.627l-2.178-1.68c-.605.406-1.38.648-2.288.648-1.758 0-3.248-1.186-3.78-2.782H.95v1.732A6.743 6.743 0 0 0 6.98 13.7z"/>
+              <path fill="#FBBC04" d="M3.2 8.26a4.05 4.05 0 0 1 0-2.578V3.95H.95a6.748 6.748 0 0 0 0 6.042L3.2 8.26z"/>
+              <path fill="#EA4335" d="M6.98 2.9c.99 0 1.88.34 2.58 1.008l1.932-1.932C10.326.887 8.797.24 6.98.24A6.743 6.743 0 0 0 .95 3.95l2.25 1.732C3.732 4.086 5.222 2.9 6.98 2.9z"/>
+            </svg>
+          </button>
+
+          <button type="button" class="jvx-wallet-btn" data-pay-id="applepay" data-pay-nombre="Apple Pay" data-pay-icono="🍎" data-pct="0.047082" data-fijo="1.18">
+            <svg height="15" viewBox="0 0 42 17" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg" aria-label="Apple Pay">
+              <path d="M7.94 3.44c.47-.58.79-1.38.7-2.18-.68.03-1.51.45-2 1.03-.43.5-.81 1.32-.71 2.1.76.06 1.54-.38 2.01-.95zm.69 1.18c-1.11-.07-2.06.63-2.59.63-.53 0-1.35-.6-2.23-.58-1.15.02-2.21.67-2.8 1.7-1.2 2.08-.31 5.16.85 6.85.57.82 1.25 1.75 2.14 1.71.86-.03 1.19-.55 2.22-.55 1.03 0 1.33.55 2.23.53.92-.02 1.5-.83 2.07-1.66.65-.95.92-1.88.94-1.93-.02-.01-1.8-.69-1.82-2.75-.02-1.72 1.4-2.55 1.47-2.59-.81-1.18-2.06-1.31-2.48-1.36zM18.96 2.18h3.48c2.02 0 3.43 1.39 3.43 3.41 0 2.03-1.44 3.43-3.49 3.43h-2.24v4.41h-1.18V2.18zm1.18 1.03v4.78h1.95c1.49 0 2.34-.8 2.34-2.39 0-1.59-.85-2.39-2.34-2.39h-1.95zm6.57 7.89c0-1.36 1.03-2.19 2.86-2.3l2.11-.13v-.6c0-.87-.58-1.38-1.55-1.38-.82 0-1.41.39-1.54 1.01h-1.08c.09-1.16 1.12-1.98 2.66-1.98 1.61 0 2.64.85 2.64 2.22v5.49h-1.1v-1.31h-.03c-.45.86-1.38 1.41-2.39 1.41-1.49 0-2.58-.95-2.58-2.43zm4.97-.65v-.66l-1.91.12c-1.16.07-1.79.52-1.79 1.24 0 .74.63 1.22 1.55 1.22 1.21 0 2.15-.82 2.15-1.92zm3.26 5.42v-.97c.16.04.45.06.63.06.65 0 1.02-.28 1.26-1.01l.14-.43-2.83-7.82h1.25l2.16 6.46h.03l2.16-6.46h1.21l-2.94 8.21c-.59 1.65-1.26 2.03-2.54 2.03-.18 0-.42-.02-.53-.07z"/>
+            </svg>
           </button>
         </div>
-
-        <div id="jvx-resultado-jugador" style="display: none; margin-top: 10px; background: #0d1612; border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 11px; padding: 10px 12px;"></div>
-
-        <div id="jvx-caja-historial" style="display: none; margin-top: 10px; border-top: 1px solid #22222c; padding-top: 8px;">
-          <span style="display: block; font-size: 10px; color: #6b7280; margin-bottom: 6px; text-transform: uppercase;">Últimos 5 IDs consultados</span>
-          <div id="jvx-lista-historial" style="display: flex; flex-direction: column; gap: 6px;"></div>
-        </div>
       </div>
-      <!-- PASO 2: CUADRÍCULA LIMPIA (TOCA LA TARJETA PARA SELECCIONAR) -->
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-        <span style="font-size: 11px; font-weight: 800; color: #f3f4f6; display: flex; align-items: center; gap: 6px;">
-          <span style="background: #ef4444; color: #fff; width: 17px; height: 17px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900;">2</span>
-          ELIGE TU PAQUETE
-        </span>
-        <span style="font-size: 10.5px; color: #9ca3af;">6 opciones</span>
-      </div>
-
-      <div class="jvx-grid-paquetes">
-        <!-- PAQUETE 1: 100 + 10 -->
-        <div class="jvx-card-pack" id="card-primera1" onclick="alternarPaquetePrimera('primera1')">
-          <div class="jvx-img-slot">
-            <!-- PEGA AQUÍ EL LINK DE TU IMAGEN 100 DIAMANTES -->
-            <img src="100d.png" alt="100 Diamantes">
-          </div>
-          <div style="font-size: 14.5px; font-weight: 900; color: #ffffff; line-height: 1.15;">100 + 10</div>
-          <div style="font-size: 11px; color: #9ca3af; margin-bottom: 4px;">Diamantes</div>
-          <div style="font-size: 10.5px; color: #ef4444; text-decoration: line-through; opacity: 0.75;">S/ 4.50</div>
-          <div style="font-size: 17px; font-weight: 900; color: #ffffff;">S/ 3.00</div>
-      </div>
-
-        <!-- PAQUETE 2: 310 + 31 -->
-        <div class="jvx-card-pack" id="card-primera2" onclick="alternarPaquetePrimera('primera2')">
-          <div class="jvx-img-slot">
-            <!-- PEGA AQUÍ EL LINK DE TU IMAGEN 310 DIAMANTES -->
-            <img src="300d.png" alt="310 Diamantes">
-          </div>
-          <div style="font-size: 14.5px; font-weight: 900; color: #ffffff; line-height: 1.15;">310 + 31</div>
-          <div style="font-size: 11px; color: #9ca3af; margin-bottom: 4px;">Diamantes</div>
-          <div style="font-size: 10.5px; color: #ef4444; text-decoration: line-through; opacity: 0.75;">S/ 12.50</div>
-          <div style="font-size: 17px; font-weight: 900; color: #ffffff;">S/ 9.00</div>
-          
-        </div>
-
-        <!-- PAQUETE 3: 520 + 52 -->
-        <div class="jvx-card-pack" id="card-primera3" onclick="alternarPaquetePrimera('primera3')">
-          <div class="jvx-img-slot">
-            <!-- PEGA AQUÍ EL LINK DE TU IMAGEN 520 DIAMANTES -->
-            <img src="500d.png" alt="520 Diamantes">
-          </div>
-          <div style="font-size: 14.5px; font-weight: 900; color: #ffffff; line-height: 1.15;">520 + 52</div>
-          <div style="font-size: 11px; color: #9ca3af; margin-bottom: 4px;">Diamantes</div>
-          <div style="font-size: 10.5px; color: #ef4444; text-decoration: line-through; opacity: 0.75;">S/ 18.00</div>
-          <div style="font-size: 17px; font-weight: 900; color: #ffffff;">S/ 15.00</div>
-       
-        </div>
-
-        <!-- PAQUETE 4: 1060 + 106 -->
-        <div class="jvx-card-pack" id="card-primera4" onclick="alternarPaquetePrimera('primera4')">
-        
-          <div class="jvx-img-slot">
-            <!-- PEGA AQUÍ EL LINK DE TU IMAGEN 1060 DIAMANTES -->
-            <img src="1kd.png" alt="1060 Diamantes">
-          </div>
-          <div style="font-size: 14.5px; font-weight: 900; color: #ffffff; line-height: 1.15;">1.060 + 106</div>
-          <div style="font-size: 11px; color: #9ca3af; margin-bottom: 4px;">Diamantes</div>
-          <div style="font-size: 10.5px; color: #ef4444; text-decoration: line-through; opacity: 0.75;">S/ 35.00</div>
-          <div style="font-size: 17px; font-weight: 900; color: #ffffff;">S/ 25.00</div>
-          
-        </div>
-
-        <!-- PAQUETE 5: 2180 + 218 -->
-        <div class="jvx-card-pack" id="card-primera5" onclick="alternarPaquetePrimera('primera5')">
-          <div class="jvx-img-slot">
-            <!-- PEGA AQUÍ EL LINK DE TU IMAGEN 2180 DIAMANTES -->
-            <img src="2kd.png" alt="2180 Diamantes">
-          </div>
-          <div style="font-size: 14.5px; font-weight: 900; color: #ffffff; line-height: 1.15;">2.180 + 218</div>
-          <div style="font-size: 11px; color: #9ca3af; margin-bottom: 4px;">Diamantes</div>
-          <div style="font-size: 10.5px; color: #ef4444; text-decoration: line-through; opacity: 0.75;">S/ 60.00</div>
-          <div style="font-size: 17px; font-weight: 900; color: #ffffff;">S/ 45.00</div>
-      </div>
-
-        <!-- PAQUETE 6: 5600 + 560 -->
-        <div class="jvx-card-pack" id="card-primera6" onclick="alternarPaquetePrimera('primera6')">
-          <div class="jvx-img-slot">
-            <!-- PEGA AQUÍ EL LINK DE TU IMAGEN 5600 DIAMANTES -->
-            <img src="6kd.png" alt="5600 Diamantes">
-          </div>
-          <div style="font-size: 14.5px; font-weight: 900; color: #ffffff; line-height: 1.15;">5.600 + 560</div>
-          <div style="font-size: 11px; color: #9ca3af; margin-bottom: 4px;">Diamantes</div>
-          <div style="font-size: 10.5px; color: #ef4444; text-decoration: line-through; opacity: 0.75;">S/ 135.00</div>
-          <div style="font-size: 17px; font-weight: 900; color: #ffffff;">S/ 115.00</div>
-          </div>
-      </div>
-
-      <div style="background: rgba(239, 68, 68, 0.07); border: 1px dashed rgba(239, 68, 68, 0.3); border-radius: 10px; padding: 9px 11px; font-size: 11px; color: #d1d5db; line-height: 1.4;">
-        🛡️ <strong style="color: #ffffff;">Importante:</strong> Promo válida 1 vez por cuenta. Verificaremos que tu ID tenga el cupo disponible antes de confirmar el pago.
-    </div>
     </div>
 
-    <div class="modal-footer" style="padding: 13px 16px; background: #111117; border-top: 1px solid #242430;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <span style="color: #9ca3af; font-size: 13px; font-weight: 600;">Total a pagar</span>
-        <span id="totalPrimeraPantalla" style="color: #2ecc71; font-size: 19px; font-weight: 900;">S/ 0.00</span>
+    <div class="jvx-foot">
+      <div class="jvx-foot-row">
+        <span>Total · <strong id="jvx-pago-label" style="color:#e4e4e7;font-size:12px;">Sin método</strong></span>
+        <strong id="totalPrimeraPantalla">S/ 0.00</strong>
       </div>
-      <button id="btnPrimeraContinuar" onclick="guardarPrimeraRecarga()" disabled style="width: 100%; background: #1c1c24; border: 1px solid #2c2c38; color: #6b7280; padding: 12.5px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: not-allowed; transition: all 0.2s;">
-        🛒 Toca un paquete para elegir
+      <button type="button" class="jvx-btn-wa" id="btnPrimeraContinuar" disabled>
+        Verifica tu ID primero
       </button>
     </div>
   </div>
 </div>
+
 <script>
   var cantidadesPrimera = { primera1: 0, primera2: 0, primera3: 0, primera4: 0, primera5: 0, primera6: 0 };
-  var preciosPrimera = { primera1: 3.00, primera2: 9.00, primera3: 15.00, primera4: 25.00, primera5: 45.00, primera6: 115.00 };
+  var preciosPrimera    = { primera1: 3.00, primera2: 9.00, primera3: 15.00, primera4: 25.00, primera5: 45.00, primera6: 115.00 };
+  var nombresPrimera    = {
+    primera1: "100 + 10", primera2: "310 + 31", primera3: "520 + 52",
+    primera4: "1.060 + 106", primera5: "2.180 + 218", primera6: "5.600 + 560"
+  };
+
+  const JVX_WHATSAPP_PHONE = "51925515732";
+  const JVX_API_WORKER_URL = "https://dry-butterfly-0f42.acuarioargomedoromero.workers.dev";
   window.jvxJugadorVerificado = null;
-  const JVX_API_CUPOS_URL = "https://dry-butterfly-0f42.acuarioargomedoromero.workers.dev";
+  window.jvxPagoElegido = null;
 
+  window.abrirModalDiamantes = function () {
+    const m = document.getElementById("modal-primera");
+    if (!m) return;
+    m.style.display = "flex";
+    renderizarHistorialJVX();
+    jvxPintarPago();
+  };
 
+  function jvxCalcTotal(base, metodo) {
+    if (!base) return 0;
+    if (!metodo) return base;
+    return base + (base * Number(metodo.pct || 0)) + Number(metodo.fijo || 0);
+  }
 
+  function jvxPintarPago() {
+    let base = 0, claveActiva = null;
+    for (let k in preciosPrimera) {
+      const on = !!cantidadesPrimera[k];
+      document.getElementById("card-" + k)?.classList.toggle("seleccionado", on);
+      if (on) { base = Number(preciosPrimera[k] || 0); claveActiva = k; }
+    }
 
-  // Tocar tarjeta = encender/apagar brillo rojo neón (máx. 1 por paquete)
-    function alternarPaquetePrimera(idFila) {
+    const metodo = window.jvxPagoElegido;
+    document.querySelectorAll("#modal-primera .jvx-pay-pill, #modal-primera .jvx-wallet-btn").forEach(el => {
+      el.classList.toggle("activo", !!(metodo && el.dataset.payId === metodo.id));
+    });
+
+    const lbl = document.getElementById("jvx-pago-label");
+    if (lbl) lbl.textContent = metodo ? `${metodo.icono} ${metodo.nombre}` : "Sin método";
+
+    const tot = document.getElementById("totalPrimeraPantalla");
+    if (tot) tot.textContent = "S/ " + jvxCalcTotal(base, metodo).toFixed(2);
+
+    const btn = document.getElementById("btnPrimeraContinuar");
+    if (!btn) return;
+    if (claveActiva && window.jvxJugadorVerificado && metodo) {
+      const esWhatsApp = metodo.id === "yape" || metodo.id === "plin";
+      btn.removeAttribute("disabled");
+      btn.style.cursor = "pointer";
+      btn.innerHTML = esWhatsApp
+        ? `Enviar por WhatsApp (${metodo.nombre})`
+        : `Continuar con ${metodo.nombre}`;
+      btn.style.setProperty(
+        "background",
+        esWhatsApp
+          ? "linear-gradient(135deg,#22c55e 0%,#15803d 100%)"
+          : "linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%)",
+        "important"
+      );
+      btn.style.setProperty("color", "#ffffff", "important");
+      btn.style.setProperty("border", "none", "important");
+    } else {
+      btn.setAttribute("disabled", "true");
+      btn.style.cursor = "not-allowed";
+      btn.innerHTML = !window.jvxJugadorVerificado
+        ? "Verifica tu ID primero"
+        : !claveActiva
+          ? "Elige un paquete"
+          : "Selecciona método de pago";
+      btn.style.setProperty("background", "#1b1b24", "important");
+      btn.style.setProperty("color", "#6b7280", "important");
+      btn.style.setProperty("border", "1px solid #2c2c38", "important");
+    }
+  }
+
+  function alternarPaquetePrimera(idFila) {
     if (!window.jvxJugadorVerificado) {
       const boxRes = document.getElementById("jvx-resultado-jugador");
       const input = document.getElementById("jvx-input-id-ff");
       if (boxRes) {
         boxRes.style.display = "block";
-        boxRes.style.borderColor = "rgba(239, 68, 68, 0.5)";
-        boxRes.style.background = "rgba(239, 68, 68, 0.08)";
-        boxRes.innerHTML = `<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#fca5a5;font-weight:600;">⚠️ Primero verifica tu ID de jugador antes de elegir un paquete.</div>`;
-
-        clearTimeout(window.jvxAvisoTimer);
-        window.jvxAvisoTimer = setTimeout(() => {
-          if (!window.jvxJugadorVerificado) {
-            boxRes.style.display = "none";
-            boxRes.innerHTML = "";
-          }
-        }, 3000);
+        boxRes.style.borderColor = "rgba(239,68,68,0.5)";
+        boxRes.style.background = "rgba(239,68,68,0.08)";
+        boxRes.innerHTML = '<div style="font-size:10.5px;font-weight:800;color:#fca5a5;">Primero verifica tu ID de jugador.</div>';
       }
-      if (input) {
-        input.scrollIntoView({ behavior: "smooth", block: "center" });
-        input.focus();
+      input?.scrollIntoView({ behavior: "smooth", block: "center" });
+      input?.focus();
+      return;
+    }
+
+    const estabaActivo = !!cantidadesPrimera[idFila];
+    for (let k in cantidadesPrimera) cantidadesPrimera[k] = 0;
+    const seActiva = !estabaActivo;
+    if (seActiva) cantidadesPrimera[idFila] = 1;
+    jvxPintarPago();
+
+    if (seActiva) {
+      const scrollBox = document.querySelector("#modal-primera .jvx-scroll");
+      const pasoPago = document.getElementById("jvx-paso-pago");
+      if (scrollBox && pasoPago) {
+        const destino = Math.max(0, pasoPago.offsetTop - scrollBox.offsetTop - 10);
+        clearTimeout(window.jvxScrollPagoTimer);
+        window.jvxScrollPagoTimer = setTimeout(() => {
+          scrollBox.scrollTo({ top: destino, behavior: "smooth" });
+        }, 160);
+      }
+    }
+  }
+
+  function jvxConstruirMensajeWhatsApp(j, metodo, paqueteClave) {
+    const paquete = nombresPrimera[paqueteClave];
+    const base = Number(preciosPrimera[paqueteClave] || 0);
+    const total = jvxCalcTotal(base, metodo);
+    const nick = j.nickname;
+    const region = j.region || "LATAM";
+
+    if (metodo.id === "yape") {
+      return [
+        "Hola JON VXNTS",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "📋 *Servicio:* Recarga de diamantes 💎",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "🎮 *Datos del jugador*",
+        `• ID: *${j.id}*`,
+        `• Jugador: *${nick}* (${region})`,
+        `• Paquete: *${paquete}*`,
+        "━━━━━━━━━━━━━━━━━━━━",
+        "💳 *Detalle de pago*",
+        "• Método: Yape",
+        `• Monto a yapear: *S/ ${total.toFixed(2)}*`,
+        "━━━━━━━━━━━━━━━━━━━━",
+        "📲 ¿Me pasas tu número para yapear?",
+        "Te envío el comprobante cuando realice el pago."
+      ].join("\n");
+    }
+
+    if (metodo.id === "plin") {
+      return [
+        "Hola JON VXNTS",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "📋 *Servicio:* Recarga de diamantes ⚡",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "🎮 *Datos del jugador*",
+        `• ID: *${j.id}*`,
+        `• Jugador: *${nick}* (${region})`,
+        `• Paquete: *${paquete}*`,
+        "━━━━━━━━━━━━━━━━━━━━",
+        "💳 *Detalle de pago*",
+        "• Método: Plin",
+        `• Monto a plinear: *S/ ${total.toFixed(2)}*`,
+        "━━━━━━━━━━━━━━━━━━━━",
+        "📲 ¿Me pasas tu número para plinear?",
+        "Te envío el comprobante cuando realice el pago."
+      ].join("\n");
+    }
+
+    return "";
+  }
+
+  function jvxMostrarAvisoPasarela(metodo) {
+    const boxRes = document.getElementById("jvx-resultado-jugador");
+    if (!boxRes) return;
+    boxRes.style.display = "block";
+    boxRes.style.borderColor = "rgba(96, 165, 250, 0.45)";
+    boxRes.style.background = "#0f1522";
+    boxRes.innerHTML = `
+      <div style="font-size:11.5px;font-weight:800;color:#93c5fd;">
+        ${metodo.nombre} listo para pasarela
+      </div>
+      <div style="font-size:10px;color:#cbd5e1;margin-top:2px;">
+        Este método no envía por WhatsApp; conectaremos su flujo aparte.
+      </div>
+    `;
+  }
+
+  function enviarPedidoWhatsAppDiamantes() {
+    if (!window.jvxJugadorVerificado || !window.jvxPagoElegido) return;
+    const elegida = Object.keys(cantidadesPrimera).find(k => !!cantidadesPrimera[k]);
+    if (!elegida) return;
+
+    const j = window.jvxJugadorVerificado;
+    const metodo = window.jvxPagoElegido;
+    const base = Number(preciosPrimera[elegida] || 0);
+    const total = jvxCalcTotal(base, metodo);
+
+    if (metodo.id !== "yape" && metodo.id !== "plin") {
+      const pedido = {
+        jugador: j,
+        metodo,
+        paqueteClave: elegida,
+        paquete: nombresPrimera[elegida],
+        base,
+        total
+      };
+      if (typeof window.jvxAbrirPasarelaFreeFire === "function") {
+        window.jvxAbrirPasarelaFreeFire(pedido);
+      } else {
+        jvxMostrarAvisoPasarela(metodo);
       }
       return;
     }
 
-    const card = document.getElementById("card-" + idFila);
-    if (!card || card.classList.contains("sin-cupo")) return;
-
-    cantidadesPrimera[idFila] = cantidadesPrimera[idFila] === 1 ? 0 : 1;
-    actualizarVistaSeleccionPrimera();
+    const msg = jvxConstruirMensajeWhatsApp(j, metodo, elegida);
+    window.open(
+      `https://wa.me/${JVX_WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`,
+      "_blank",
+      "noopener"
+    );
   }
 
-
-  function actualizarVistaSeleccionPrimera() {
-    let sumaTotal = 0;
-    let totalItems = 0;
-
-    for (let clave in preciosPrimera) {
-      const activo = cantidadesPrimera[clave] === 1;
-      const card = document.getElementById("card-" + clave);
-
-      if (card) card.classList.toggle("seleccionado", activo);
-
-      if (activo) {
-        sumaTotal += preciosPrimera[clave];
-        totalItems++;
-      }
-    }
-
-    const txtTotal = document.getElementById("totalPrimeraPantalla");
-    if (txtTotal) txtTotal.innerText = "S/ " + sumaTotal.toFixed(2);
-
-    const btn = document.getElementById("btnPrimeraContinuar");
-    if (btn) {
-      if (totalItems > 0) {
-        btn.removeAttribute("disabled");
-        btn.style.cursor = "pointer";
-        btn.innerHTML = "🛒 Añadir al carrito (" + totalItems + ")";
-        btn.style.setProperty("background", "linear-gradient(90deg, #ef4444, #dc2626)", "important");
-        btn.style.setProperty("color", "#ffffff", "important");
-        btn.style.setProperty("border", "none", "important");
-      } else {
-        btn.setAttribute("disabled", "true");
-        btn.style.cursor = "not-allowed";
-        btn.innerHTML = "🛒 Toca un paquete para elegir";
-        btn.style.setProperty("background", "#1c1c24", "important");
-        btn.style.setProperty("color", "#6b7280", "important");
-        btn.style.setProperty("border", "1px solid #2c2c38", "important");
-      }
-    }
-  }
-
-  function guardarPrimeraRecarga() {
-    mandarAlCarritoDirecto('primera');
-  }
-
-  // --- ESCÁNER DE ID, CUPOS E HISTORIAL ---
-  function obtenerHistorialJVX() {
-    try { return JSON.parse(localStorage.getItem("jvx_historial_ids_ff") || "[]"); }
-    catch (e) { return []; }
-  }
-
+  function obtenerHistorialJVX() { try { return JSON.parse(localStorage.getItem("jvx_historial_ids")) || []; } catch (e) { return []; } }
   function guardarEnHistorialJVX(jugador) {
-    let lista = obtenerHistorialJVX().filter(item => item.id !== jugador.id);
-    lista.unshift(jugador);
-    if (lista.length > 5) lista = lista.slice(0, 5);
-    localStorage.setItem("jvx_historial_ids_ff", JSON.stringify(lista));
+    let lista = obtenerHistorialJVX().filter(j => String(j.id) !== String(jugador.id));
+    lista.unshift({ id: jugador.id, nickname: jugador.nickname, region: jugador.region || "LATAM" });
+    localStorage.setItem("jvx_historial_ids", JSON.stringify(lista.slice(0, 5)));
     renderizarHistorialJVX();
   }
-
-  function eliminarDeHistorialJVX(idBorrar, e) {
+  function eliminarDeHistorialJVX(e, idBorrar) {
     if (e) e.stopPropagation();
-    let lista = obtenerHistorialJVX().filter(item => item.id !== idBorrar);
-    localStorage.setItem("jvx_historial_ids_ff", JSON.stringify(lista));
+    localStorage.setItem("jvx_historial_ids", JSON.stringify(obtenerHistorialJVX().filter(j => String(j.id) !== String(idBorrar))));
     renderizarHistorialJVX();
   }
-
   function renderizarHistorialJVX() {
     const lista = obtenerHistorialJVX();
     const toggle = document.getElementById("jvx-toggle-historial");
-    const contenedor = document.getElementById("jvx-lista-historial");
+    const cont = document.getElementById("jvx-lista-historial");
     if (toggle) toggle.textContent = `Historial (${lista.length})`;
-    if (!contenedor) return;
-
-    if (lista.length === 0) {
-      contenedor.innerHTML = '<span style="font-size:11px;color:#6b7280;">Aún no has verificado ningún ID.</span>';
-      return;
-    }
-
-    contenedor.innerHTML = lista.map(j => `
-      <div onclick="seleccionarIdHistorialJVX('${j.id}')" style="display:flex;align-items:center;justify-content:space-between;background:#0e0e13;border:1px solid #24242e;border-radius:8px;padding:7px 10px;cursor:pointer;">
-        <div>
-          <div style="font-size:12.5px;font-weight:700;color:#ffffff;">${j.nickname}</div>
-          <div style="font-size:10.5px;color:#9ca3af;">ID: ${j.id} · ${j.region || "LATAM"}</div>
-        </div>
-        <span onclick="eliminarDeHistorialJVX('${j.id}', event)" style="color:#ef4444;font-size:13px;padding:4px 6px;">🗑</span>
-      </div>
-    `).join("");
+    if (!cont) return;
+    cont.innerHTML = lista.length ? lista.map(j => `
+      <div class="jvx-hist-item" onclick="seleccionarIdHistorialJVX('${j.id}')">
+        <div><div style="font-size:11.5px;font-weight:800;color:#fff;">${j.nickname || "Jugador"}</div><div style="font-size:10px;color:#9ca3af;">ID ${j.id} · ${j.region || "LATAM"}</div></div>
+        <span class="jvx-hist-del" onclick="eliminarDeHistorialJVX(event,'${j.id}')">✕</span>
+      </div>`).join("") : '<span style="font-size:10px;color:#6b7280;">Sin IDs guardados.</span>';
   }
-
   function toggleHistorialJVX() {
     const caja = document.getElementById("jvx-caja-historial");
     if (!caja) return;
     renderizarHistorialJVX();
-    caja.style.display = caja.style.display === "none" ? "block" : "none";
+    caja.style.display = caja.style.display === "block" ? "none" : "block";
   }
-
   function seleccionarIdHistorialJVX(id) {
     const input = document.getElementById("jvx-input-id-ff");
     if (input) input.value = id;
     verificarJugadorJVX();
   }
 
-  function aplicarEstadoCuposJVX(cuposObj) {
-  let disponibles = 0;
-  const claves = ["primera1", "primera2", "primera3", "primera4", "primera5", "primera6"];
-  const tablaPrecios = {
-    primera1: { promo: 3.00, regular: 4.50 },
-    primera2: { promo: 9.00, regular: 12.50 },
-    primera3: { promo: 15.00, regular: 18.00 },
-    primera4: { promo: 25.00, regular: 35.00 },
-    primera5: { promo: 45.00, regular: 60.00 },
-    primera6: { promo: 115.00, regular: 135.00 }
-  };
-
-  claves.forEach(clave => {
-    const tiene = cuposObj[clave] !== false;
-    if (tiene) disponibles++;
-
-    const card = document.getElementById("card-" + clave) || document.querySelector('[data-paquete="' + clave + '"]');
-    const badge = document.getElementById("badge-" + clave);
-    const info = tablaPrecios[clave];
-    const precioFinal = tiene ? info.promo : info.regular;
-
-    if (typeof preciosPrimera !== "undefined") {
-      preciosPrimera[clave] = precioFinal;
-    }
-
-    if (card) {
-      card.classList.remove("sin-cupo");
-      card.dataset.precio = precioFinal.toFixed(2);
-
-      const tachadoEl = card.querySelector('s, del, [style*="line-through"]');
-      if (tachadoEl) {
-        tachadoEl.style.display = tiene ? "" : "none";
-      }
-
-      card.querySelectorAll("div, span, p, strong").forEach(el => {
-        if (el.children.length === 0 && /^S\/\s*\d+\.\d{2}$/.test(el.textContent.trim())) {
-          if (!el.closest('s, del, [style*="line-through"]')) {
-            el.textContent = "S/ " + precioFinal.toFixed(2);
-          }
-        }
-      });
-    }
-
-    if (badge) {
-      badge.classList.remove("jvx-cupo-neutro", "jvx-cupo-ok", "jvx-cupo-no");
-      if (tiene) {
-        badge.classList.add("jvx-cupo-ok");
-        badge.textContent = "✅ Cupo";
-      } else {
-        badge.classList.add("jvx-cupo-no");
-        badge.textContent = "Precio regular";
-      }
-    }
-  });
-
-  if (typeof actualizarVistaSeleccionPrimera === "function") {
-    actualizarVistaSeleccionPrimera();
+  async function fetchConTimeoutJVX(url, options = {}, ms = 6000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try { return await fetch(url, { ...options, signal: controller.signal }); } finally { clearTimeout(timer); }
   }
-  return disponibles;
-}
+  function esNickGenericoJVX(nick, idLimpio) {
+    const l = String(nick || "").trim().toLowerCase();
+    return !l || l === "jugador" || l.startsWith("jugador (") || l.startsWith("jugador(") || l === String(idLimpio);
+  }
+  function extraerNickYRegionJVX(payload, idLimpio) {
+    if (!payload) return null;
+    if (typeof payload === "string") {
+      const t = payload.trim();
+      if (t && !t.startsWith("{") && !t.startsWith("<") && t !== String(idLimpio)) {
+        return { nickname: t, region: "LATAM" };
+      }
+      return null;
+    }
+    if (typeof payload !== "object") return null;
 
+    const cola = [payload];
+    const vistos = new Set();
+    let nick = null;
+    let region = null;
+
+    while (cola.length && (!nick || !region)) {
+      const actual = cola.shift();
+      if (!actual || typeof actual !== "object" || vistos.has(actual)) continue;
+      vistos.add(actual);
+
+      for (const [k, v] of Object.entries(actual)) {
+        const key = k.toLowerCase();
+        if (typeof v === "string" && v.trim()) {
+          const val = v.trim();
+          if (!nick && /(nick|name|user|gamer|player|tag)/.test(key) && !/region|server|zone|country|id/.test(key)) {
+            if (!esNickGenericoJVX(val, idLimpio)) nick = val;
+          }
+          if (!region && /(region|server|zone|country)/.test(key)) {
+            region = val;
+          }
+        } else if (v && typeof v === "object") {
+          cola.push(v);
+        }
+      }
+    }
+
+    return nick ? { nickname: nick, region: region || "LATAM" } : null;
+  }
+
+  async function leerRespuestaFlexibleJVX(resp) {
+    const raw = await resp.text();
+    try { return JSON.parse(raw); } catch (_) { return raw; }
+  }
+
+  function pintarJugadorJVX(boxRes, nombreReal, idLimpio, regionTexto) {
+    if (!boxRes) return;
+    boxRes.style.display = "block";
+    boxRes.style.borderColor = "rgba(34,197,94,0.4)";
+    boxRes.style.background = "#0d1612";
+    boxRes.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:12.5px;font-weight:900;color:#fff;">${nombreReal}</div>
+          <div style="font-size:10px;color:#9ca3af;">ID ${idLimpio} · ${regionTexto || "LATAM"}</div>
+        </div>
+        <span onclick="window.jvxJugadorVerificado=null;document.getElementById('jvx-resultado-jugador').style.display='none';jvxPintarPago();" style="font-size:10px;color:#fca5a5;text-decoration:underline;cursor:pointer;">Cambiar</span>
+      </div>
+    `;
+  }
 
   async function verificarJugadorJVX() {
     const input = document.getElementById("jvx-input-id-ff");
     const boxRes = document.getElementById("jvx-resultado-jugador");
     const btn = document.getElementById("jvx-btn-verificar-id");
-    const idLimpio = (input ? input.value : "").trim();
+    const idLimpio = (input?.value || "").replace(/\D/g, "").trim();
+    if (idLimpio.length < 6) { input?.focus(); return; }
 
-    if (idLimpio.length < 8) {
+    if (btn) { btn.disabled = true; btn.textContent = "Buscando..."; }
+    if (boxRes) {
       boxRes.style.display = "block";
-      boxRes.style.borderColor = "rgba(239, 68, 68, 0.5)";
-      boxRes.style.background = "rgba(239, 68, 68, 0.08)";
-      boxRes.innerHTML = `<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#fca5a5;font-weight:600;">⚠️ Por favor, ingresa un ID válido (mínimo 8 dígitos).</div>`;
-      if (input) input.focus();
-      return;
+      boxRes.style.borderColor = "rgba(244,63,94,0.35)";
+      boxRes.style.background = "#161214";
+      boxRes.innerHTML = '<div class="jvx-loader-row"><span class="jvx-radar-loader"></span><span>Buscando jugador...</span></div>';
     }
 
-
-    btn.disabled = true;
-    btn.textContent = "Buscando...";
-    boxRes.style.display = "block";
-    boxRes.style.borderColor = "rgba(239, 68, 68, 0.35)";
-    boxRes.style.background = "#161214";
-    boxRes.innerHTML = `<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#e5e7eb;"><span class="jvx-radar-loader"></span> Buscando jugador en Garena...</div>`;
-
     try {
-          let nombreReal = null;
-    try {
-   const urlApi = 'https://' + 'id-game-checker.p.rapidapi.' + 'com/ff-global/' + encodeURIComponent(idLimpio);
-const resp = await fetch(urlApi, {
+      let jugador = null;
 
-        method: 'GET',
-        headers: {
-          'x-rapidapi-key': '434e6ff87emsh63568ef468a0038p16fac2jsna241e2e9a04e',
-          'x-rapidapi-host': 'id-game-checker.' + 'p.rapidapi.' + 'com'
-
+      try {
+        const r = await fetchConTimeoutJVX(
+          "https://id-game-checker.p.rapidapi.com/ff-global/" + encodeURIComponent(idLimpio),
+          {
+            headers: {
+              "x-rapidapi-key": "434e6ff87emsh63568ef468a0038p16fac2jsna241e2e9a04e",
+              "x-rapidapi-host": "id-game-checker.p.rapidapi.com"
+            }
+          },
+          6500
+        );
+        if (r.ok) {
+          const data = await leerRespuestaFlexibleJVX(r);
+          if (data?.error !== true) jugador = extraerNickYRegionJVX(data, idLimpio);
         }
-      });
-      const json = await resp.json();
-            if (json && json.error === false && json.data && json.data.username && String(json.data.username).trim() !== String(idLimpio)) {
+      } catch (_) {}
 
-        nombreReal = json.data.username;
+      if (!jugador) {
+        try {
+          const rw = await fetchConTimeoutJVX(`${JVX_API_WORKER_URL}?id=${encodeURIComponent(idLimpio)}`, {}, 6500);
+          if (rw.ok) {
+            const dataW = await leerRespuestaFlexibleJVX(rw);
+            jugador = extraerNickYRegionJVX(dataW, idLimpio);
+          }
+        } catch (_) {}
       }
-    } catch (e) {
-      console.error("Error consultando RapidAPI:", e);
-    }
 
-    if (!nombreReal) {
-      throw new Error("ID no encontrado");
-    }
+      const nickFinal = jugador ? jugador.nickname : `ID ${idLimpio}`;
+      const regionFinal = jugador ? (jugador.region || "LATAM") : "LATAM";
 
-    boxRes.innerHTML = `<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#e5e7eb;"><span class="jvx-radar-loader"></span> Verificando cupos disponibles...</div>`;
-    await new Promise(r => setTimeout(r, 400));
-
-          const usadosGuardados = JSON.parse(localStorage.getItem("jvx_cupos_usados_" + idLimpio) || "{}");
-      const unMesMs = 30 * 24 * 60 * 60 * 1000;
-      const ahora = Date.now();
-
-      const datosJugador = {
-        nickname: nombreReal,
-        region: "LATAM",
-        cupos: {
-          primera1: !(usadosGuardados.primera1 && (ahora - usadosGuardados.primera1) < unMesMs),
-          primera2: !(usadosGuardados.primera2 && (ahora - usadosGuardados.primera2) < unMesMs),
-          primera3: !(usadosGuardados.primera3 && (ahora - usadosGuardados.primera3) < unMesMs),
-          primera4: !(usadosGuardados.primera4 && (ahora - usadosGuardados.primera4) < unMesMs),
-          primera5: !(usadosGuardados.primera5 && (ahora - usadosGuardados.primera5) < unMesMs),
-          primera6: !(usadosGuardados.primera6 && (ahora - usadosGuardados.primera6) < unMesMs)
-        }
+      window.jvxJugadorVerificado = {
+        id: idLimpio,
+        nickname: nickFinal,
+        region: regionFinal,
+        verificadoConApodo: Boolean(jugador)
       };
 
-      const cuposActivos = aplicarEstadoCuposJVX(datosJugador.cupos);
-      window.jvxJugadorVerificado = { id: idLimpio, nickname: datosJugador.nickname, cupos: datosJugador.cupos };
-      guardarEnHistorialJVX(window.jvxJugadorVerificado);
-
-      const textoCupos = cuposActivos === 0
-        ? "⚠️ ID verificado · 0 cupos disponibles (precios regulares)"
-        : (cuposActivos === 1
-          ? "✅ ID verificado · Tienes 1 cupo disponible"
-          : "✅ ID verificado · Tienes " + cuposActivos + " cupos disponibles");
-
-      boxRes.style.borderColor = "rgba(34, 197, 94, 0.4)";
-      boxRes.style.background = "#0d1612";
-      boxRes.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-size:14px;font-weight:800;color:#ffffff;">${datosJugador.nickname}</div>
-            <div style="font-size:11px;color:#9ca3af;">ID: ${idLimpio} · ${datosJugador.region}</div>
-          </div>
-          <span onclick="window.jvxJugadorVerificado=null;document.getElementById('jvx-resultado-jugador').style.display='none';aplicarEstadoCuposJVX({primera1:true,primera2:true,primera3:true,primera4:true,primera5:true,primera6:true});" style="font-size:11px;color:#ef4444;text-decoration:underline;cursor:pointer;font-weight:700;">Cerrar sesión</span>
-        </div>
-        <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);font-size:11.5px;color:${cuposActivos > 0 ? '#4ade80' : '#fbbf24'};font-weight:600;">
-          ${textoCupos}
-        </div>
-      `;
-
-
-    } catch (err) {
-      boxRes.innerHTML = `<span style="color:#f87171;font-size:12px;">No se pudo verificar el ID. Revisa el número e inténtalo de nuevo.</span>`;
+      if (jugador) guardarEnHistorialJVX(window.jvxJugadorVerificado);
+      pintarJugadorJVX(boxRes, nickFinal, idLimpio, regionFinal);
+      jvxPintarPago();
     } finally {
-      btn.disabled = false;
-      btn.textContent = "Verificar";
+      if (btn) { btn.disabled = false; btn.textContent = "Verificar"; }
     }
   }
 
-  document.addEventListener("DOMContentLoaded", renderizarHistorialJVX);
+  (function montarCapturaJVX() {
+    const modal = document.getElementById("modal-primera");
+    if (!modal || modal.dataset.jvxCaptureBound) return;
+    modal.dataset.jvxCaptureBound = "1";
+
+    modal.addEventListener("click", (ev) => {
+      const pack = ev.target.closest(".jvx-card-pack");
+      if (pack) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        alternarPaquetePrimera(pack.dataset.clave);
+        return;
+      }
+
+      const pay = ev.target.closest(".jvx-pay-pill, .jvx-wallet-btn");
+      if (pay) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        const id = pay.dataset.payId;
+        if (window.jvxPagoElegido && window.jvxPagoElegido.id === id) {
+          window.jvxPagoElegido = null;
+        } else {
+          window.jvxPagoElegido = {
+            id,
+            nombre: pay.dataset.payNombre || id,
+            icono: pay.dataset.payIcono || "",
+            pct: Number(pay.dataset.pct || 0),
+            fijo: Number(pay.dataset.fijo || 0)
+          };
+        }
+        jvxPintarPago();
+        return;
+      }
+
+      const wa = ev.target.closest("#btnPrimeraContinuar");
+      if (wa && !wa.disabled) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        enviarPedidoWhatsAppDiamantes();
+      }
+    }, true);
+  })();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderizarHistorialJVX();
+    jvxPintarPago();
+  });
 </script>
 
+<!-- ==================== G PAY / APPLE PAY CON DIAGNÓSTICO + RESPALDO ==================== -->
+<script src="https://pay.google.com/gp/p/js/pay.js" async></script>
 <script>
+  (function () {
+    const prevHandler = window.jvxAbrirPasarelaFreeFire;
 
+    function getPaymentsClient() {
+      if (!window.google || !google.payments || !google.payments.api) {
+        return null;
+      }
+      return new google.payments.api.PaymentsClient({
+        environment: "TEST"
+      });
+    }
 
-  document.addEventListener("DOMContentLoaded", renderizarHistorialJVX);
+    window.jvxAbrirPasarelaFreeFire = async function (pedido) {
+      const metodoId = pedido?.metodo?.id || "";
+      if (metodoId !== "googlepay" && metodoId !== "applepay") {
+        if (typeof prevHandler === "function") return prevHandler(pedido);
+        return;
+      }
+
+      const total = Number(pedido?.total || 0);
+      const paquete = pedido?.paquete || "Recarga Free Fire";
+
+      if (metodoId === "googlepay") {
+        const esSeguro = location.protocol === "https:" || location.hostname === "localhost";
+        if (!esSeguro) {
+          alert("Google Wallet no abre en 127.0.0.1 (HTTP). Ábrelo desde https://jonvxnts.com en Chrome.");
+          return;
+        }
+
+        const client = getPaymentsClient();
+        if (!client) {
+          alert("No cargó pay.js de Google Pay. Revisa conexión o bloqueadores.");
+          return;
+        }
+
+        const request = {
+          apiVersion: 2,
+          apiVersionMinor: 0,
+          allowedPaymentMethods: [{
+            type: "CARD",
+            parameters: {
+              allowedAuthMethods: ["PAN_ONLY", "CRYPTOGRAM_3DS"],
+              allowedCardNetworks: ["VISA", "MASTERCARD", "AMEX"]
+            },
+            tokenizationSpecification: {
+              type: "PAYMENT_GATEWAY",
+              parameters: {
+                gateway: "example",
+                gatewayMerchantId: "exampleGatewayMerchantId"
+              }
+            }
+          }],
+          merchantInfo: { merchantName: "JON VXNTS" },
+          transactionInfo: {
+            totalPriceStatus: "FINAL",
+            totalPriceLabel: paquete,
+            totalPrice: total.toFixed(2),
+            currencyCode: "PEN",
+            countryCode: "PE"
+          }
+        };
+
+        try {
+          const ready = await client.isReadyToPay({
+            apiVersion: 2,
+            apiVersionMinor: 0,
+            allowedPaymentMethods: request.allowedPaymentMethods
+          });
+          if (!ready.result) {
+            alert("Google Pay no está listo en este navegador o falta tarjeta en Google Wallet.");
+            return;
+          }
+          const paymentData = await client.loadPaymentData(request);
+          const msg = [
+            "Hola JON VXNTS",
+            "━━━━━━━━━━━━━━━━━━━━",
+            "Pago autorizado con Google Pay (TEST)",
+            `• ID: *${pedido?.jugador?.id || "-"}*`,
+            `• Paquete: *${paquete}*`,
+            `• Total: *S/ ${total.toFixed(2)}*`,
+            "━━━━━━━━━━━━━━━━━━━━",
+            "Por favor procede con mi recarga."
+          ].join("\n");
+          window.location.href = `https://wa.me/51925515732?text=${encodeURIComponent(msg)}`;
+        } catch (err) {
+          if (err?.statusCode !== "CANCELED") {
+            alert("Error Google Pay: " + (err?.statusMessage || err?.message || "No disponible"));
+          }
+        }
+        return;
+      }
+
+      if (metodoId === "applepay") {
+        if (!window.ApplePaySession || !ApplePaySession.canMakePayments()) {
+          alert("Apple Pay solo funciona en Safari (iPhone/Mac) con HTTPS y certificado de dominio en jonvxnts.com.");
+          return;
+        }
+        alert("Falta verificar el dominio con .well-known en jonvxnts.com para Apple Pay.");
+      }
+    };
+  })();
 </script>
 
+  
 <!-- ETIQUETA NECESARIA PARA REACTIVAR EL CÓDIGO GRIS DE ABAJO -->
 <script>
 
@@ -3850,64 +4464,6 @@ function limpiarYCerrarCarrito() {
 
     </div>
 
-    <!-- BLOQUE 3: INTERNACIONAL Y CRIPTO (DESPLEGABLE COMPACTO) -->
-    <div>
-      <button type="button" onclick="
-        const box = document.getElementById('jvx-otros-internacional');
-        const abierto = box.style.display === 'block';
-        box.style.display = abierto ? 'none' : 'block';
-        document.getElementById('jvx-flecha-int').innerText = abierto ? '▾' : '▴';
-      " style="
-        width: 100%; background: #191c23; border: 1px solid #242834; border-radius: 12px; color: #cbd5e1;
-        font-size: 12px; font-weight: 600; display: flex; align-items: center;
-        justify-content: space-between; cursor: pointer; padding: 11px 14px;
-      ">
-        <span>🌍 Pagos internacionales y cripto</span>
-        <span id="jvx-flecha-int" style="color: #848e9c;">▾</span>
-      </button>
-
-      <div id="jvx-otros-internacional" style="display: none; margin-top: 8px; background: #191c23; border: 1px solid #242834; border-radius: 14px; overflow: hidden;">
-        <!-- PayPal -->
-        <div onclick="jvxSeleccionarMetodo('paypal', 'PayPal (USD)', '🅿️', 0.054, 1.15)" style="
-          padding: 11px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-          border-bottom: 1px solid #232732;
-        ">
-          <div style="display: flex; align-items: center; gap: 11px;">
-            <img src="Paypal1.png" alt="PayPal" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover;">
-            <div>
-              <div style="font-size: 13px; font-weight: 600; color: #f5f5f5;">PayPal</div>
-              <div style="font-size: 11px; color: #848e9c;">Pago en USD</div>
-            </div>
-          </div>
-          <span style="color: #687385; font-size: 16px;">›</span>
-        </div>
-
-        <!-- Binance Pay -->
-        <div onclick="jvxSeleccionarMetodo('binance', 'Binance Pay (USDT)', '🪙', 0, 0)" style="
-          padding: 11px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-          border-bottom: 1px solid #232732;
-        ">
-          <div style="display: flex; align-items: center; gap: 11px;">
-            <img src="Binance2.jpeg" alt="Binance" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover;">
-            <div>
-              <div style="font-size: 13px; font-weight: 600; color: #f5f5f5;">Binance Pay (USDT)</div>
-              <div style="font-size: 11px; color: #848e9c;">Transferencia directa</div>
-            </div>
-          </div>
-          <span style="color: #687385; font-size: 16px;">›</span>
-        </div>
-
-        <!-- Países LATAM -->
-        <div style="padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
-          <div onclick="jvxSeleccionarMetodo('latam_ar', 'Argentina (ARS)', '🇦🇷', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇦🇷 Argentina</div>
-          <div onclick="jvxSeleccionarMetodo('latam_co', 'Colombia (COP)', '🇨🇴', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇨🇴 Colombia</div>
-          <div onclick="jvxSeleccionarMetodo('latam_br', 'Brasil (PIX)', '🇧🇷', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇧🇷 Brasil</div>
-          <div onclick="jvxSeleccionarMetodo('latam_cl', 'Chile (CLP)', '🇨🇱', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇨🇱 Chile</div>
-          <div onclick="jvxSeleccionarMetodo('latam_ec', 'Ecuador (USD)', '🇪🇨', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇪🇨 Ecuador</div>
-          <div onclick="jvxSeleccionarMetodo('latam_mx', 'México (MXN)', '🇲🇽', 0, 0)" style="background:#21252f; border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; font-size:11px; color:#d1d5db;">🇲🇽 México</div>
-        </div>
-      </div>
-    </div>
 
     <!-- Pie de seguridad limpio -->
     <div style="margin-top: 16px; text-align: center;">
@@ -15517,8 +16073,8 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
       </div>
 
       <!-- Botón de compra -->
-      <button type="button" class="jv-dgo-btn" onclick="agregarAlCarrito('DGO', 20.00); document.getElementById('modalDetalleDgo').style.display='none';">
-        🛒 Agregar al carrito · S/ 20.00
+      <button type="button" class="jv-dgo-btn" onclick="agregarAlCarrito('DGO', 35.00); document.getElementById('modalDetalleDgo').style.display='none';">
+        🛒 Agregar al carrito · S/ 35.00
       </button>
 
     </div>
@@ -15634,7 +16190,1197 @@ async function pagarConMercadoPago({ monto, titulo, referencia, email, botonEl }
     boton.classList.add('activo');
   }
 </script>
+<!-- MODAL DETALLE APPLE MUSIC (Corregido - Imágenes locales y borde sutil) -->
+<div id="modalDetalleAppleMusic" class="jv-modal-overlay" style="display: none;" onclick="if(event.target===this) this.style.display='none'">
+  <div class="jv-modal-card apple-theme">
+    <!-- Header -->
+    <div class="jv-modal-header">
+      <div class="jv-app-icon apple-icon">
+        <svg viewBox="0 0 24 24" fill="#fff" width="28" height="28">
+          <path d="M18.5 3.5L9 5.5v10.1a3.2 3.2 0 1 0 1.8 2.9V9.8l5.9-1.3v6.1a3.2 3.2 0 1 0 1.8 2.9V3.5z"/>
+        </svg>
+      </div>
+      <div class="jv-title-group">
+        <h2>APPLE MUSIC</h2>
+        <span class="jv-badge-sub">✦ AUDIO ESPACIAL · SIN ANUNCIOS</span>
+      </div>
+      <button class="jv-close-btn" onclick="document.getElementById('modalDetalleAppleMusic').style.display='none'">✕</button>
+    </div>
 
+    <!-- 3 Casillas superiores -->
+    <div class="jv-info-grid">
+      <div class="jv-info-box">
+        <span class="jv-label">AUDIO</span>
+        <span class="jv-val">Lossless HD</span>
+      </div>
+      <div class="jv-info-box">
+        <span class="jv-label">MODO</span>
+        <span class="jv-val">Sin Anuncios</span>
+      </div>
+      <div class="jv-info-box">
+        <span class="jv-label">DURACIÓN</span>
+        <span class="jv-val">30 Días</span>
+      </div>
+    </div>
+
+    <!-- Pestañas -->
+    <div class="jv-tabs">
+      <button class="jv-tab-btn active" onclick="cambiarTabAppleMusic('novedades', this)">
+        🎧 Novedades
+      </button>
+      <button class="jv-tab-btn" onclick="cambiarTabAppleMusic('garantia', this)">
+        🛡️ Plan y Garantía
+      </button>
+    </div>
+
+    <!-- Contenido Pestaña: Novedades -->
+    <div id="applemusic-tab-novedades" class="jv-tab-content active">
+      <h3 class="jv-section-title">Lo más escuchado en Apple Music</h3>
+      <div class="jv-artists-grid">
+        <div class="jv-artist-card">
+          <span class="jv-pill-tag tag-top">TOP 1</span>
+          <img
+            src="Weekend.jpg"
+            alt="The Weeknd"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22340%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23240c12%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22700%22>The Weeknd</text></svg>';"
+          >
+          <span class="jv-artist-name">The Weeknd</span>
+        </div>
+
+        <div class="jv-artist-card">
+          <span class="jv-pill-tag tag-trend">TRENDING</span>
+          <img
+            src="Elish.jpeg"
+            alt="Billie Eilish"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22340%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23240c12%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22700%22>Billie Eilish</text></svg>';"
+          >
+          <span class="jv-artist-name">Billie Eilish</span>
+        </div>
+
+        <div class="jv-artist-card">
+          <span class="jv-pill-tag tag-play">PLAYLIST</span>
+          <img
+            src="Karol.jpg"
+            alt="Karol G"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22340%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23381019%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ff8c9b%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22700%22>Karol G</text></svg>';"
+          >
+          <span class="jv-artist-name">Karol G</span>
+        </div>
+      </div>
+
+      <!-- Accesos disponibles -->
+      <div class="jv-devices-box">
+        <span class="jv-devices-title">ACCESOS DISPONIBLES</span>
+        <div class="jv-devices-list">
+          <span class="jv-device-chip">📱 iPhone / Android</span>
+          <span class="jv-device-chip">💻 Mac / PC</span>
+          <span class="jv-device-chip">📲 iPad / Tablet</span>
+          <span class="jv-device-chip">🔊 TV / Parlantes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Pestaña: Plan y Garantía -->
+    <div id="applemusic-tab-garantia" class="jv-tab-content">
+      <div class="jv-warranty-stack">
+        <div class="jv-warranty-card">
+          <span class="jv-w-icon ok">✓</span>
+          <div>
+            <strong>Plan Individual:</strong> 30 días de acceso completo con Audio Espacial y descargas offline.
+          </div>
+        </div>
+        <div class="jv-warranty-card">
+          <span class="jv-w-icon ok">✓</span>
+          <div>
+            <strong>Calidad y letras:</strong> Audio Lossless sin pérdidas y letras sincronizadas en tiempo real.
+          </div>
+        </div>
+        <div class="jv-warranty-card">
+          <span class="jv-w-icon warn">!</span>
+          <div>
+            <strong>Garantía activa:</strong> Soporte y reposición durante todo el mes activo; no alteres los datos de la cuenta.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón Agregar al carrito -->
+    <button class="jv-add-btn" onclick="agregarAppleMusicDesdeModal()">
+      🛒 Agregar al carrito · S/ 9.00
+    </button>
+  </div>
+</div>
+
+<style>
+  #modalDetalleAppleMusic [class*="stock" i],
+  #modalDetalleAppleMusic [id*="stock" i],
+  #modalDetalleAppleMusic .stock-badge,
+  #modalDetalleAppleMusic .badge-stock {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .jv-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 9999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .jv-modal-card.apple-theme {
+    position: relative;
+    width: 100%;
+    max-width: 372px;
+    background: linear-gradient(180deg, #2a0c12 0%, #12090c 38%, #0d080a 100%);
+    border: 1px solid rgba(250, 45, 72, 0.22);
+    border-radius: 22px;
+    padding: 16px;
+    color: #ffffff;
+    box-shadow: 0 20px 50px rgba(250, 45, 72, 0.14);
+  }
+
+  .jv-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+  .apple-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ff5e72 0%, #fa2d48 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(250, 45, 72, 0.30);
+  }
+  .jv-title-group h2 {
+    margin: 0 0 4px 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .jv-badge-sub {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    color: #ffb3bd;
+    background: rgba(250, 45, 72, 0.14);
+    border: 1px solid rgba(250, 45, 72, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .jv-close-btn {
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* 3 Casillas superiores con borde rojo sutil tipo reflejo */
+  .jv-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  #modalDetalleAppleMusic .jv-info-box {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid rgba(250, 45, 72, 0.28);
+    border-radius: 12px;
+    padding: 9px 5px;
+    text-align: center;
+    box-shadow: 0 3px 8px -5px rgba(250, 45, 72, 0.28);
+  }
+  #modalDetalleAppleMusic .jv-info-box::after {
+    display: none;
+  }
+  .jv-label {
+    display: block;
+    font-size: 9px;
+    color: #c8bec1;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 3px;
+  }
+  .jv-val {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .jv-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .jv-tab-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #d6cdd0;
+    padding: 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #modalDetalleAppleMusic .jv-tab-btn.active {
+    background: rgba(250, 45, 72, 0.14);
+    border-color: rgba(250, 45, 72, 0.55);
+    color: #ffffff;
+  }
+  .jv-tab-content { display: none; }
+  .jv-tab-content.active { display: block; }
+
+  .jv-section-title {
+    margin: 0 0 9px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f3eff0;
+  }
+  .jv-artists-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .jv-artist-card {
+    position: relative;
+    background: #171214;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 6px;
+  }
+  .jv-artist-card img {
+    width: 100%;
+    height: 96px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+  .jv-pill-tag {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    font-size: 8.5px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .tag-top { background: #fa2d48; }
+  .tag-trend { background: #ff5e72; }
+  .tag-play { background: #c91d35; }
+  .jv-artist-name {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 6px 5px 0 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .jv-devices-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 13px;
+  }
+  .jv-devices-title {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #b5aaad;
+    margin-bottom: 6px;
+  }
+  .jv-devices-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .jv-device-chip {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #f0eaec;
+  }
+
+  .jv-warranty-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 13px;
+  }
+  .jv-warranty-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #e9e2e4;
+  }
+  .jv-w-icon {
+    font-weight: 900;
+    font-size: 13px;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .jv-w-icon.ok { color: #22c55e; }
+  .jv-w-icon.warn { color: #60a5fa; }
+
+  .jv-add-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #fa2d48 0%, #ff4d64 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(250, 45, 72, 0.30);
+  }
+</style>
+
+<script>
+  function cambiarTabAppleMusic(tab, btn) {
+    const card = btn.closest('.jv-modal-card');
+    card.querySelectorAll('.jv-tab-btn').forEach(b => b.classList.remove('active'));
+    card.querySelectorAll('.jv-tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('applemusic-tab-' + tab).classList.add('active');
+  }
+
+  function agregarAppleMusicDesdeModal() {
+    if (typeof agregarAlCarrito === 'function') {
+      agregarAlCarrito('APPLE MUSIC', 9.00);
+    } else {
+      alert('APPLE MUSIC agregado al carrito · S/ 9.00');
+    }
+    document.getElementById('modalDetalleAppleMusic').style.display = 'none';
+  }
+</script>
+
+<!-- MODAL DETALLE IPTV SMARTERS (Tema Púrpura + Logo Iptv.jpg) -->
+<div id="modalDetalleIptv" class="jv-modal-overlay" style="display: none;" onclick="if(event.target===this) this.style.display='none'">
+  <div class="jv-modal-card iptv-theme">
+    <!-- Header -->
+    <div class="jv-modal-header">
+      <div class="jv-app-icon iptv-icon">
+        <img
+          src="Iptv.jpg"
+          alt="IPTV Smarters"
+          loading="lazy"
+          onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <span class="iptv-fallback" style="display: none;">TV</span>
+      </div>
+      <div class="jv-title-group">
+        <h2>IPTV SMARTERS</h2>
+        <span class="jv-badge-sub">✦ TV EN VIVO · PELÍCULAS Y SERIES</span>
+      </div>
+      <button class="jv-close-btn" onclick="document.getElementById('modalDetalleIptv').style.display='none'">✕</button>
+    </div>
+
+    <!-- 3 Casillas superiores -->
+    <div class="jv-info-grid">
+      <div class="jv-info-box">
+        <span class="jv-label">CALIDAD</span>
+        <span class="jv-val">FHD / 4K</span>
+      </div>
+      <div class="jv-info-box">
+        <span class="jv-label">ACCESO</span>
+        <span class="jv-val">Usuario + Pass</span>
+      </div>
+      <div class="jv-info-box">
+        <span class="jv-label">DURACIÓN</span>
+        <span class="jv-val">30 Días</span>
+      </div>
+    </div>
+
+    <!-- Pestañas -->
+    <div class="jv-tabs">
+      <button class="jv-tab-btn active" onclick="cambiarTabIptv('novedades', this)">
+        📺 Novedades
+      </button>
+      <button class="jv-tab-btn" onclick="cambiarTabIptv('garantia', this)">
+        🛡️ Plan y Garantía
+      </button>
+    </div>
+
+    <!-- Contenido Pestaña: Novedades -->
+    <div id="iptv-tab-novedades" class="jv-tab-content active">
+      <h3 class="jv-section-title">Lo más visto en IPTV</h3>
+      <div class="jv-artists-grid">
+        <div class="jv-artist-card">
+          <span class="jv-pill-tag tag-top">LIVE</span>
+          <img
+            src="Futb.png"
+            alt="Fútbol en vivo"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22340%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%231d1338%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22700%22>Fútbol</text></svg>';"
+          >
+          <span class="jv-artist-name">Fútbol En Vivo</span>
+        </div>
+
+        <div class="jv-artist-card">
+          <span class="jv-pill-tag tag-trend">NOVELA</span>
+          <img
+            src="Rosa.jpeg"
+            alt="La Rosa de Guadalupe"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22340%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%231d1338%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2222%22 font-weight=%22700%22>La Rosa</text></svg>';"
+          >
+          <span class="jv-artist-name">La Rosa De Guadalupe</span>
+        </div>
+
+        <div class="jv-artist-card">
+          <span class="jv-pill-tag tag-play">SERIE</span>
+          <img
+            src="Dicho.jpeg"
+            alt="Como dice el dicho"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22340%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%231d1338%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23d8b4fe%22 font-family=%22sans-serif%22 font-size=%2222%22 font-weight=%22700%22>El Dicho</text></svg>';"
+          >
+          <span class="jv-artist-name">Como Dice El Dicho</span>
+        </div>
+      </div>
+
+      <!-- Accesos disponibles -->
+      <div class="jv-devices-box">
+        <span class="jv-devices-title">ACCESOS DISPONIBLES</span>
+        <div class="jv-devices-list">
+          <span class="jv-device-chip">📺 Smart TV</span>
+          <span class="jv-device-chip">📱 Celular</span>
+          <span class="jv-device-chip">📦 TV Box</span>
+          <span class="jv-device-chip">💻 PC / Laptop</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Pestaña: Plan y Garantía -->
+    <div id="iptv-tab-garantia" class="jv-tab-content">
+      <div class="jv-warranty-stack">
+        <div class="jv-warranty-card">
+          <span class="jv-w-icon ok">✓</span>
+          <div>
+            <strong>Canales y deportes:</strong> Señales en vivo, eventos deportivos, novelas y entretenimiento por 30 días.
+          </div>
+        </div>
+        <div class="jv-warranty-card">
+          <span class="jv-w-icon ok">✓</span>
+          <div>
+            <strong>Compatibilidad:</strong> Funciona en apps IPTV Smarters Pro / compatibles según tu dispositivo e internet.
+          </div>
+        </div>
+        <div class="jv-warranty-card">
+          <span class="jv-w-icon warn">!</span>
+          <div>
+            <strong>Garantía activa:</strong> Soporte durante el mes activo; no compartas tus credenciales fuera de lo acordado.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón Agregar al carrito -->
+    <button class="jv-add-btn" onclick="agregarIptvDesdeModal()">
+      🛒 Agregar al carrito · S/ 10.00
+    </button>
+  </div>
+</div>
+
+<style>
+  #modalDetalleIptv [class*="stock" i],
+  #modalDetalleIptv [id*="stock" i],
+  #modalDetalleIptv .stock-badge,
+  #modalDetalleIptv .badge-stock {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .jv-modal-card.iptv-theme {
+    position: relative;
+    width: 100%;
+    max-width: 372px;
+    background: linear-gradient(180deg, #24133d 0%, #110c1c 38%, #0b0812 100%);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 22px;
+    padding: 16px;
+    color: #ffffff;
+    box-shadow: 0 20px 50px rgba(139, 92, 246, 0.16);
+  }
+
+  .iptv-theme .iptv-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.35);
+  }
+  .iptv-theme .iptv-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .iptv-theme .iptv-fallback {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .iptv-theme .jv-badge-sub {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    color: #e9d5ff;
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(192, 132, 252, 0.28);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  #modalDetalleIptv .jv-info-box {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.34);
+    border-radius: 12px;
+    padding: 9px 5px;
+    text-align: center;
+    box-shadow: 0 3px 8px -5px rgba(168, 85, 247, 0.34);
+  }
+  #modalDetalleIptv .jv-info-box::after {
+    display: none;
+  }
+
+  #modalDetalleIptv .jv-tab-btn.active {
+    background: rgba(168, 85, 247, 0.16);
+    border-color: rgba(192, 132, 252, 0.58);
+    color: #ffffff;
+  }
+
+  .iptv-theme .tag-top { background: #7c3aed; }
+  .iptv-theme .tag-trend { background: #9333ea; }
+  .iptv-theme .tag-play { background: #6d28d9; }
+
+  .iptv-theme .jv-add-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+  }
+</style>
+
+<script>
+  function cambiarTabIptv(tab, btn) {
+    const card = btn.closest('.jv-modal-card');
+    card.querySelectorAll('.jv-tab-btn').forEach(b => b.classList.remove('active'));
+    card.querySelectorAll('.jv-tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('iptv-tab-' + tab).classList.add('active');
+  }
+
+  function agregarIptvDesdeModal() {
+    if (typeof agregarAlCarrito === 'function') {
+      agregarAlCarrito('IPTV SMARTERS', 10.00);
+    } else {
+      alert('IPTV SMARTERS agregado al carrito · S/ 10.00');
+    }
+    document.getElementById('modalDetalleIptv').style.display = 'none';
+  }
+</script>
+
+<!-- CUADRÍCULA DE JUEGOS (2 Columnas - Arcade Glass Neon + Modal WhatsApp + Lupa) -->
+<div id="caja-juegos" class="bloque-categoria" style="display: none; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; width: 100%; margin-top: 12px; padding-bottom: 88px;">
+
+  <!-- FREE FIRE -->
+  <div class="jv-app-tile is-featured" data-game="freefire" data-keywords="free fire ff diamantes recarga" style="--neon: #ff3b5c; --glow: rgba(255, 59, 92, 0.36);" onclick="abrirCajaFreeFire()">
+    <div class="jv-app-icon is-ff">
+      <img src="Ff12.jpg" alt="Free Fire" loading="lazy" onerror="this.style.display='none';">
+      <span class="jv-scanline"></span>
+    </div>
+    <span class="jv-app-label">Free Fire</span>
+  </div>
+
+  <!-- FORTNITE -->
+  <div class="jv-app-tile" data-game="fortnite" data-keywords="fortnite fn pavos vbucks" style="--neon: #38bdf8; --glow: rgba(56, 189, 248, 0.24);" onclick="abrirModalJuegoProximo('Fortnite', 'PaVos y Club · Entrega rápida', 'Flogo.png', '#38bdf8')">
+    <div class="jv-app-icon is-fn">
+      <img src="Fort.webp" alt="Fortnite" loading="lazy" onerror="this.style.display='none';">
+      <span class="jv-scanline"></span>
+    </div>
+    <span class="jv-app-label">Fortnite</span>
+  </div>
+
+  <!-- ROBLOX -->
+  <div class="jv-app-tile" data-game="roblox" data-keywords="roblox rbx robux" style="--neon: #cbd5e1; --glow: rgba(203, 213, 225, 0.2);" onclick="abrirModalJuegoProximo('Roblox', 'Robux por cuenta · Stock por confirmar', 'Roblogo.png', '#cbd5e1')">
+    <div class="jv-app-icon is-rbx">
+      <img src="Rob.jpg" alt="Roblox" loading="lazy" onerror="this.style.display='none';">
+      <span class="jv-scanline"></span>
+    </div>
+    <span class="jv-app-label">Roblox</span>
+  </div>
+
+  <!-- BLOOD STRIKE -->
+  <div class="jv-app-tile" data-game="bloodstrike" data-keywords="blood strike bs golds" style="--neon: #fb923c; --glow: rgba(251, 146, 60, 0.26);" onclick="abrirModalJuegoProximo('Blood Strike', 'Golds y pases · Recarga directa', 'Strlogo.jpeg', '#fb923c')">
+    <div class="jv-app-icon is-bs">
+      <img src="Str.jpg" alt="Blood Strike" loading="lazy" onerror="this.style.display='none';">
+      <span class="jv-scanline"></span>
+    </div>
+    <span class="jv-app-label">Blood Strike</span>
+  </div>
+
+  <!-- MOBILE LEGENDS -->
+  <div class="jv-app-tile" data-game="mlbb" data-keywords="mobile legends ml mlbb diamantes" style="--neon: #c084fc; --glow: rgba(192, 132, 252, 0.28);" onclick="abrirModalJuegoProximo('Mobile Legends', 'Diamantes por ID · Recarga directa', 'Legelogo.jpeg', '#c084fc')">
+    <div class="jv-app-icon is-ml">
+      <img src="Lege.webp" alt="Mobile Legends" loading="lazy" onerror="this.style.display='none';">
+      <span class="jv-scanline"></span>
+    </div>
+    <span class="jv-app-label">Mobile Legends</span>
+  </div>
+
+  <!-- MÁS JUEGOS -->
+  <div class="jv-app-tile is-more-tile" data-game="mas" data-keywords="mas juegos pedir solicitar otro" style="--neon: #ff4d6d; --glow: rgba(255, 77, 109, 0.28);" onclick="abrirModalPedirJuego()">
+    <div class="jv-app-icon is-more">
+      <div class="jv-more-ring">
+        <span class="jv-app-glyph" style="display:flex;">＋</span>
+      </div>
+      <span class="jv-scanline"></span>
+      <span class="jv-mini-tag is-ghost">PEDIR</span>
+    </div>
+    <span class="jv-app-label">Más juegos</span>
+  </div>
+
+</div>
+
+<!-- MODAL PROPIO PARA PRÓXIMOS JUEGOS / PEDIR JUEGO -->
+<div id="modalJuegoHub" class="jv-game-modal-backdrop" style="display: none;" onclick="if(event.target===this) cerrarModalJuegoHub()">
+  <div class="jv-game-modal-card" id="jvGmCard" style="--gm-accent: #ff4d6d;">
+    <button type="button" class="jv-gm-close" onclick="cerrarModalJuegoHub()">✕</button>
+
+    <div class="jv-gm-logo-slot" id="jvGmLogoSlot"></div>
+
+    <div class="jv-gm-kicker" id="jvGmKicker" style="display: none;">Pronto en Jon Vxnts</div>
+    <h3 id="jvGmTitulo">PRONTO</h3>
+    <p id="jvGmSub">Muy pronto en Jon Vxnts.</p>
+
+    <div id="jvGmPedirBox" style="display: none;" class="jv-gm-form">
+      <label for="jvJuegoPedidoInput">Juego a recargar</label>
+      <input id="jvJuegoPedidoInput" type="text" placeholder="Ej: COD Mobile, Valorant...">
+    </div>
+
+    <div class="jv-gm-actions">
+      <button type="button" class="jv-gm-btn-primary" id="jvGmActionBtn" onclick="enviarSolicitudJuego()">
+        <svg class="jv-wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42Zm-8.45 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.38a9.83 9.83 0 0 1-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.85 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+        <span id="jvGmActionText">Consultar WhatsApp</span>
+      </button>
+      <button type="button" class="jv-gm-btn-secondary" onclick="cerrarModalJuegoHub()">Volver</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  #caja-juegos .jv-app-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #caja-juegos .jv-app-tile:active { transform: scale(0.95); }
+  #caja-juegos .jv-app-tile.jv-search-hidden { display: none !important; }
+
+  #caja-juegos .jv-app-icon {
+    width: 100%;
+    aspect-ratio: 4 / 3.2;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.75) inset,
+      0 0 0 2.5px rgba(255, 255, 255, 0.05),
+      0 12px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  #caja-juegos .jv-app-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 38%),
+      radial-gradient(circle at 50% 115%, var(--glow), transparent 68%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  #caja-juegos .jv-app-icon::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    opacity: 0.92;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  #caja-juegos .jv-app-tile.is-featured .jv-app-icon {
+    border-color: rgba(255, 77, 109, 0.85);
+    box-shadow:
+      0 0 0 1px rgba(255, 77, 109, 0.35) inset,
+      0 10px 26px var(--glow),
+      0 0 20px rgba(255, 59, 92, 0.32);
+  }
+
+  #caja-juegos .jv-app-tile[data-game="fortnite"] .jv-app-icon { border-color: rgba(56, 189, 248, 0.55); }
+  #caja-juegos .jv-app-tile[data-game="roblox"] .jv-app-icon { border-color: rgba(226, 232, 240, 0.45); }
+  #caja-juegos .jv-app-tile[data-game="bloodstrike"] .jv-app-icon { border-color: rgba(251, 146, 60, 0.55); }
+  #caja-juegos .jv-app-tile[data-game="mlbb"] .jv-app-icon { border-color: rgba(192, 132, 252, 0.58); }
+
+  #caja-juegos .jv-scanline {
+    position: absolute;
+    top: -40%;
+    left: -120%;
+    width: 65%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transform: rotate(22deg);
+    animation: jvSweep 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @keyframes jvSweep {
+    0%   { left: -120%; opacity: 0; }
+    20%  { opacity: 1; }
+    65%  { left: 160%; opacity: 0; }
+    100% { left: 160%; opacity: 0; }
+  }
+
+  #caja-juegos .jv-app-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #caja-juegos .jv-app-icon img[alt="Free Fire"] { object-position: center 15%; }
+
+  #caja-juegos .jv-app-glyph {
+    font-size: 30px;
+    color: #fff;
+    z-index: 1;
+  }
+
+  #caja-juegos .is-ff   { background: linear-gradient(145deg, #9f1239, #24070f); }
+  #caja-juegos .is-fn   { background: linear-gradient(145deg, #0369a1, #091321); }
+  #caja-juegos .is-rbx  { background: linear-gradient(145deg, #475569, #0d121b); }
+  #caja-juegos .is-bs   { background: linear-gradient(145deg, #c2410c, #1d0c07); }
+  #caja-juegos .is-ml   { background: linear-gradient(145deg, #7e22ce, #140924); }
+  #caja-juegos .is-more {
+    background:
+      radial-gradient(circle at 50% 15%, rgba(255, 59, 92, 0.28), transparent 60%),
+      linear-gradient(155deg, #241219 0%, #0e090c 100%);
+    border-color: rgba(255, 77, 109, 0.55);
+  }
+
+  #caja-juegos .jv-more-ring {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 59, 92, 0.14);
+    border: 1px solid rgba(255, 164, 175, 0.35);
+    box-shadow: 0 0 22px rgba(255, 59, 92, 0.25);
+    z-index: 1;
+  }
+
+  #caja-juegos .jv-mini-tag {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    z-index: 4;
+  }
+  #caja-juegos .jv-mini-tag:not(.is-ghost) { display: none !important; }
+  #caja-juegos .jv-mini-tag.is-ghost {
+    background: rgba(255, 59, 92, 0.22);
+    border: 1px solid rgba(255, 164, 175, 0.45);
+    color: #ffe4e6;
+  }
+
+  #caja-juegos .jv-app-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f5f2f3;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .jv-game-modal-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483647 !important;
+    background: rgba(0, 0, 0, 0.84) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .jv-game-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 344px;
+    border-radius: 24px;
+    padding: 24px 20px 20px;
+    background:
+      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gm-accent) 24%, transparent), transparent 55%),
+      linear-gradient(180deg, #1b0d13 0%, #100a0d 55%, #0a0709 100%);
+    border: 1px solid color-mix(in srgb, var(--gm-accent) 48%, rgba(255, 255, 255, 0.14));
+    box-shadow:
+      0 26px 64px rgba(0, 0, 0, 0.82),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    color: #fff;
+    text-align: center;
+  }
+  .jv-gm-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .jv-gm-logo-slot {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 14px;
+    border-radius: 22px;
+    padding: 3px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--gm-accent), rgba(255, 255, 255, 0.14));
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 22px color-mix(in srgb, var(--gm-accent) 32%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .jv-gm-logo-slot-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 19px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #211118 0%, #110a0d 100%);
+  }
+  .jv-gm-logo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .jv-gm-plus {
+    font-size: 34px;
+    line-height: 1;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  #modalJuegoHub .jv-gm-logo-slot [class*="pronto" i],
+  #modalJuegoHub .jv-gm-logo-slot [class*="proxim" i],
+  #modalJuegoHub .jv-gm-logo-slot [class*="stock" i],
+  #modalJuegoHub .jv-gm-logo-slot [class*="badge" i] {
+    display: none !important;
+  }
+
+  .jv-gm-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: #fff;
+    background: color-mix(in srgb, var(--gm-accent) 22%, rgba(255, 255, 255, 0.04));
+    border: 1px solid color-mix(in srgb, var(--gm-accent) 55%, transparent);
+  }
+  .jv-game-modal-card h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+  }
+  .jv-game-modal-card p {
+    margin: 0 0 18px;
+    font-size: 12.5px;
+    color: #d8cfd3;
+    line-height: 1.45;
+  }
+  .jv-gm-form { text-align: left; margin-bottom: 14px; }
+  .jv-gm-form label { display: block; font-size: 11px; font-weight: 700; color: #fda4af; margin-bottom: 6px; }
+  .jv-gm-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+  }
+  .jv-gm-form input:focus { border-color: var(--gm-accent); }
+  .jv-gm-actions { display: flex; flex-direction: column; gap: 9px; }
+  .jv-gm-btn-primary {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #15803d, #22c55e);
+    box-shadow: 0 10px 24px rgba(34, 197, 94, 0.3);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .jv-wa-icon { width: 18px; height: 18px; flex-shrink: 0; }
+  .jv-gm-btn-secondary {
+    width: 100%;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e5dde0;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #caja-juegos [class*="stock" i],
+  #caja-juegos [id*="stock" i] { display: none !important; }
+</style>
+
+<script>
+  (function () {
+    const inputBuscador =
+      document.querySelector('input[placeholder*="Buscar"]') ||
+      document.getElementById('buscador') ||
+      document.getElementById('inputBuscar');
+    const cajaJuegos = document.getElementById('caja-juegos');
+
+    window.jvJuegoSeleccionado = '';
+
+    window.resetearFiltroJuegos = function () {
+      if (!cajaJuegos) return;
+      cajaJuegos.querySelectorAll('.jv-app-tile').forEach((tile) => {
+        tile.classList.remove('jv-search-hidden');
+        tile.style.display = '';
+      });
+    };
+
+    window.abrirCajaFreeFire = function () {
+      window.resetearFiltroJuegos();
+      document.querySelectorAll('.bloque-categoria').forEach((b) => { b.style.display = 'none'; });
+      const ff = document.getElementById('caja-freefire');
+      if (ff) ff.style.display = 'grid';
+    };
+
+    window.abrirModalJuegoProximo = function (nombre, detalle, logoSrc, accentColor) {
+      window.jvJuegoSeleccionado = nombre;
+      const modal = document.getElementById('modalJuegoHub');
+      const card = document.getElementById('jvGmCard');
+      const slot = document.getElementById('jvGmLogoSlot');
+      if (!modal || !card || !slot) return;
+
+      card.style.setProperty('--gm-accent', accentColor || '#ff4d6d');
+      slot.innerHTML = `<div class="jv-gm-logo-slot-inner"><img src="${logoSrc || ''}" alt="${nombre}" onerror="this.style.display='none';"></div>`;
+
+      const kicker = document.getElementById('jvGmKicker');
+      if (kicker) {
+        kicker.textContent = 'Pronto en Jon Vxnts';
+        kicker.style.display = 'inline-flex';
+      }
+
+      document.getElementById('jvGmTitulo').textContent = String(nombre).toUpperCase();
+      document.getElementById('jvGmSub').textContent = detalle;
+      document.getElementById('jvGmPedirBox').style.display = 'none';
+      document.getElementById('jvGmActionText').textContent = 'Consultar WhatsApp';
+      modal.style.zIndex = '2147483647';
+      modal.style.display = 'flex';
+    };
+
+    window.abrirModalPedirJuego = function () {
+      window.jvJuegoSeleccionado = '';
+      const modal = document.getElementById('modalJuegoHub');
+      const card = document.getElementById('jvGmCard');
+      const slot = document.getElementById('jvGmLogoSlot');
+      if (!modal || !card || !slot) return;
+
+      card.style.setProperty('--gm-accent', '#ff4d6d');
+      slot.innerHTML = '<div class="jv-gm-logo-slot-inner"><span class="jv-gm-plus">＋</span></div>';
+
+      const kicker = document.getElementById('jvGmKicker');
+      if (kicker) kicker.style.display = 'none';
+
+      document.getElementById('jvGmTitulo').textContent = 'PEDIR JUEGO';
+      document.getElementById('jvGmSub').textContent = '¿Cuál quieres que agreguemos?';
+      document.getElementById('jvGmPedirBox').style.display = 'block';
+      document.getElementById('jvGmActionText').textContent = 'Pedir por WhatsApp';
+      const inp = document.getElementById('jvJuegoPedidoInput');
+      if (inp) inp.value = '';
+      modal.style.zIndex = '2147483647';
+      modal.style.display = 'flex';
+      setTimeout(() => inp && inp.focus(), 60);
+    };
+
+    window.cerrarModalJuegoHub = function () {
+      const modal = document.getElementById('modalJuegoHub');
+      if (modal) modal.style.display = 'none';
+    };
+
+    window.enviarSolicitudJuego = function () {
+      const inp = document.getElementById('jvJuegoPedidoInput');
+      const juego = (inp && inp.value.trim()) || window.jvJuegoSeleccionado || 'otro juego';
+      const texto = encodeURIComponent(`Hola Jon Vxnts, quisiera consultar/pedir recargas para: ${juego}`);
+      window.open(`https://wa.me/?text=${texto}`, '_blank');
+      window.cerrarModalJuegoHub();
+    };
+
+    if (!inputBuscador || !cajaJuegos) return;
+
+    function filtrarJuegosDesdeLupa() {
+      const q = (inputBuscador.value || '').toLowerCase().trim();
+      const tiles = cajaJuegos.querySelectorAll('.jv-app-tile');
+      let coincidencias = 0;
+
+      tiles.forEach((tile) => {
+        const label = (tile.querySelector('.jv-app-label')?.textContent || '').toLowerCase();
+        const kw = (tile.getAttribute('data-keywords') || '').toLowerCase();
+        const match = !q || label.includes(q) || kw.includes(q);
+        tile.classList.toggle('jv-search-hidden', !match);
+        if (match) coincidencias++;
+      });
+
+      if (!q) {
+        window.resetearFiltroJuegos();
+        return;
+      }
+
+      const juegosActivo = cajaJuegos.style.display === 'grid' || cajaJuegos.classList.contains('active');
+      if (coincidencias > 0 && !juegosActivo) {
+        document.querySelectorAll('.bloque-categoria').forEach((b) => { b.style.display = 'none'; });
+        cajaJuegos.style.display = 'grid';
+      }
+    }
+
+    inputBuscador.addEventListener('input', filtrarJuegosDesdeLupa);
+    inputBuscador.addEventListener('search', filtrarJuegosDesdeLupa);
+
+    const btnLimpiar = inputBuscador.parentElement?.querySelector('button, [class*="clear" i], [class*="reset" i]');
+    if (btnLimpiar) {
+      btnLimpiar.addEventListener('click', () => {
+        setTimeout(() => {
+          inputBuscador.value = '';
+          window.resetearFiltroJuegos();
+        }, 30);
+      });
+    }
+
+    document.querySelectorAll('.btn-categoria').forEach((btn) => {
+      if (btn.textContent.toUpperCase().includes('JUEGOS')) {
+        btn.addEventListener('click', () => {
+          if (inputBuscador.value === '') window.resetearFiltroJuegos();
+        });
+      }
+    });
+  })();
+</script>
+
+
+      
 
 </body>
 </html>
