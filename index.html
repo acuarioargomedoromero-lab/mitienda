@@ -1422,8 +1422,12 @@ function toggleMenuSoporteGamer() {
     { client: "Luis Humberto", prod: "Gemini Pro", cat: "streaming", badge: "STREAMING", img: "Luisref.jpg" },
     { client: "Alex Burga", prod: "Chat Gpt Plus", cat: "streaming", badge: "STREAMING", img: "Burgaref.jpg" },
     { client: "Job Huaman", prod: "Directv Go (Dgo)", cat: "streaming", badge: "STREAMING", img: "Job.jpg" },
-    { client: "Ander San", prod: "Gemini Pro", cat: "streaming", badge: "STREAMING", img: "Job.jpg" },
-    { client: "Yeferson Llasa", prod: "Crunchyroll", cat: "streaming", badge: "STREAMING", img: "Yef.jpg" }
+    { client: "Ander San", prod: "Gemini Pro", cat: "streaming", badge: "STREAMING", img: "Andergem.jpg" },
+    { client: "Yeferson Llasa", prod: "Crunchyroll", cat: "streaming", badge: "STREAMING", img: "Yef.jpg" },
+    { client: "Gean Sanchez", prod: "Crunchyroll", cat: "streaming", badge: "STREAMING", img: "Geanc.jpg" },
+    { client: "Draku", prod: "Hbo Max", cat: "streaming", badge: "STREAMING", img: "Draku.jpg" },
+    { client: "Estany Bautista", prod: "Disney+", cat: "streaming", badge: "STREAMING", img: "Bauti.jpg" },
+    { client: "Carlos Flores", prod: "Netflix", cat: "streaming", badge: "STREAMING", img: "Cflor.jpg" }
     
   ];
 
@@ -5595,90 +5599,534 @@ document.addEventListener("DOMContentLoaded", function() {
 </style>
 <!-- INYECCIÓN NATIVA DE MÉTODOS DE PAGO AL FINAL DEL SCROLL (CON CONTENEDOR PARA LOGOS) -->
 <script>
-    (function() {
-                function inyectarFooter() {
-            // 🛠️ CONFIGURA AQUÍ TUS ENLACES REALES:
-            // Reemplaza el '#' dentro de las comillas por el link real de tus perfiles
-            const linkFacebook  = "https://www.facebook.com/share/1KEnJzz9gC/";
-            const linkX         = "https://x.com/RomeroJon1883";
-            const linkInstagram = "https://www.instagram.com/jonventas_ff?stkn=enZ0bm44ZW93M2M0";
-            const linkTikTok    = "tiktok.com/@jhonatan.romero_";
-            const linkYouTube   = "https://youtube.com/@jhonatanargomedoromero4001?si=3vdq805Lehp9EMX3";
+(function () {
+  function cerrarTodosLosModalesLegales() {
+    document.querySelectorAll('.jv-modal-overlay').forEach(el => {
+      el.classList.remove('open');
+      el.style.display = 'none';
+    });
+  }
 
-            const footerElement = document.createElement('footer');
-            footerElement.style.cssText = "position: relative; z-index: 1 !important; width: 100%; text-align: center; margin-top: 40px;";
-            
-            footerElement.innerHTML = `
-                <!-- 1. SECCIÓN DE REDES SOCIALES (ARRIBA) -->
-                <p style="color: #ffffff !important; font-size: 11px !important; font-family: Arial, sans-serif !important; margin: 0 auto 20px auto !important; font-weight: bold !important; text-transform: uppercase !important; letter-spacing: 1.5px !important; display: block !important; opacity: 0.95 !important;">
-                    Síguenos en redes:
-                </p>
-                <div style="display: flex !important; justify-content: center !important; align-items: center !important; gap: 24px !important; margin-bottom: 45px !important; width: 100% !important;">
-                    <!-- Se inyectan las variables con target="_blank" para abrir en pestaña nueva -->
-                    <a href="${linkFacebook}" target="_blank"><img src="Fb.png" alt="Facebook" style="height: 28px !important; width: auto !important; filter: grayscale(1) contrast(2) !important;"></a>
-                    <a href="${linkX}" target="_blank"><img src="X.png" alt="X" style="height: 28px !important; width: auto !important; filter: grayscale(1) contrast(2) !important;"></a>
-                    <a href="${linkInstagram}" target="_blank"><img src="Ig.png" alt="Instagram" style="height: 28px !important; width: auto !important; filter: grayscale(1) contrast(2) !important;"></a>
-                    <a href="${linkTikTok}" target="_blank"><img src="Tik.png" alt="TikTok" style="height: 28px !important; width: auto !important; filter: grayscale(1) contrast(2) !important;"></a>
-                    <a href="${linkYouTube}" target="_blank"><img src="Yt.png" alt="YouTube" style="height: 28px !important; width: auto !important; filter: grayscale(1) contrast(2) !important;"></a>
-                </div>
-                <!-- 2. SECCIÓN DE TARJETAS (ABAJO) -->
-                <p style="color: #ffffff !important; font-size: 11px !important; font-family: Arial, sans-serif !important; margin: 0 auto 25px auto !important; font-weight: bold !important; text-transform: uppercase !important; letter-spacing: 1.5px !important; display: block !important; opacity: 0.95 !important;">
-                    Compra segura con:
-                </p>
-                <div style="display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; gap: 15px !important; margin-bottom: 25px !important; width: 100% !important; overflow: hidden !important;">
-                    <img src="Visa2.png" alt="[ VISA ]" style="height: 38px !important; width: auto !important; max-width: 55px !important; object-fit: contain !important; display: inline-block !important; filter: grayscale(1) contrast(2) !important;">
-                    <img src="Card.png" alt="[ MASTERCARD ]" style="height: 38px !important; width: auto !important; max-width: 55px !important; object-fit: contain !important; display: inline-block !important; filter: grayscale(1) contrast(2) !important;">
-                    <img src="Amex.png" alt="[ AMEX ]" style="height: 38px !important; width: auto !important; max-width: 55px !important; object-fit: contain !important; display: inline-block !important; filter: grayscale(1) contrast(2) !important;">
-                    <img src="Club.png" alt="[ DINERS ]" style="height: 38px !important; width: auto !important; max-width: 55px !important; object-fit: contain !important; display: inline-block !important; filter: grayscale(1) contrast(2) !important;">
-                    <img src="Pay.png" alt="[ PAYPAL ]" style="height: 38px !important; width: auto !important; max-width: 55px !important; object-fit: contain !important; display: inline-block !important; filter: grayscale(1) contrast(2) !important;">
-                </div>
-                
-                <p style="color: #737373 !important; font-size: 11px !important; font-family: Arial, sans-serif !important; margin: 0 auto !important; max-width: 320px !important; line-height: 1.4 !important; display: block !important;">
-                    Esta página está protegida por encriptación SSL y pasarela de pago segura.
-                </p>
-                      <div style="margin-top: 28px; padding: 10px 16px 80px 16px; text-align: center; font-family: system-ui, -apple-system, sans-serif;">
-        <!-- Separador sutil degradado en gris (sin línea roja) -->
-        <div style="width: 120px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent); margin: 0 auto 22px auto;"></div>
+  function inyectarFooter() {
+    // Evita duplicar si el live-server/Acode reinyecta el script
+    if (document.getElementById('jv-footer-main')) return;
 
-        <!-- Marca discreta y elegante -->
-        <div style="font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #ffffff; opacity: 0.9; margin-bottom: 6px;">
-          JON VXNTS
-        </div>
+    const linkFacebook  = "https://www.facebook.com/share/1KEnJzz9gC/";
+    const linkX         = "https://x.com/RomeroJon1883";
+    const linkInstagram = "https://www.instagram.com/jonventas_ff?stkn=enZ0bm44ZW93M2M0";
+    const linkTikTok    = "https://www.tiktok.com/@jhonatan.romero_";
+    const linkYouTube   = "https://youtube.com/@jhonatanargomedoromero4001?si=3vdq805Lehp9EMX3";
 
-        <div style="font-size: 10.5px; color: #71717a; letter-spacing: 0.4px; margin-bottom: 16px;">
-          Streaming • Recargas Free Fire • Equipos Móviles
-        </div>
+    if (!document.getElementById('jv-legal-styles')) {
+      const style = document.createElement('style');
+      style.id = 'jv-legal-styles';
+      style.textContent = `
+        .jv-footer {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          text-align: center;
+          margin-top: 48px;
+          padding: 36px 18px 84px 18px;
+          background: linear-gradient(180deg, rgba(10,10,12,0) 0%, rgba(10,10,12,0.92) 25%, #09090b 100%);
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          box-sizing: border-box;
+        }
+        .jv-footer-label {
+          color: #a1a1aa;
+          font-size: 10.5px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 1.8px;
+          margin: 0 0 18px 0;
+        }
+        .jv-socials {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 22px;
+          margin-bottom: 34px;
+        }
+        .jv-socials a img {
+          height: 24px;
+          width: auto;
+          filter: grayscale(1) contrast(1.8) brightness(0.95);
+          opacity: 0.82;
+          transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .jv-socials a:hover img {
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+        .jv-payments {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 14px;
+          margin-bottom: 14px;
+        }
+        .jv-payments img {
+          height: 30px;
+          width: auto;
+          max-width: 52px;
+          object-fit: contain;
+          filter: grayscale(1) contrast(1.8);
+          opacity: 0.88;
+        }
+        .jv-ssl {
+          color: #71717a;
+          font-size: 11px;
+          max-width: 310px;
+          margin: 0 auto 28px auto;
+          line-height: 1.45;
+        }
+        .jv-divider {
+          width: 140px;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+          margin: 0 auto 24px auto;
+        }
+        .jv-brand {
+          font-size: 14px;
+          font-weight: 800;
+          letter-spacing: 3.2px;
+          color: #ffffff;
+          margin-bottom: 4px;
+        }
+        .jv-sub {
+          font-size: 11px;
+          color: #71717a;
+          margin-bottom: 18px;
+        }
+        .jv-legal-links {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 10px 16px;
+          max-width: 420px;
+          margin: 0 auto 20px auto;
+        }
+        .jv-legal-links a {
+          color: #d4d4d8;
+          font-size: 11.5px;
+          font-weight: 500;
+          text-decoration: none;
+          border-bottom: 1px solid rgba(212,212,216,0.28);
+          padding-bottom: 2px;
+          transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .jv-legal-links a:hover {
+          color: #ffffff;
+          border-bottom-color: #ffffff;
+        }
+        .jv-book-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(255,255,255,0.16);
+          border-radius: 10px;
+          padding: 9px 16px;
+          color: #f4f4f5;
+          text-decoration: none;
+          font-size: 11.5px;
+          font-weight: 600;
+          letter-spacing: 0.4px;
+          margin-bottom: 22px;
+          cursor: pointer;
+          transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .jv-book-btn:hover {
+          background: rgba(255,255,255,0.09);
+          border-color: rgba(255,255,255,0.34);
+        }
+        .jv-book-btn svg {
+          width: 20px;
+          height: 20px;
+          stroke: #fb7185;
+          flex-shrink: 0;
+        }
+        .jv-fiscal {
+          font-size: 10px;
+          color: #71717a;
+          line-height: 1.55;
+          margin-bottom: 8px;
+        }
+        .jv-copy {
+          font-size: 10px;
+          color: #52525b;
+          letter-spacing: 0.3px;
+        }
 
-        <!-- Enlaces legales limpios tipo corporativo -->
-        <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 14px; font-size: 11.5px;">
-          <a href="javascript:void(0)" onclick="abrirModalTerminos()" style="color: #a1a1aa; text-decoration: none; font-weight: 500; border-bottom: 1px solid rgba(161, 161, 170, 0.35); padding-bottom: 2px;">
-            Términos y Condiciones
-          </a>
-          <span style="color: #3f3f46; font-size: 10px;">|</span>
-          <a href="javascript:void(0)" onclick="abrirModalPrivacidad()" style="color: #a1a1aa; text-decoration: none; font-weight: 500; border-bottom: 1px solid rgba(161, 161, 170, 0.35); padding-bottom: 2px;">
-            Política de Privacidad
-          </a>
-        </div>
+        .jv-modal-overlay {
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.84);
+          backdrop-filter: blur(6px);
+          z-index: 99999;
+          display: none;
+          align-items: flex-start;
+          justify-content: center;
+          padding: 18px 14px;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          box-sizing: border-box;
+        }
+        .jv-modal-overlay.open {
+          display: flex;
+        }
+        .jv-modal-card {
+          background: #141417;
+          border: 1px solid rgba(255,255,255,0.12);
+          border-radius: 16px;
+          width: 100%;
+          max-width: 460px;
+          max-height: none;
+          margin: auto 0;
+          display: flex;
+          flex-direction: column;
+          overflow: visible;
+          color: #e4e4e7;
+          font-family: system-ui, -apple-system, sans-serif;
+          box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+        }
+        .jv-modal-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 16px 18px;
+          border-bottom: 1px solid rgba(255,255,255,0.08);
+          gap: 12px;
+        }
+        .jv-modal-title {
+          font-size: 14px;
+          font-weight: 800;
+          letter-spacing: 0.8px;
+          color: #fff;
+          margin: 0;
+          text-transform: uppercase;
+        }
+        .jv-modal-sub {
+          font-size: 10px;
+          color: #a1a1aa;
+          margin-top: 2px;
+        }
+        .jv-modal-close {
+          background: rgba(255,255,255,0.06);
+          border: none;
+          color: #fff;
+          width: 32px;
+          height: 32px;
+          border-radius: 8px;
+          font-size: 17px;
+          cursor: pointer;
+          flex-shrink: 0;
+        }
+        .jv-modal-body {
+          padding: 16px 18px;
+          font-size: 12.5px;
+          line-height: 1.55;
+          text-align: left;
+        }
+        .jv-modal-body h4 {
+          color: #fff;
+          font-size: 12.5px;
+          margin: 14px 0 6px 0;
+        }
+        .jv-modal-body p {
+          margin: 0 0 10px 0;
+          color: #c4c4cc;
+        }
+        .jv-field {
+          margin-bottom: 11px;
+        }
+        .jv-field label {
+          display: block;
+          font-size: 11px;
+          font-weight: 600;
+          color: #d4d4d8;
+          margin-bottom: 4px;
+        }
+        .jv-field input,
+        .jv-field select,
+        .jv-field textarea {
+          width: 100%;
+          max-width: 100%;
+          background: #0c0c0f;
+          border: 1px solid rgba(255,255,255,0.14);
+          border-radius: 8px;
+          padding: 9px 10px;
+          color: #fff;
+          font-size: 12.5px;
+          box-sizing: border-box;
+          font-family: inherit;
+        }
+        .jv-field-hint {
+          font-size: 10.5px;
+          color: #a1a1aa;
+          margin-top: 4px;
+        }
+        .jv-field textarea {
+          min-height: 76px;
+          resize: vertical;
+        }
+        .jv-modal-footer {
+          padding: 14px 18px 18px 18px;
+          border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .jv-btn-primary {
+          width: 100%;
+          background: #f43f5e;
+          color: #fff;
+          border: none;
+          border-radius: 10px;
+          padding: 12px;
+          font-size: 12.5px;
+          font-weight: 700;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+          cursor: pointer;
+        }
+        .jv-btn-primary:hover {
+          background: #e11d48;
+        }
+        .jv-confirm-box {
+          background: rgba(16,185,129,0.12);
+          border: 1px solid rgba(16,185,129,0.35);
+          border-radius: 10px;
+          padding: 14px;
+          color: #d1fae5;
+          font-size: 12px;
+          line-height: 1.5;
+        }
+      `;
+      document.head.appendChild(style);
+    }
 
-        <div style="font-size: 10px; color: #52525b; letter-spacing: 0.3px;">
-          © 2026 Jon Vxnts. Todos los derechos reservados.
-        </div>
+    const footerElement = document.createElement('footer');
+    footerElement.id = 'jv-footer-main';
+    footerElement.className = 'jv-footer';
+    footerElement.innerHTML = `
+      <p class="jv-footer-label">Síguenos en redes</p>
+      <div class="jv-socials">
+        <a href="${linkFacebook}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="Fb.png" alt="Facebook"></a>
+        <a href="${linkX}" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="X.png" alt="X"></a>
+        <a href="${linkInstagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="Ig.png" alt="Instagram"></a>
+        <a href="${linkTikTok}" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="Tik.png" alt="TikTok"></a>
+        <a href="${linkYouTube}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="Yt.png" alt="YouTube"></a>
       </div>
 
-            `;
+      <p class="jv-footer-label">Compra segura con</p>
+      <div class="jv-payments">
+        <img src="Visa2.png" alt="VISA">
+        <img src="Card.png" alt="Mastercard">
+        <img src="Amex.png" alt="AMEX">
+        <img src="Club.png" alt="Diners Club">
+        <img src="Pay.png" alt="PayPal">
+      </div>
+      <p class="jv-ssl">Transacciones protegidas con encriptación SSL y pasarela de pago segura.</p>
 
-            document.body.appendChild(footerElement);
-            document.body.style.setProperty('padding-bottom', '0px', 'important');
+      <div class="jv-divider"></div>
+
+      <div class="jv-brand">JON VXNTS</div>
+      <div class="jv-sub">Streaming • Recargas Free Fire • Equipos Móviles</div>
+
+      <div class="jv-legal-links">
+        <a href="javascript:void(0)" onclick="abrirModalTerminos()">Términos y Condiciones</a>
+        <a href="javascript:void(0)" onclick="abrirModalPrivacidad()">Política de Privacidad</a>
+        <a href="javascript:void(0)" onclick="abrirModalDevoluciones()">Cambios y Devoluciones</a>
+      </div>
+
+      <div>
+        <button type="button" class="jv-book-btn" onclick="abrirModalReclamos()">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>Libro de Reclamaciones</span>
+        </button>
+      </div>
+
+      <div class="jv-fiscal">
+        Titular: Elvis Jhonatan Argomedo Romero • RUC: 10740481083<br>
+        Soporte: acuarioargomedoromero@gmail.com • WhatsApp: +51 929 391 884
+      </div>
+      <div class="jv-copy">© 2027 Jon Vxnts. Todos los derechos reservados.</div>
+    `;
+    document.body.appendChild(footerElement);
+    document.body.style.setProperty('padding-bottom', '0px', 'important');
+
+    if (!document.getElementById('jv-modal-devoluciones')) {
+      const mDev = document.createElement('div');
+      mDev.id = 'jv-modal-devoluciones';
+      mDev.className = 'jv-modal-overlay';
+      mDev.style.display = 'none';
+      mDev.innerHTML = `
+        <div class="jv-modal-card">
+          <div class="jv-modal-header">
+            <div>
+              <h3 class="jv-modal-title">Cambios y Devoluciones</h3>
+              <div class="jv-modal-sub">POLÍTICA OFICIAL • JON VXNTS</div>
+            </div>
+            <button type="button" class="jv-modal-close" onclick="cerrarModalLegal('jv-modal-devoluciones')">×</button>
+          </div>
+          <div class="jv-modal-body">
+            <p><strong>Proveedor:</strong> Elvis Jhonatan Argomedo Romero (RUC 10740481083)<br>
+            <strong>Contacto:</strong> acuarioargomedoromero@gmail.com | +51 929 391 884</p>
+
+            <h4>1. Productos Digitales (Recargas y Streaming)</h4>
+            <p>Por tratarse de bienes digitales de consumo inmediato (recargas por ID, códigos, accesos o perfiles de streaming), una vez entregado y validado el servicio no proceden reembolsos ni cambios por error en los datos ingresados por el cliente.</p>
+
+            <h4>2. Reposición o Garantía por Falla</h4>
+            <p>Si una cuenta de streaming o servicio digital presenta inconvenientes atribuibles al proveedor dentro de su vigencia contratada, se procede con la reposición o reactivación del acceso sin costo adicional en un plazo máximo de 24 horas hábiles tras verificar el comprobante de compra.</p>
+
+            <h4>3. Equipos Físicos</h4>
+            <p>Los dispositivos móviles o equipos físicos cuentan con 7 días calendario de garantía operativa desde su recepción. Para solicitar revisión o cambio es necesario presentar el comprobante de compra y un video continuo de apertura del paquete.</p>
+          </div>
+          <div class="jv-modal-footer">
+            <button type="button" class="jv-btn-primary" onclick="cerrarModalLegal('jv-modal-devoluciones')">Entendido</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(mDev);
+    }
+
+    if (!document.getElementById('jv-modal-reclamos')) {
+      const mRec = document.createElement('div');
+      mRec.id = 'jv-modal-reclamos';
+      mRec.className = 'jv-modal-overlay';
+      mRec.style.display = 'none';
+      mRec.innerHTML = `
+        <div class="jv-modal-card">
+          <div class="jv-modal-header">
+            <div>
+              <h3 class="jv-modal-title">Libro de Reclamaciones</h3>
+              <div class="jv-modal-sub">HOJA DE RECLAMACIÓN VIRTUAL • JON VXNTS</div>
+            </div>
+            <button type="button" class="jv-modal-close" onclick="cerrarModalLegal('jv-modal-reclamos')">×</button>
+          </div>
+          <div class="jv-modal-body" id="jv-reclamo-content">
+            <p><strong>Proveedor:</strong> Elvis Jhonatan Argomedo Romero<br>
+            <strong>RUC:</strong> 10740481083 • <strong>Sitio:</strong> jonvxnts.com<br>
+            <strong>Correo:</strong> acuarioargomedoromero@gmail.com</p>
+
+            <form id="jv-form-reclamo" onsubmit="return enviarReclamoJV(event)">
+              <div class="jv-field">
+                <label>Nombre completo *</label>
+                <input type="text" id="rec-nombre" required placeholder="Ej. Juan Pérez">
+              </div>
+              <div class="jv-field">
+                <label>DNI / CE *</label>
+                <input type="text" id="rec-doc" required placeholder="Número de documento">
+              </div>
+              <div class="jv-field">
+                <label>Correo electrónico *</label>
+                <input type="email" id="rec-correo" required placeholder="tucorreo@ejemplo.com">
+              </div>
+              <div class="jv-field">
+                <label>Teléfono / WhatsApp *</label>
+                <input type="tel" id="rec-tel" required placeholder="+51 999 999 999">
+              </div>
+              <div class="jv-field">
+                <label>Tipo de registro *</label>
+                <select id="rec-tipo" required>
+                  <option value="Reclamo">Reclamo</option>
+                  <option value="Queja">Queja</option>
+                </select>
+                <div class="jv-field-hint">Reclamo: disconformidad con el producto/servicio. Queja: malestar en la atención.</div>
+              </div>
+              <div class="jv-field">
+                <label>N.° de pedido o monto (S/)</label>
+                <input type="text" id="rec-pedido" placeholder="Opcional">
+              </div>
+              <div class="jv-field">
+                <label>Detalle del reclamo o queja *</label>
+                <textarea id="rec-detalle" required placeholder="Describe lo ocurrido y tu solicitud..."></textarea>
+              </div>
+              <button type="submit" class="jv-btn-primary">Registrar Hoja de Reclamación</button>
+            </form>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(mRec);
+    }
+
+    // Garantiza que al cargar nunca queden abiertos
+    cerrarTodosLosModalesLegales();
+
+    document.querySelectorAll('.jv-modal-overlay').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) {
+          el.classList.remove('open');
+          el.style.display = 'none';
         }
+      });
+    });
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') cerrarTodosLosModalesLegales();
+    });
+  }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', inyectarFooter);
-        } else {
-            inyectarFooter();
-        }
-    })();
+  window.abrirModalDevoluciones = function () {
+    const el = document.getElementById('jv-modal-devoluciones');
+    if (!el) return;
+    el.style.display = 'flex';
+    el.classList.add('open');
+  };
+  window.abrirModalReclamos = function () {
+    const el = document.getElementById('jv-modal-reclamos');
+    if (!el) return;
+    el.style.display = 'flex';
+    el.classList.add('open');
+  };
+  window.cerrarModalLegal = function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('open');
+    el.style.display = 'none';
+  };
+
+  window.enviarReclamoJV = function (e) {
+    e.preventDefault();
+    const folio = 'JV-LR-' + Math.floor(100000 + Math.random() * 900000);
+    const fecha = new Date().toLocaleString('es-PE');
+    const nombre = document.getElementById('rec-nombre').value.trim();
+    const tipo = document.getElementById('rec-tipo').value;
+    const detalle = document.getElementById('rec-detalle').value.trim();
+
+    try {
+      const registro = { folio, fecha, nombre, tipo, detalle };
+      localStorage.setItem('ultimo_reclamo_jv', JSON.stringify(registro));
+    } catch (_) {}
+
+    const cont = document.getElementById('jv-reclamo-content');
+    cont.innerHTML = `
+      <div class="jv-confirm-box">
+        <strong>Hoja de Reclamación registrada</strong><br><br>
+        <strong>N.° de constancia:</strong> ${folio}<br>
+        <strong>Fecha:</strong> ${fecha}<br>
+        <strong>Titular:</strong> ${nombre}<br>
+        <strong>Tipo:</strong> ${tipo}<br><br>
+        Tu registro ha sido generado en <strong>jonvxnts.com</strong>. El proveedor dará respuesta en el plazo legal establecido (hasta 15 días hábiles) a través del correo registrado o al canal <strong>acuarioargomedoromero@gmail.com</strong>.
+      </div>
+      <div style="margin-top: 14px;">
+        <button type="button" class="jv-btn-primary" onclick="cerrarModalLegal('jv-modal-reclamos')">Cerrar</button>
+      </div>
+    `;
+    return false;
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inyectarFooter);
+  } else {
+    inyectarFooter();
+  }
+})();
 </script>
+
       
 <!-- SECCIÓN CONTENEDORA DE OTROS (SÓLO PARA TUS CELULARES) -->
 <div id="caja-otros" class="bloque-categoria" style="display: none; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; box-sizing: border-box; padding: 10px;">
@@ -7713,133 +8161,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
- <!-- PANTALLA DE CARGA ESTILO TRAZADO LÁSER NEÓN (RÁPIDA) -->
-<div id="jv-splash-svg" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at center,#160b12 0%,#08080a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s ease;overflow:hidden;">
-  
-  <!-- Aro de energía de fondo -->
-  <div id="jv-ring" style="position:relative;width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,30,86,.22);box-shadow:0 0 40px rgba(255,30,86,.18),inset 0 0 25px rgba(255,30,86,.12);transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s ease;">
-    
-    <!-- 1. Balde de Canchita (Streaming) -->
-    <svg class="jv-icon active" viewBox="0 0 100 100" style="position:absolute;width:68px;height:68px;fill:none;stroke:#ff1e56;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,30,86,.85));">
-      <path class="draw" d="M30 34 C25 25, 36 18, 43 24 C47 16, 58 16, 61 24 C69 19, 77 27, 71 34" />
-      <rect class="draw" x="24" y="34" width="52" height="7" rx="3" />
-      <path class="draw" d="M28 41 L35 84 L65 84 L72 41" />
-      <line class="draw" x1="43" y1="41" x2="45" y2="84" />
-      <line class="draw" x1="57" y1="41" x2="55" y2="84" />
-    </svg>
-
-    <!-- 2. Teléfono (Móviles) -->
-    <svg class="jv-icon" viewBox="0 0 100 100" style="position:absolute;width:68px;height:68px;fill:none;stroke:#ff1e56;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,30,86,.85));opacity:0;">
-      <rect class="draw" x="31" y="14" width="38" height="72" rx="8" />
-      <line class="draw" x1="44" y1="21" x2="56" y2="21" />
-      <line class="draw" x1="43" y1="79" x2="57" y2="79" />
-    </svg>
-
-    <!-- 3. Diamante (Free Fire) -->
-    <svg class="jv-icon" viewBox="0 0 100 100" style="position:absolute;width:68px;height:68px;fill:none;stroke:#ff1e56;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,30,86,.85));opacity:0;">
-      <polygon class="draw" points="32,22 68,22 84,40 50,82 16,40" />
-      <line class="draw" x1="16" y1="40" x2="84" y2="40" />
-      <polyline class="draw" points="32,22 40,40 50,82 60,40 68,22" />
-    </svg>
-
-    <!-- 4. Chip SIM / eSIM (eSIM) -->
-    <svg class="jv-icon" viewBox="0 0 100 100" style="position:absolute;width:68px;height:68px;fill:none;stroke:#ff1e56;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,30,86,.85));opacity:0;">
-      <polygon class="draw" points="28,16 58,16 72,30 72,84 28,84" />
-      <rect class="draw" x="37" y="44" width="26" height="28" rx="4" />
-      <line class="draw" x1="50" y1="44" x2="50" y2="72" />
-      <line class="draw" x1="37" y1="58" x2="63" y2="58" />
-    </svg>
-  </div>
-
-  <!-- Texto de categoría -->
-  <div id="jv-svg-label" style="margin-top:22px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;letter-spacing:2.5px;color:rgba(255,255,255,.75);text-transform:uppercase;transition:opacity .2s ease,transform .2s ease;">
-    Streaming
-  </div>
-
-  <!-- Logo Final JON VXNTS -->
-  <div id="jv-svg-final" style="position:absolute;display:flex;flex-direction:column;align-items:center;opacity:0;transform:scale(.88);transition:all .42s cubic-bezier(.22,1,.36,1);pointer-events:none;">
-    <div style="font-family:system-ui,-apple-system,sans-serif;font-weight:900;font-size:32px;letter-spacing:6px;color:#ff1e56;text-shadow:0 0 26px rgba(255,30,86,.9);">
-      JON VXNTS
-    </div>
-    <div style="margin-top:8px;width:90px;height:2px;background:linear-gradient(90deg,transparent,#ff1e56,transparent);"></div>
-  </div>
-</div>
-
-<style>
-  #jv-splash-svg .draw {
-    stroke-dasharray: 260;
-    stroke-dashoffset: 260;
-  }
-  #jv-splash-svg .jv-icon.active {
-    opacity: 1 !important;
-    animation: jvPopIn .32s cubic-bezier(.22,1,.36,1) forwards;
-  }
-  #jv-splash-svg .jv-icon.active .draw {
-    animation: jvDrawLine .55s cubic-bezier(.4,0,.2,1) forwards;
-  }
-  #jv-splash-svg .jv-icon.exit {
-    animation: jvExplodeOut .26s ease forwards;
-  }
-  @keyframes jvDrawLine {
-    to { stroke-dashoffset: 0; }
-  }
-  @keyframes jvPopIn {
-    0% { transform: scale(.78) rotate(-6deg); opacity: 0; }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
-  }
-  @keyframes jvExplodeOut {
-    0% { transform: scale(1); opacity: 1; filter: blur(0); }
-    100% { transform: scale(1.38); opacity: 0; filter: blur(6px); }
-  }
-</style>
-
-<script>
-(function() {
-  const splash = document.getElementById('jv-splash-svg');
-  const ring = document.getElementById('jv-ring');
-  const label = document.getElementById('jv-svg-label');
-  const finalLogo = document.getElementById('jv-svg-final');
-  const icons = Array.from(document.querySelectorAll('#jv-splash-svg .jv-icon'));
-  const labels = ['Streaming', 'Móviles', 'Free Fire', 'eSIM'];
-
-  if (!splash || !icons.length) return;
-
-  let idx = 0;
-  const stepTime = 850;
-
-  const timer = setInterval(() => {
-    const current = icons[idx];
-    current.classList.remove('active');
-    current.classList.add('exit');
-
-    idx++;
-    if (idx < icons.length) {
-      label.style.opacity = '0';
-      setTimeout(() => {
-        icons[idx].classList.add('active');
-        label.textContent = labels[idx];
-        label.style.opacity = '1';
-      }, 150);
-    } else {
-      clearInterval(timer);
-      label.style.opacity = '0';
-      ring.style.transform = 'scale(1.4)';
-      ring.style.opacity = '0';
-
-      setTimeout(() => {
-        finalLogo.style.opacity = '1';
-        finalLogo.style.transform = 'scale(1)';
-      }, 180);
-
-      setTimeout(() => {
-        splash.style.opacity = '0';
-        splash.style.visibility = 'hidden';
-        setTimeout(() => splash.remove(), 450);
-      }, 1100);
-    }
-  }, stepTime);
-})();
-</script>
 
 <!-- SISTEMA COMPLETO DE APP VIP (SOLO LOGO EN ÍCONO FLOTANTE + GLOBO + X) - JON VXNTS -->
 <style>
